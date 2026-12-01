@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMove | Contact Us</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #123d2b;
+    }
+
+    .navbar {
+      position: relative;
+      z-index: 20;
+      margin: 10px 18px;
+      padding: 10px 30px;
+      background: #00472e;
+      border-radius: 40px;
+      box-shadow: 0 4px 13px rgba(0,50,25,.13);
+    }
+
+    .nav-link { transition: .2s; }
+    .nav-link:hover { color: #b5f45a; }
+
+    .hero {
+      position: relative;
+      height: 255px;
+      margin: 0 18px;
+      overflow: hidden;
+      border-radius: 23px;
+      background:
+        linear-gradient(90deg, rgba(0,45,27,.77), rgba(0,45,27,.08)),
+        url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90');
+      background-position: center 48%;
+      background-size: cover;
+    }
+
+    .font-display { font-family: 'Playfair Display', serif; }
+
+    .contact-layout { max-width: 1120px; margin: auto; }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #e8f7e1;
+      color: #07813c;
+    }
+
+    .contact-card {
+      background: #fff;
+      border: 1px solid #e0edda;
+      border-radius: 19px;
+      box-shadow: 0 7px 24px rgba(0,60,25,.055);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #dcebd7;
+      border-radius: 9px;
+      outline: none;
+      background: #fbfef9;
+      color: #234b31;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+    }
+
+    .form-input:focus {
+      border-color: #70c844;
+      box-shadow: 0 0 0 3px #eaf7e4;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 205px;
+      border: 0;
+      border-radius: 14px;
+    }
+
+    .faq-item { border-bottom: 1px solid #e3edde; }
+    .faq-answer { display: none; }
+    .faq-item.active .faq-answer { display: block; }
+    .faq-item.active .faq-arrow { transform: rotate(180deg); }
+
+    .green-banner {
+      position: relative;
+      min-height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(rgba(0,57,29,.75),rgba(0,57,29,.75)),
+        url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=90');
+      background-size: cover;
+      background-position: center;
+      border-radius: 50% 50% 0 0 / 17% 17% 0 0;
+    }
+
+    /* FOOTER */
+    .footer {
+      position: relative;
+      background: #003d20;
+      color: white;
+      padding: 24px 5% 12px;
+    }
+
+    .footer a:hover { color: #b5f45a; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr 1.1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .footer-grid > div {
+      min-width: 0;
+    }
+
+    .footer-bottom {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,.2);
+      text-align: center;
+    }
+
+    @media(max-width: 900px) {
+      .navbar { margin: 8px; padding: 10px 15px; }
+
+      .hero {
+        height: 210px;
+        margin: 0 8px;
+        background-position: center;
+      }
+
+      .hero h1 { font-size: 38px; }
+
+      .contact-layout {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .contact-columns, .lower-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .map-frame { height: 190px; }
+
+      .green-banner {
+        border-radius: 35% 35% 0 0 / 10% 10% 0 0;
+      }
+
+      .footer {
+        padding: 22px 22px 12px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .footer-grid > div:first-child,
+      .footer-grid > div:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .footer {
+        padding: 20px 18px 12px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 14px;
+      }
+
+      .footer-grid > div:first-child,
+      .footer-grid > div:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+
+      .footer-grid > div:nth-child(2),
+      .footer-grid > div:nth-child(4) {
+        grid-column: auto;
+      }
+
+      .footer-grid ul {
+        gap: 6px;
+      }
+
+      .footer-bottom {
+        margin-top: 16px;
+        padding-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar text-white">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-3">
+        <!-- EXACT INDEX.HTML LEAF LOGO -->
+        <i class="fa-solid fa-leaf text-4xl text-lime-300"></i>
+        <div>
+          <h1 class="text-2xl font-extrabold leading-none">EcoMove</h1>
+          <p class="mt-1 text-[9px] tracking-wide text-white/80">Travel Smart. Travel Green.</p>
+        </div>
+      </a>
+
+      <div class="hidden items-center gap-7 text-[12px] font-semibold lg:flex">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="planner.html" class="nav-link">Planner</a>
+        <a href="transport.html" class="nav-link">Travel</a>
+        <a href="calculator.html" class="nav-link">Calculator</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="border-b-2 border-lime-300 pb-2 text-lime-300">Contact</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </div>
+
+      <div id="contactAuthArea" class="hidden items-center gap-3 md:flex">
+        <div id="contactAuthLinks" class="flex items-center gap-3">
+          <a href="login.html" class="rounded-full border border-white px-5 py-2 text-xs">Login</a>
+          <a href="registration.html" class="rounded-full bg-lime-300 px-5 py-2 text-xs font-bold text-green-950">Sign Up</a>
+        </div>
+      </div>
+
+      <button id="menuBtn" class="text-xl lg:hidden" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden space-y-3 px-3 pb-4 pt-3 text-sm lg:hidden">
+      <a href="index.html" class="block">Home</a>
+      <a href="planner.html" class="block">Planner</a>
+      <a href="transport.html" class="block">Travel</a>
+      <a href="calculator.html" class="block">Calculator</a>
+      <a href="about.html" class="block">About</a>
+      <a href="contact.html" class="block text-lime-300">Contact</a>
+      <a href="login.html" class="block">Login</a>
+      <a href="signup.html" class="block">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero flex items-center">
+    <div class="relative z-10 px-8 md:px-16">
+      <p class="mb-3 text-[10px] font-bold uppercase tracking-[3px] text-lime-300">
+        We'd love to hear from you
+      </p>
+      <h1 class="font-display text-[48px] font-bold leading-tight text-white md:text-[58px]">
+        Contact <span class="text-lime-400">Us</span>
+      </h1>
+      <p class="mt-1 font-['Caveat'] text-2xl font-bold text-white md:text-3xl">
+        Let's make every journey greener!
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT DETAILS AND FORM -->
+  <section class="contact-layout contact-columns grid grid-cols-2 items-start gap-7 px-7 py-7 md:px-10">
+
+    <div class="px-2 py-2 md:px-4">
+      <span class="inline-flex items-center gap-2 rounded-full bg-[#e9f8e3] px-3 py-1.5 text-[10px] font-bold text-green-700">
+        <i class="fa-solid fa-leaf text-lime-600"></i>
+        Let's Connect
+      </span>
+
+      <h2 class="mt-4 font-display text-[27px] font-bold leading-tight text-[#064725] md:text-[30px]">
+        Have a Question?
+        <span class="block text-[#65c638]">We're Just a Message Away!</span>
+      </h2>
+
+      <p class="mt-3 max-w-md text-[11px] leading-6 text-gray-600">
+        Whether you have questions, suggestions or feedback, we'd love to hear from you. Let's work together to make every journey greener.
+      </p>
+
+      <div class="mt-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="contact-icon"><i class="fa-solid fa-envelope text-sm"></i></div>
+          <div>
+            <h3 class="text-[11px] font-bold text-[#16432a]">Email Us</h3>
+            <p class="text-[10px] text-gray-500">support@ecomove.com</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="contact-icon"><i class="fa-solid fa-phone text-sm"></i></div>
+          <div>
+            <h3 class="text-[11px] font-bold text-[#16432a]">Call Us</h3>
+            <p class="text-[10px] text-gray-500">+91 98765 43210</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot text-sm"></i></div>
+          <div>
+            <h3 class="text-[11px] font-bold text-[#16432a]">Our Location</h3>
+            <p class="text-[10px] text-gray-500">India</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center gap-3">
+        <span class="text-[11px] font-bold">Follow Us</span>
+        <div class="flex gap-3 text-sm text-green-700">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGE FORM -->
+    <div class="contact-card relative overflow-hidden p-5 md:p-6">
+      <i class="fa-solid fa-leaf absolute right-5 top-5 text-3xl text-lime-500 opacity-60"></i>
+
+      <h2 class="font-display text-[22px] font-bold text-[#064725]">Send Us a Message</h2>
+      <p class="mt-1 text-[10px] text-gray-500">We'd love to hear from you!</p>
+
+      <form id="contactForm" class="relative z-10 mt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="name" class="mb-1.5 block text-[10px] font-bold text-gray-700">Your Name *</label>
+            <input class="form-input" id="name" name="name" type="text" placeholder="Enter your name" required maxlength="100">
+          </div>
+          <div>
+            <label for="email" class="mb-1.5 block text-[10px] font-bold text-gray-700">Your Email *</label>
+            <input class="form-input" id="email" name="email" type="email" placeholder="Enter your email" required maxlength="150">
+          </div>
+        </div>
+
+        <div>
+          <label for="subject" class="mb-1.5 block text-[10px] font-bold text-gray-700">Subject *</label>
+          <input class="form-input" id="subject" name="subject" type="text" placeholder="What is your message about?" required maxlength="150">
+        </div>
+
+        <div>
+          <label for="message" class="mb-1.5 block text-[10px] font-bold text-gray-700">Your Message *</label>
+          <textarea class="form-input resize-y" id="message" name="message" rows="4" placeholder="Write your message here..." required maxlength="3000"></textarea>
+        </div>
+
+        <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-[#07843b] px-5 py-3 text-[11px] font-bold text-white shadow transition hover:bg-green-800">
+          <i class="fa-solid fa-paper-plane"></i>
+          Send Message
+        </button>
+        <p id="formStatus" role="status" aria-live="polite" class="text-center text-[10px]"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAP AND FAQ -->
+  <section class="lower-columns grid grid-cols-2 gap-6 bg-[#f3faef] px-6 py-7 md:px-10">
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm">
+      <p class="text-[9px] font-bold uppercase tracking-[2px] text-green-600">Find us</p>
+      <h2 class="mb-3 mt-1 font-display text-xl font-bold text-[#064725]">
+        Our <span class="text-[#65c638]">Location</span>
+      </h2>
+      <iframe class="map-frame" title="Map of India"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=72.5%2C8%2C88.5%2C35.5&layer=mapnik"
+        loading="lazy"></iframe>
+    </div>
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm">
+      <p class="text-[9px] font-bold uppercase tracking-[2px] text-green-600">Need help?</p>
+      <h2 class="mb-2 mt-1 font-display text-xl font-bold text-[#064725]">
+        Frequently Asked <span class="text-[#65c638]">Questions</span>
+      </h2>
+
+      <div class="faq-item">
+        <button class="faq-question flex w-full items-center justify-between gap-3 py-3 text-left text-[10px] font-bold">
+          What is EcoMove?
+          <i class="faq-arrow fa-solid fa-chevron-down text-[9px] text-green-600 transition"></i>
+        </button>
+        <div class="faq-answer pb-3 text-[10px] leading-5 text-gray-600">
+          EcoMove is an AI-powered eco-friendly transportation planner that helps users explore smarter and more sustainable travel options.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question flex w-full items-center justify-between gap-3 py-3 text-left text-[10px] font-bold">
+          How does EcoMove help the environment?
+          <i class="faq-arrow fa-solid fa-chevron-down text-[9px] text-green-600 transition"></i>
+        </button>
+        <div class="faq-answer pb-3 text-[10px] leading-5 text-gray-600">
+          EcoMove helps users compare transportation choices and understand estimated carbon emissions so they can make more environmentally conscious decisions.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question flex w-full items-center justify-between gap-3 py-3 text-left text-[10px] font-bold">
+          Can I calculate my travel carbon footprint?
+          <i class="faq-arrow fa-solid fa-chevron-down text-[9px] text-green-600 transition"></i>
+        </button>
+        <div class="faq-answer pb-3 text-[10px] leading-5 text-gray-600">
+          Yes. Visit the Carbon Calculator page to estimate the emissions associated with your journey.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question flex w-full items-center justify-between gap-3 py-3 text-left text-[10px] font-bold">
+          How can I contact the EcoMove team?
+          <i class="faq-arrow fa-solid fa-chevron-down text-[9px] text-green-600 transition"></i>
+        </button>
+        <div class="faq-answer pb-3 text-[10px] leading-5 text-gray-600">
+          You can use the message form on this page or contact us using the email and phone details listed above.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GREEN BANNER -->
+  <section class="green-banner">
+    <div class="relative z-10">
+      <h2 class="font-['Caveat'] text-3xl font-bold text-white md:text-4xl">
+        Together for a <span class="text-lime-300">Greener Tomorrow!</span>
+      </h2>
+      <p class="mt-2 text-[10px] leading-5 text-white md:text-xs">
+        Let's build a sustainable future, one journey at a time.
+      </p>
+      <a href="planner.html" class="mt-3 inline-flex items-center gap-2 rounded-full bg-lime-300 px-5 py-2.5 text-[10px] font-bold text-green-950 shadow">
+        Plan Your Journey <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <i class="fa-solid fa-leaf absolute left-5 top-5 text-xl text-lime-400 opacity-80"></i>
+    <i class="fa-solid fa-leaf absolute right-8 top-8 text-xl text-lime-400 opacity-80"></i>
+
+    <div class="footer-grid relative z-10 mx-auto max-w-6xl">
+
+      <!-- BRAND -->
+      <div>
+        <a href="index.html" class="flex items-center gap-2">
+          <!-- EXACT INDEX.HTML LEAF LOGO -->
+          <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+          <div>
+            <h2 class="text-xl font-extrabold leading-none">EcoMove</h2>
+            <p class="mt-1 text-[8px] tracking-wide text-green-100">Travel Smart. Travel Green.</p>
+          </div>
+        </a>
+
+        <p class="mt-3 max-w-[220px] text-[10px] leading-5 text-green-100">
+          Making sustainable transportation simple, smart and accessible for everyone.
+        </p>
+
+        <div class="mt-3 flex gap-3 text-sm">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div>
+        <h3 class="mb-2 text-xs font-bold text-lime-300">Quick Links</h3>
+        <ul class="space-y-2 text-[10px] text-green-100">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="transport.html">Travel</a></li>
+          <li><a href="calculator.html">Calculator</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- NEWSLETTER -->
+      <div>
+        <h3 class="mb-2 text-xs font-bold text-lime-300">Newsletter</h3>
+        <p class="mb-2 text-[10px] leading-5 text-green-100">
+          Stay updated with our eco-friendly travel ideas.
+        </p>
+
+        <form id="newsletterForm" class="flex overflow-hidden rounded-full bg-white">
+          <input type="email" id="newsletterEmail" required placeholder="Your email"
+            class="min-w-0 flex-1 px-3 py-2 text-[10px] text-gray-700 outline-none">
+          <button type="submit" class="shrink-0 bg-lime-400 px-3 text-[10px] font-bold text-green-950">Join</button>
+        </form>
+
+        <p id="newsletterStatus" class="mt-2 text-[9px] text-lime-300"></p>
+      </div>
+
+      <!-- CONTACT -->
+      <div>
+        <h3 class="mb-2 text-xs font-bold text-lime-300">Contact Us</h3>
+        <ul class="space-y-3 text-[10px] text-green-100">
+          <li class="flex items-start gap-2">
+            <i class="fa-solid fa-envelope mt-1 shrink-0 text-lime-300"></i>
+            <span>support@ecomove.com</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i class="fa-solid fa-phone mt-1 shrink-0 text-lime-300"></i>
+            <span>+91 98765 43210</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i class="fa-solid fa-location-dot mt-1 shrink-0 text-lime-300"></i>
+            <span>India</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom relative z-10 mx-auto max-w-6xl">
+      <p class="text-[9px] text-green-200">
+        © 2026 EcoMove. All rights reserved.
+        <span class="mx-2 text-lime-400">|</span>
+        Travel Smart. Travel Green.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE MENU
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // FAQ ACCORDION
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        button.closest('.faq-item').classList.toggle('active');
+      });
+    });
+
+    // CONTACT FORM - SAVE TO MYSQL DATABASE
+
+    document.getElementById('contactForm').addEventListener('submit', async function(event) {
+
+      event.preventDefault();
+
+      const status = document.getElementById('formStatus');
+      const sendButton = this.querySelector('button[type="submit"]');
+
+      const formData = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        subject: document.getElementById('subject').value.trim(),
+        message: document.getElementById('message').value.trim()
+      };
+
+      sendButton.disabled = true;
+      sendButton.innerHTML = 'Sending...';
+
+      status.textContent = '';
+
+      try {
+
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || 'Unable to send your message.');
+        }
+
+        status.className = 'text-center text-[10px] text-green-700';
+        status.textContent = result.message;
+
+        this.reset();
+
+      } catch (error) {
+
+        status.className = 'text-center text-[10px] text-red-600';
+        status.textContent = error.message;
+
+      } finally {
+
+        sendButton.disabled = false;
+        sendButton.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+
+      }
+
+    });
+  </script>
+
+  <script>
+    async function loadContactUser() {
+      try {
+        const response = await fetch("/api/dashboard", {
+          credentials: "same-origin"
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (!data.success || !data.user || !data.user.name) return;
+
+        const authLinks = document.getElementById("contactAuthLinks");
+        if (!authLinks) return;
+
+        authLinks.innerHTML = "";
+
+        const profile = document.createElement("a");
+        profile.href = "/dashboard";
+        profile.className =
+          "flex items-center gap-2 rounded-full border border-white px-5 py-2 text-xs font-bold";
+
+        const icon = document.createElement("i");
+        icon.className = "fa-solid fa-user";
+
+        const name = document.createElement("span");
+        name.textContent = data.user.name;
+
+        profile.appendChild(icon);
+        profile.appendChild(name);
+        authLinks.appendChild(profile);
+
+      } catch (error) {
+        console.error("Contact user loading error:", error);
+      }
+    }
+
+    loadContactUser();
+  </script>
+
+</body>
+</html>

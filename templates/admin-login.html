@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMove | Admin Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body class="min-h-screen bg-[#f4faf5] flex items-center justify-center p-5">
+
+  <div class="w-full max-w-md bg-white rounded-3xl shadow-xl p-9">
+
+    <div class="text-center mb-8">
+      <i class="fa-solid fa-leaf text-5xl text-lime-500"></i>
+      <h1 class="text-3xl font-extrabold text-[#06432f] mt-3">EcoMove</h1>
+      <p class="text-gray-500 text-sm mt-1">Administrator Portal</p>
+    </div>
+
+    <h2 class="text-2xl font-bold text-gray-800 text-center">
+      Admin Login
+    </h2>
+
+    <p class="text-gray-500 text-center text-sm mt-2 mb-7">
+      Sign in to manage your EcoMove platform
+    </p>
+
+    <form id="adminLoginForm" class="space-y-5">
+
+      <div>
+        <label class="block text-sm font-semibold mb-2">Admin Email</label>
+        <input id="email" type="email" required
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600"
+          placeholder="Enter admin email">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-2">Password</label>
+        <input id="password" type="password" required
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600"
+          placeholder="Enter admin password">
+      </div>
+
+      <p id="errorMessage" class="text-red-600 text-sm"></p>
+
+      <button type="submit"
+        class="w-full bg-[#06432f] hover:bg-[#086044] text-white font-bold py-3 rounded-xl">
+        Sign In <i class="fa-solid fa-arrow-right ml-2"></i>
+      </button>
+
+    </form>
+
+    <p class="text-center text-xs text-gray-400 mt-7">
+      EcoMove · Travel Smart. Travel Green.
+    </p>
+
+  </div>
+
+  <script>
+    document.getElementById("adminLoginForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const errorMessage = document.getElementById("errorMessage");
+      errorMessage.textContent = "";
+
+      try {
+        const response = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          window.location.href = result.redirect;
+        } else {
+          errorMessage.textContent = result.message || "Login failed.";
+        }
+      } catch (error) {
+        errorMessage.textContent = "Unable to connect. Please try again.";
+      }
+    });
+  </script>
+
+</body>
+</html>

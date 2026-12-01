@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Cab | EcoMove</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4fbf6;color:#06452f;font-family:'DM Sans',sans-serif}
+.hand{font-family:'Caveat',cursive}
+.green{background:#003d2b}
+.lime{background:#b9f477}
+
+/* NAVBAR */
+.navbar{
+ background:#00472e;
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:10px 5%;
+ position:relative;
+ z-index:50;
+ border-radius:0 0 8% 8% / 0 0 25% 25%;
+ box-shadow:0 4px 15px #00000018;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ color:white;
+ text-decoration:none;
+}
+
+.logo-icon{
+ font-size:34px;
+ color:#a8ed62;
+}
+
+.logo-text h1{
+ font-size:25px;
+ font-weight:800;
+ line-height:1;
+}
+
+.logo-text h1 span{color:#a8ed62}
+
+.logo-text p{
+ font-size:9px;
+ letter-spacing:.5px;
+ color:#ffffffd9;
+ margin-top:5px;
+}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:25px;
+ font-size:13px;
+ font-weight:700;
+}
+
+.nav-links a{
+ color:white;
+ text-decoration:none;
+ transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{color:#a8ed62}
+
+.nav-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.user-icon{
+ color:#a8ed62;
+ font-size:16px;
+}
+
+.login-btn{
+ color:white;
+ border:1px solid #a8ed62;
+ padding:9px 19px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:700;
+ text-decoration:none;
+}
+
+.signup-btn{
+ background:#a8ed62;
+ color:#06432f;
+ padding:10px 19px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
+ text-decoration:none;
+}
+
+.menu-toggle{
+ display:none;
+ background:transparent;
+ color:white;
+ border:0;
+ font-size:23px;
+ cursor:pointer;
+}
+
+.mobile-menu{
+ display:none;
+ position:absolute;
+ top:100%;
+ left:0;
+ width:100%;
+ background:#00472e;
+ padding:15px 6% 22px;
+ z-index:60;
+ border-radius:0 0 18px 18px;
+ box-shadow:0 8px 15px #0002;
+}
+
+.mobile-menu a{
+ display:block;
+ color:white;
+ padding:11px 0;
+ font-size:14px;
+ font-weight:700;
+ text-decoration:none;
+ border-bottom:1px solid #ffffff20;
+}
+
+.mobile-menu a:hover{color:#a8ed62}
+.mobile-menu.show{display:block}
+
+/* HERO */
+.hero{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ border-radius:0 0 34px 34px;
+ min-height:360px;
+}
+
+.hero-image{
+ position:absolute;
+ inset:0 0 0 34%;
+ z-index:-2;
+ background:url('/images/electriccab2.jpg') center/cover;
+}
+
+.hero-overlay{
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background:linear-gradient(to right,#003d2b 0%,#003d2b 45%,rgba(0,61,43,.96) 50%,rgba(0,61,43,.65) 57%,transparent 68%);
+ clip-path:none;
+}
+
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #003d2b18}
+.card img{transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+
+.routes-bg{
+ background:#def4e5;
+ border-radius:50% 50% 0 0/4% 4% 0 0;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+ .nav-links{gap:13px;font-size:11px}
+ .nav-actions{gap:7px}
+ .login-btn,.signup-btn{padding:8px 12px}
+}
+
+@media(max-width:767px){
+ .navbar{
+  padding:10px 5%;
+  min-height:70px;
+ }
+
+ .nav-links,.nav-actions{display:none}
+ .menu-toggle{display:block}
+
+ /* SMALLER MOBILE HERO */
+ .hero{
+  min-height:460px;
+ }
+
+ .hero-image{
+  inset:48% 0 0;
+  background-position:center;
+ }
+
+ .hero-overlay{
+  background:linear-gradient(
+   to bottom,
+   #003d2b 0%,
+   #003d2b 45%,
+   rgba(0,61,43,.15) 75%,
+   transparent 100%
+  );
+  clip-path:none;
+ }
+
+ .hero > div{
+  min-height:0;
+  align-items:flex-start;
+  padding-top:25px;
+  padding-bottom:20px;
+ }
+
+ .routes-bg{border-radius:28px 28px 0 0}
+
+ /* MOBILE FOOTER */
+ footer > div:first-child{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:
+   "brand brand"
+   "quick transport"
+   "follow follow";
+  column-gap:22px;
+  row-gap:22px;
+ }
+
+ footer > div:first-child > div:nth-child(1){grid-area:brand}
+ footer > div:first-child > div:nth-child(2){grid-area:quick}
+ footer > div:first-child > div:nth-child(3){grid-area:transport}
+ footer > div:first-child > div:nth-child(4){grid-area:follow}
+
+ footer > div:first-child > div:nth-child(1) p{
+  max-width:260px;
+ }
+
+ footer > div:first-child > div:nth-child(4) > p{
+  max-width:320px;
+ }
+
+ footer > div:first-child > div:nth-child(4) .mt-3{
+  margin-top:10px;
+ }
+
+ footer > div:first-child > div:nth-child(4) .mt-4{
+  margin-top:12px;
+ }
+
+ footer > div:first-child > div:nth-child(4) .mt-3:last-child{
+  margin-top:10px;
+ }
+}
+
+@media(max-width:420px){
+ .hero{
+  min-height:470px;
+ }
+
+ .hero > div{
+  padding-left:20px;
+  padding-right:20px;
+ }
+
+ .hero h1{
+  font-size:36px;
+ }
+
+ .hero-image{
+  background-position:center;
+ }
+
+ .hero > span{
+  font-size:48px;
+ }
+
+ footer{
+  padding-left:20px;
+  padding-right:20px;
+ }
+
+ footer > div:first-child{
+  column-gap:15px;
+  row-gap:20px;
+ }
+}
+
+@media(max-width:359px){
+ footer > div:first-child{
+  grid-template-columns:1fr;
+  grid-template-areas:
+   "brand"
+   "quick"
+   "transport"
+   "follow";
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+ <a href="index.html" class="logo">
+  <i class="fa-solid fa-leaf logo-icon"></i>
+  <div class="logo-text">
+   <h1>Eco<span>Move</span></h1>
+   <p>Travel Smart. Travel Green.</p>
+  </div>
+ </a>
+
+ <nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="transport.html" class="active">Travel</a>
+  <a href="planner.html">Planner</a>
+  <a href="calculator.html">Calculator</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+ </nav>
+
+ <div class="nav-actions">
+  <i class="fa-regular fa-user user-icon"></i>
+  <a href="login.html" class="login-btn">Login</a>
+  <a href="signup.html" class="signup-btn">Sign Up</a>
+ </div>
+
+ <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+  <i class="fa-solid fa-bars"></i>
+ </button>
+
+ <nav class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="transport.html">Travel</a>
+  <a href="planner.html">Planner</a>
+  <a href="calculator.html">Calculator</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html">Login</a>
+  <a href="signup.html">Sign Up</a>
+ </nav>
+
+</header>
+
+<!-- HERO -->
+<header class="hero">
+ <div class="hero-image"></div>
+ <div class="hero-overlay"></div>
+
+ <div class="mx-auto flex min-h-[360px] max-w-6xl items-center px-6 py-8 md:px-10">
+  <div class="max-w-[390px] text-white">
+
+   <span class="inline-block rounded-full bg-green-800 px-3 py-1.5 text-[9px] font-extrabold uppercase">
+    ⚡ Electric Cab
+   </span>
+
+   <h1 class="mt-3 text-4xl font-extrabold leading-[1.04] tracking-tight md:text-[43px]">
+    Clean Rides.<br>
+    <span class="text-[#b9f477]">A Greener Way</span><br>
+    to Move.
+   </h1>
+
+   <p class="mt-3 max-w-[315px] text-[11px] leading-[1.6] text-green-50">
+    Enjoy comfortable city travel with electric vehicles and make a cleaner choice for your everyday journeys.
+   </p>
+
+   <div class="mt-4 flex flex-wrap gap-5 text-[9px] font-bold">
+
+    <div class="flex items-center gap-2">
+     <span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">🌿</span>
+     <span>Less<br>Emissions</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+     <span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">⚡</span>
+     <span>Electric<br>Power</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+     <span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">🚕</span>
+     <span>Comfortable<br>Travel</span>
+    </div>
+
+   </div>
+
+   <div class="mt-5 flex flex-wrap gap-3">
+    <a href="planner.html" class="lime rounded-full px-5 py-3 text-[10px] font-extrabold text-green-950">
+     Plan Your Journey →
+    </a>
+
+    <a href="#cab-options" class="rounded-full border border-white/70 px-5 py-3 text-[10px] font-bold text-white">
+     Explore Cabs
+    </a>
+   </div>
+
+  </div>
+ </div>
+
+ <span class="absolute bottom-0 right-4 text-6xl text-lime-300"></span>
+</header>
+
+<!-- POPULAR DESTINATIONS -->
+<section id="destinations" class="px-5 py-8 md:px-10">
+ <div class="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[235px_1fr]">
+
+  <div>
+   <p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Popular Destinations</p>
+   <h2 class="mt-1.5 text-2xl font-extrabold leading-tight">Explore Your City</h2>
+   <p class="hand text-3xl leading-8 text-green-700">the greener way</p>
+
+   <p class="mt-2 max-w-[220px] text-[10px] leading-5 text-slate-600">
+    Explore popular Indian cities and plan a convenient electric cab journey.
+   </p>
+
+   <a href="planner.html" class="green mt-3 inline-block rounded-full px-4 py-2.5 text-[9px] font-bold text-white">
+    Explore Destinations →
+   </a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+   <article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+    <img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=500&q=85" alt="Bengaluru city" loading="lazy">
+    <div class="p-2.5">
+     <h3 class="text-[10px] font-extrabold">Bengaluru</h3>
+     <p class="mt-1 text-[9px] text-slate-500">Garden City</p>
+     <p class="mt-1 text-[8px]">📍 Karnataka</p>
+     <a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+    <img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=500&q=85" alt="Delhi city" loading="lazy">
+    <div class="p-2.5">
+     <h3 class="text-[10px] font-extrabold">New Delhi</h3>
+     <p class="mt-1 text-[9px] text-slate-500">Capital City</p>
+     <p class="mt-1 text-[8px]">📍 Delhi</p>
+     <a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+    <img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=500&q=85" alt="Mumbai city" loading="lazy">
+    <div class="p-2.5">
+     <h3 class="text-[10px] font-extrabold">Mumbai</h3>
+     <p class="mt-1 text-[9px] text-slate-500">City of Dreams</p>
+     <p class="mt-1 text-[8px]">📍 Maharashtra</p>
+     <a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+    <img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=85" alt="Hyderabad city" loading="lazy">
+    <div class="p-2.5">
+     <h3 class="text-[10px] font-extrabold">Hyderabad</h3>
+     <p class="mt-1 text-[9px] text-slate-500">City of Pearls</p>
+     <p class="mt-1 text-[8px]">📍 Telangana</p>
+     <a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- ELECTRIC CAB OPTIONS -->
+<section id="cab-options" class="routes-bg px-5 py-10 md:px-10">
+ <div class="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[235px_1fr]">
+
+  <div>
+   <p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Choose Your Ride</p>
+   <h2 class="mt-1.5 text-2xl font-extrabold leading-tight">Electric Cab Options</h2>
+
+   <p class="mt-2 max-w-[220px] text-[10px] leading-5 text-slate-600">
+    Explore electric vehicle types for different city travel needs.
+   </p>
+
+   <a href="planner.html" class="green mt-3 inline-block rounded-full px-4 py-2.5 text-[9px] font-bold text-white">
+    Plan a Journey →
+   </a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+   <article class="card overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+    <img class="h-[95px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=500&q=85" alt="Electric car" loading="lazy">
+    <div class="px-1 pb-1 pt-2">
+     <h3 class="text-[10px] font-extrabold">City EV</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-500">Ideal for everyday city trips.</p>
+     <p class="mt-2 text-[8px] font-bold text-green-700">⚡ Electric vehicle</p>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+    <img class="h-[95px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=500&q=85" alt="Comfort electric car" loading="lazy">
+    <div class="px-1 pb-1 pt-2">
+     <h3 class="text-[10px] font-extrabold">Comfort EV</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-500">Extra space for a relaxed ride.</p>
+     <p class="mt-2 text-[8px] font-bold text-green-700">✓ Comfortable</p>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+    <img class="h-[95px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=500&q=85" alt="Premium car" loading="lazy">
+    <div class="px-1 pb-1 pt-2">
+     <h3 class="text-[10px] font-extrabold">Premium EV</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-500">A refined travel experience.</p>
+     <p class="mt-2 text-[8px] font-bold text-green-700">✦ Premium comfort</p>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+    <img class="h-[95px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=500&q=85" alt="Electric vehicle charging" loading="lazy">
+    <div class="px-1 pb-1 pt-2">
+     <h3 class="text-[10px] font-extrabold">Long-Range EV</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-500">For longer trips between areas.</p>
+     <a href="ev-charging.html" class="mt-2 block text-[8px] font-bold text-green-700">Charging Info →</a>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="px-5 py-9 md:px-10">
+ <div class="mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-[.85fr_1.15fr]">
+
+  <div class="relative">
+   <img class="h-[205px] w-full rounded-[24px] object-cover" src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=85" alt="Electric car on the road" loading="lazy">
+
+   <div class="absolute inset-x-0 bottom-0 rounded-b-[24px] bg-gradient-to-t from-green-950 to-transparent p-4 pt-12 text-white">
+    <p class="hand text-3xl leading-7">Cleaner Rides</p>
+    <p class="hand text-3xl leading-7">Brighter Futures </p>
+   </div>
+  </div>
+
+  <div>
+   <p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Why Choose Electric?</p>
+   <h2 class="mt-1.5 text-xl font-extrabold sm:text-2xl">The Smart &amp; Sustainable Choice</h2>
+
+   <p class="mt-2 text-[10px] leading-5 text-slate-600">
+    Electric vehicles produce no tailpipe emissions while driving and can help reduce urban air pollution.
+   </p>
+
+   <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+
+    <div>
+     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">🌿</span>
+     <h3 class="mt-2 text-[9px] font-extrabold">No Tailpipe Emissions</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-600">Cleaner air on city streets.</p>
+    </div>
+
+    <div>
+     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">⚡</span>
+     <h3 class="mt-2 text-[9px] font-extrabold">Electric Power</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-600">Runs using stored electricity.</p>
+    </div>
+
+    <div>
+     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">◷</span>
+     <h3 class="mt-2 text-[9px] font-extrabold">Quiet Rides</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-600">Quiet and comfortable travel.</p>
+    </div>
+
+    <div>
+     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">✓</span>
+     <h3 class="mt-2 text-[9px] font-extrabold">Future Ready</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-600">A modern mobility choice.</p>
+    </div>
+
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="px-5 pb-8 md:px-10">
+ <div class="relative mx-auto max-w-6xl overflow-hidden rounded-[22px] bg-green-950 px-6 py-6 text-white">
+
+  <img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy">
+
+  <div class="absolute inset-0 bg-gradient-to-r from-green-950 via-green-950/90 to-transparent"></div>
+
+  <div class="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
+   <div class="flex items-start gap-3">
+    <span class="lime flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl text-green-950"></span>
+
+    <div>
+     <p class="text-[8px] font-extrabold uppercase tracking-[.17em] text-lime-300">Ready to Go Green?</p>
+     <h2 class="mt-1 text-lg font-extrabold">Plan Your Electric Cab Journey</h2>
+     <p class="mt-1 text-[9px] text-green-100">Choose a smarter ride for your next trip.</p>
+     <a href="planner.html" class="lime mt-3 inline-block rounded-full px-4 py-2 text-[9px] font-extrabold text-green-950">Start Planning →</a>
+    </div>
+   </div>
+
+   <p class="hand text-3xl leading-8 text-lime-200 sm:mr-5 sm:text-right">
+    Clean Rides,<br>Green Cities 
+   </p>
+
+  </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="green px-6 pb-4 pt-7 text-white md:px-10">
+
+ <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 sm:grid-cols-4">
+
+  <div>
+   <a href="index.html" class="flex items-center gap-2 text-lg font-extrabold">
+    <i class="fa-solid fa-leaf text-2xl text-lime-300"></i>
+    <span>Eco<span class="text-lime-300">Move</span></span>
+   </a>
+
+   <p class="mt-1 text-[9px] text-green-100">Travel Smart. Travel Green.</p>
+
+   <p class="mt-2 max-w-[190px] text-[9px] leading-4 text-green-100/70">
+    Your smart companion for sustainable travel. Discover greener routes and make every journey count.
+   </p>
+  </div>
+
+  <div>
+   <h3 class="text-[10px] font-extrabold text-lime-300">Quick Links</h3>
+   <div class="mt-3 space-y-2 text-[9px] text-green-50">
+    <p><a href="index.html">Home</a></p>
+    <p><a href="transport.html">Travel</a></p>
+    <p><a href="planner.html">Planner</a></p>
+    <p><a href="about.html">About</a></p>
+    <p><a href="calculator.html">Calculator</a></p>
+    <p><a href="contact.html">Contact</a></p>
+   </div>
+  </div>
+
+  <div>
+   <h3 class="text-[10px] font-extrabold text-lime-300">Transport</h3>
+   <div class="mt-3 space-y-2 text-[9px] text-green-50">
+    <p><a href="bus.html">Bus</a></p>
+    <p><a href="metro.html">Metro</a></p>
+    <p><a href="train.html">Train</a></p>
+    <p><a href="electric-cab.html">Electric Cab</a></p>
+    <p><a href="carpooling.html">Carpooling</a></p>
+    <p><a href="bicycle.html">Bicycle</a></p>
+    <p><a href="walking.html">Walking</a></p>
+    <p><a href="ev-charging.html">EV Charging</a></p>
+   </div>
+  </div>
+
+  <div>
+   <h3 class="text-[10px] font-extrabold text-lime-300">Follow Us</h3>
+
+   <div class="mt-3 flex gap-2">
+    <a href="#" aria-label="Facebook" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">f</a>
+    <a href="#" aria-label="Instagram" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">◎</a>
+    <a href="#" aria-label="X" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">𝕏</a>
+    <a href="#" aria-label="LinkedIn" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[9px]">in</a>
+    <a href="#" aria-label="YouTube" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">▶</a>
+   </div>
+
+   <p class="mt-4 text-[9px] leading-4 text-green-100/80">
+    Promoting eco-friendly travel and inspiring everyone to make sustainable choices for a cleaner future.
+   </p>
+
+   <p class="mt-3 text-[11px] font-extrabold text-lime-300">Move Smart. Live Green. </p>
+  </div>
+
+ </div>
+
+ <div class="mx-auto mt-6 max-w-6xl border-t border-white/15 pt-3 text-center text-[8px] text-green-200">
+  © 2026 EcoMove. All rights reserved. Together for a Greener Future.
+ </div>
+
+</footer>
+
+<!-- MOBILE MENU SCRIPT -->
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuToggle.addEventListener("click", function(){
+ mobileMenu.classList.toggle("show");
+
+ const isOpen = mobileMenu.classList.contains("show");
+
+ menuToggle.setAttribute("aria-expanded", isOpen);
+
+ menuToggle.innerHTML = isOpen
+  ? '<i class="fa-solid fa-xmark"></i>'
+  : '<i class="fa-solid fa-bars"></i>';
+});
+
+mobileMenu.querySelectorAll("a").forEach(function(link){
+ link.addEventListener("click", function(){
+  mobileMenu.classList.remove("show");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+ });
+});
+</script>
+
+</body>
+</html>

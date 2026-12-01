@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Train Travel | EcoMove</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    background:#f4fbf6;
+    color:#06452f;
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+}
+img{max-width:100%}
+.hand{font-family:'Caveat',cursive}
+.green{background:#003d2b}
+.lime{background:#b9f477}
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:#00472e;
+    border-radius:0 0 8% 8% / 0 0 25% 25%;
+}
+
+.nav-link{
+    color:white;
+    transition:.2s;
+}
+.nav-link:hover{color:#b9f477}
+
+.mobile-menu{
+    display:none;
+}
+.mobile-menu.show{
+    display:block;
+}
+
+.hero{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    border-radius:0 0 34px 34px;
+    min-height:360px;
+}
+.hero-image{
+    position:absolute;
+    inset:0 0 0 34%;
+    z-index:-2;
+    background:url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1800&q=90') center/cover;
+}
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:linear-gradient(
+        to right,
+        #003d2b 0%,
+        #003d2b 45%,
+        rgba(0,61,43,.96) 50%,
+        rgba(0,61,43,.65) 57%,
+        transparent 68%
+    );
+    clip-path:none;
+}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #003d2b18}
+.card img{transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+
+.routes-bg{
+    background:#def4e5;
+    border-radius:50% 50% 0 0/4% 4% 0 0;
+}
+
+/* TABLET RESPONSIVE */
+@media(min-width:768px) and (max-width:1023px){
+
+    .navbar > div{
+        padding-left:22px;
+        padding-right:22px;
+    }
+
+    .hero-image{
+        inset:0 0 0 28%;
+        background-position:center;
+    }
+
+    .hero-overlay{
+        background:linear-gradient(
+            to right,
+            #003d2b 0%,
+            #003d2b 38%,
+            rgba(0,61,43,.94) 49%,
+            rgba(0,61,43,.55) 65%,
+            transparent 82%
+        );
+    }
+
+    .hero > div:nth-child(3){
+        padding-left:32px;
+        padding-right:32px;
+    }
+
+    .routes-bg{
+        border-radius:35% 35% 0 0/3% 3% 0 0;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:767px){
+
+    .navbar{
+        border-radius:0 0 24px 24px;
+    }
+
+    .navbar > div{
+        padding-left:17px;
+        padding-right:17px;
+    }
+
+    .navbar a i{
+        font-size:29px;
+    }
+
+    .navbar h1{
+        font-size:21px;
+    }
+
+    .mobile-menu{
+        padding-left:3px;
+        padding-right:3px;
+        padding-bottom:16px;
+    }
+
+    .mobile-menu > div{
+        gap:12px;
+        font-size:13px;
+    }
+
+    .mobile-menu .nav-link{
+        padding:2px 0;
+    }
+
+    .mobile-menu .mt-2{
+        gap:10px;
+    }
+
+    .mobile-menu .mt-2 a{
+        padding:9px 15px;
+        font-size:11px;
+    }
+
+    /* HERO - REDUCED MOBILE HEIGHT */
+    .hero{
+        min-height:465px;
+        border-radius:0 0 25px 25px;
+    }
+
+    .hero-image{
+        inset:48% 0 0;
+        background-position:center;
+        background-size:cover;
+    }
+
+    .hero-overlay{
+        background:linear-gradient(
+            to bottom,
+            #003d2b 0%,
+            #003d2b 45%,
+            rgba(0,61,43,.45) 67%,
+            transparent 100%
+        );
+        clip-path:none;
+    }
+
+    .hero > div:nth-child(3){
+        min-height:465px;
+        align-items:flex-start;
+        padding:23px 20px 25px;
+    }
+
+    .hero > div:nth-child(3) > div{
+        max-width:100%;
+    }
+
+    .hero h1{
+        font-size:clamp(31px,8vw,37px);
+        line-height:1.05;
+    }
+
+    .hero p{
+        font-size:10px;
+    }
+
+    .hero > div:nth-child(3) > div > div{
+        column-gap:14px;
+        row-gap:10px;
+    }
+
+    .hero > div:nth-child(3) > div > div:last-child{
+        gap:9px;
+    }
+
+    .hero > div:nth-child(3) > div > div:last-child a{
+        padding:10px 14px;
+        font-size:9px;
+    }
+
+    .hero > span{
+        right:12px;
+        font-size:43px;
+    }
+
+    /* DESTINATIONS */
+    #destinations{
+        padding:28px 17px;
+    }
+
+    #destinations > div{
+        gap:20px;
+    }
+
+    #destinations h2,
+    .routes-bg h2{
+        font-size:22px;
+    }
+
+    #destinations .grid.grid-cols-2{
+        gap:10px;
+    }
+
+    #destinations article{
+        min-width:0;
+    }
+
+    #destinations article img{
+        height:100px;
+    }
+
+    /* TRAIN ROUTES */
+    .routes-bg{
+        border-radius:25px 25px 0 0;
+        padding:30px 17px;
+    }
+
+    .routes-bg > div{
+        gap:20px;
+    }
+
+    .routes-bg .grid.grid-cols-2{
+        gap:10px;
+    }
+
+    .routes-bg article{
+        min-width:0;
+    }
+
+    .routes-bg article img{
+        height:85px;
+    }
+
+    .routes-bg article p{
+        overflow-wrap:anywhere;
+    }
+
+    /* SUSTAINABILITY */
+    body > section:nth-of-type(3){
+        padding:30px 17px;
+    }
+
+    body > section:nth-of-type(3) > div{
+        gap:22px;
+    }
+
+    body > section:nth-of-type(3) img{
+        height:210px;
+    }
+
+    body > section:nth-of-type(3) .grid.grid-cols-2{
+        gap:18px 12px;
+    }
+
+    body > section:nth-of-type(3) h2{
+        font-size:21px;
+        line-height:1.3;
+    }
+
+    /* CTA */
+    body > section:nth-of-type(4){
+        padding:5px 17px 28px;
+    }
+
+    body > section:nth-of-type(4) > div{
+        padding:22px 17px;
+        border-radius:19px;
+    }
+
+    body > section:nth-of-type(4) h2{
+        font-size:17px;
+        line-height:1.4;
+    }
+
+    body > section:nth-of-type(4) .hand{
+        font-size:26px;
+        line-height:1.1;
+        padding-left:52px;
+    }
+
+    /* FOOTER */
+    footer{
+        padding:27px 20px 15px;
+    }
+
+    footer > div:first-child{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:25px 18px;
+    }
+
+    footer > div:first-child > div{
+        min-width:0;
+    }
+
+    footer > div:first-child > div:last-child{
+        grid-column:span 2;
+    }
+
+    footer > div:first-child > div:last-child > div{
+        flex-wrap:wrap;
+    }
+
+    footer > div:last-child{
+        margin-top:22px;
+        padding-top:12px;
+        font-size:8px;
+    }
+}
+
+/* SMALL MOBILE */
+@media(max-width:380px){
+
+    .navbar > div{
+        padding-left:13px;
+        padding-right:13px;
+    }
+
+    .hero{
+        min-height:450px;
+    }
+
+    .hero > div:nth-child(3){
+        min-height:450px;
+        padding-left:16px;
+        padding-right:16px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .hero > div:nth-child(3) > div > div{
+        column-gap:10px;
+    }
+
+    .hero > div:nth-child(3) > div > div:last-child a{
+        padding:9px 11px;
+        font-size:8px;
+    }
+
+    #destinations article img{
+        height:85px;
+    }
+
+    .routes-bg article img{
+        height:75px;
+    }
+
+    body > section:nth-of-type(4) > div{
+        padding:19px 14px;
+    }
+
+    body > section:nth-of-type(4) .hand{
+        font-size:23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+<div class="mx-auto max-w-6xl px-5 py-3">
+
+<div class="flex items-center justify-between gap-3">
+
+<a href="index.html" class="flex items-center gap-3 text-white">
+    <i class="fa-solid fa-leaf text-4xl text-lime-300"></i>
+    <div>
+        <h1 class="text-2xl font-extrabold leading-none">
+            Eco<span class="text-lime-300">Move</span>
+        </h1>
+        <p class="text-[9px] tracking-wide text-white/80">
+            Travel Smart. Travel Green.
+        </p>
+    </div>
+</a>
+
+<!-- DESKTOP NAVIGATION -->
+<div class="hidden items-center gap-5 text-[11px] font-semibold md:flex">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="planner.html" class="nav-link">Planner</a>
+    <a href="transport.html" class="nav-link border-b-2 border-lime-300 pb-1 text-lime-300">Travel</a>
+    <a href="calculator.html" class="nav-link">Calculator</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<!-- LOGIN / SIGNUP -->
+<div class="hidden items-center gap-3 md:flex">
+    <a href="login.html" class="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/40 px-4 py-2 text-[10px] font-bold text-white transition hover:bg-white hover:text-green-900">
+        <i class="fa-regular fa-user"></i>
+        Login
+    </a>
+
+    <a href="signup.html" class="lime whitespace-nowrap rounded-full px-4 py-2 text-[10px] font-extrabold text-green-950 transition hover:bg-lime-200">
+        Sign Up
+    </a>
+</div>
+
+<!-- MOBILE MENU BUTTON -->
+<button id="menuBtn" class="text-2xl text-white md:hidden" aria-label="Toggle navigation" aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="mobile-menu hidden border-t border-white/15 pb-4 pt-3 md:hidden">
+    <div class="flex flex-col gap-3 text-sm font-semibold">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="planner.html" class="nav-link">Planner</a>
+        <a href="transport.html" class="nav-link text-lime-300">Travel</a>
+        <a href="calculator.html" class="nav-link">Calculator</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+
+        <div class="mt-2 flex flex-wrap gap-3">
+            <a href="login.html" class="rounded-full border border-white/50 px-5 py-2 text-xs font-bold text-white">
+                <i class="fa-regular fa-user mr-1"></i> Login
+            </a>
+            <a href="signup.html" class="lime rounded-full px-5 py-2 text-xs font-extrabold text-green-950">
+                Sign Up
+            </a>
+        </div>
+    </div>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+<div class="hero-image"></div>
+<div class="hero-overlay"></div>
+
+<div class="mx-auto flex min-h-[360px] max-w-6xl items-center px-6 py-8 md:px-10">
+<div class="max-w-[390px] text-white">
+
+<span class="inline-block rounded-full bg-green-800 px-3 py-1.5 text-[9px] font-extrabold uppercase">
+🚆 Train Transport
+</span>
+
+<h1 class="mt-3 text-4xl font-extrabold leading-[1.04] tracking-tight md:text-[43px]">
+Travel Far.<br>
+<span class="text-[#b9f477]">Live Greener.</span><br>
+Go Further.
+</h1>
+
+<p class="mt-3 max-w-[315px] text-[11px] leading-[1.6] text-green-50">
+Explore beautiful destinations, enjoy comfortable journeys and choose a smarter way to travel across India.
+</p>
+
+<div class="mt-4 flex flex-wrap gap-5 text-[9px] font-bold">
+<div class="flex items-center gap-2">
+<span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">🌿</span>
+<span>Lower<br>Emissions</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">🚆</span>
+<span>Long-Distance<br>Travel</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">🌍</span>
+<span>Explore<br>More</span>
+</div>
+</div>
+
+<div class="mt-5 flex flex-wrap gap-3">
+<a href="planner.html" class="lime rounded-full px-5 py-3 text-[10px] font-extrabold text-green-950">
+Plan Your Journey →
+</a>
+<a href="#destinations" class="rounded-full border border-white/70 px-5 py-3 text-[10px] font-bold text-white">
+Explore Places
+</a>
+</div>
+</div>
+</div>
+
+<span class="absolute bottom-0 right-4 text-6xl text-lime-300"></span>
+</header>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="px-5 py-8 md:px-10">
+<div class="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[235px_1fr]">
+
+<div>
+<p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Popular Destinations</p>
+<h2 class="mt-1.5 text-2xl font-extrabold leading-tight">Explore Beautiful Places</h2>
+<p class="hand text-3xl leading-8 text-green-700">by Train</p>
+<p class="mt-2 max-w-[220px] text-[10px] leading-5 text-slate-600">
+Discover famous Indian destinations and enjoy the journey along the way.
+</p>
+<a href="planner.html" class="green mt-3 inline-block rounded-full px-4 py-2.5 text-[9px] font-bold text-white">
+Explore Destinations →
+</a>
+</div>
+
+<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+<article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+<img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=500&q=85" alt="Bengaluru city" loading="lazy">
+<div class="p-2.5">
+<h3 class="text-[10px] font-extrabold">Bengaluru</h3>
+<p class="mt-1 text-[9px] text-slate-500">Garden City</p>
+<p class="mt-1 text-[8px]">📍 Karnataka</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+<article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+<img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=500&q=85" alt="Delhi India Gate" loading="lazy">
+<div class="p-2.5">
+<h3 class="text-[10px] font-extrabold">New Delhi</h3>
+<p class="mt-1 text-[9px] text-slate-500">Capital City</p>
+<p class="mt-1 text-[8px]">📍 Delhi</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+<article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+<img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=500&q=85" alt="Mumbai city" loading="lazy">
+<div class="p-2.5">
+<h3 class="text-[10px] font-extrabold">Mumbai</h3>
+<p class="mt-1 text-[9px] text-slate-500">City of Dreams</p>
+<p class="mt-1 text-[8px]">📍 Maharashtra</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+<article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+<img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=85" alt="Hyderabad architecture" loading="lazy">
+<div class="p-2.5">
+<h3 class="text-[10px] font-extrabold">Hyderabad</h3>
+<p class="mt-1 text-[9px] text-slate-500">City of Pearls</p>
+<p class="mt-1 text-[8px]">📍 Telangana</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- POPULAR TRAIN ROUTES -->
+<section class="routes-bg px-5 py-10 md:px-10">
+<div class="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[235px_1fr]">
+
+<div>
+<p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Railway Journeys</p>
+<h2 class="mt-1.5 text-2xl font-extrabold leading-tight">Popular Train Routes</h2>
+<p class="mt-2 max-w-[220px] text-[10px] leading-5 text-slate-600">
+Discover example journeys connecting major Indian cities by rail.
+</p>
+<a href="planner.html" class="green mt-3 inline-block rounded-full px-4 py-2.5 text-[9px] font-bold text-white">
+Plan a Route →
+</a>
+</div>
+
+<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+<article class="card rounded-xl bg-white p-2 shadow-sm">
+<img class="h-[75px] w-full rounded-lg object-cover" src="/images/train1.jpg" alt="Train journey" loading="lazy">
+<div class="px-1 pb-1 pt-2">
+<h3 class="text-[10px] font-extrabold text-green-700">Bengaluru – Chennai</h3>
+<p class="mt-1 text-[8px] text-slate-500">South India journey</p>
+<p class="mt-1.5 text-[8px]">🚆 Intercity</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Plan Journey →</a>
+</div>
+</article>
+
+<article class="card rounded-xl bg-white p-2 shadow-sm">
+<img class="h-[75px] w-full rounded-lg object-cover" src="/images/train3.jpg" alt="Mumbai railway destination" loading="lazy">
+<div class="px-1 pb-1 pt-2">
+<h3 class="text-[10px] font-extrabold text-green-700">Mumbai – Pune</h3>
+<p class="mt-1 text-[8px] text-slate-500">Western India journey</p>
+<p class="mt-1.5 text-[8px]">🚆 Intercity</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Plan Journey →</a>
+</div>
+</article>
+
+<article class="card rounded-xl bg-white p-2 shadow-sm">
+<img class="h-[75px] w-full rounded-lg object-cover" src="/images/train4.jpg" alt="Scenic travel destination" loading="lazy">
+<div class="px-1 pb-1 pt-2">
+<h3 class="text-[10px] font-extrabold text-green-700">Delhi – Agra</h3>
+<p class="mt-1 text-[8px] text-slate-500">Heritage getaway</p>
+<p class="mt-1.5 text-[8px]">🚆 Day trip</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Plan Journey →</a>
+</div>
+</article>
+
+<article class="card rounded-xl bg-white p-2 shadow-sm">
+<img class="h-[75px] w-full rounded-lg object-cover" src="/images/train2.jpg" alt="Scenic mountain destination" loading="lazy">
+<div class="px-1 pb-1 pt-2">
+<h3 class="text-[10px] font-extrabold text-green-700">Scenic Rail Trips</h3>
+<p class="mt-1 text-[8px] text-slate-500">Discover India's landscapes</p>
+<p class="mt-1.5 text-[8px]">🌄 Leisure</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="px-5 py-9 md:px-10">
+<div class="mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-[.85fr_1.15fr]">
+
+<div class="relative">
+<img class="h-[205px] w-full rounded-[24px] object-cover" src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=85" alt="Train travelling through the landscape" loading="lazy">
+<div class="absolute inset-x-0 bottom-0 rounded-b-[24px] bg-gradient-to-t from-green-950 to-transparent p-4 pt-12 text-white">
+<p class="hand text-3xl leading-7">Beautiful Journeys</p>
+<p class="hand text-3xl leading-7">A Greener Future 🌿</p>
+</div>
+</div>
+
+<div>
+<p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Why Choose Train?</p>
+<h2 class="mt-1.5 text-xl font-extrabold sm:text-2xl">The Smart &amp; Sustainable Choice</h2>
+<p class="mt-2 text-[10px] leading-5 text-slate-600">
+Rail travel can move many passengers efficiently and may reduce emissions per passenger compared with travelling alone by car.
+</p>
+
+<div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+
+<div>
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">🌿</span>
+<h3 class="mt-2 text-[9px] font-extrabold">Eco Friendly</h3>
+<p class="mt-1 text-[8px] leading-4 text-slate-600">Potentially lower emissions per passenger.</p>
+</div>
+
+<div>
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">🛤️</span>
+<h3 class="mt-2 text-[9px] font-extrabold">Long Distance</h3>
+<p class="mt-1 text-[8px] leading-4 text-slate-600">Connect cities across India.</p>
+</div>
+
+<div>
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">◷</span>
+<h3 class="mt-2 text-[9px] font-extrabold">Relax &amp; Travel</h3>
+<p class="mt-1 text-[8px] leading-4 text-slate-600">Enjoy the journey along the way.</p>
+</div>
+
+<div>
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">✓</span>
+<h3 class="mt-2 text-[9px] font-extrabold">Connected Cities</h3>
+<p class="mt-1 text-[8px] leading-4 text-slate-600">Access major destinations.</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="px-5 pb-8 md:px-10">
+<div class="relative mx-auto max-w-6xl overflow-hidden rounded-[22px] bg-green-950 px-6 py-6 text-white">
+
+<img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy">
+<div class="absolute inset-0 bg-gradient-to-r from-green-950 via-green-950/90 to-transparent"></div>
+
+<div class="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
+<div class="flex items-start gap-3">
+<span class="lime flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl text-green-950">🌿</span>
+<div>
+<p class="text-[8px] font-extrabold uppercase tracking-[.17em] text-lime-300">Ready to Explore?</p>
+<h2 class="mt-1 text-lg font-extrabold">Plan Your Train Journey Today</h2>
+<p class="mt-1 text-[9px] text-green-100">Choose a route and discover a greener way to travel.</p>
+<a href="planner.html" class="lime mt-3 inline-block rounded-full px-4 py-2 text-[9px] font-extrabold text-green-950">Start Planning →</a>
+</div>
+</div>
+
+<p class="hand text-3xl leading-8 text-lime-200 sm:mr-5 sm:text-right">
+Travel Far,<br>Leave Less Behind 🌿
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="green px-6 pb-4 pt-7 text-white md:px-10">
+<div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 sm:grid-cols-4">
+
+<div>
+<a href="index.html" class="inline-flex items-center gap-2">
+    <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+    <div>
+        <h2 class="text-lg font-extrabold leading-none">
+            Eco<span class="text-lime-300">Move</span>
+        </h2>
+        <p class="mt-1 text-[8px] tracking-wide text-white/80">
+            Travel Smart. Travel Green.
+        </p>
+    </div>
+</a>
+<p class="mt-2 max-w-[190px] text-[9px] leading-4 text-green-100/70">Discover more sustainable ways to travel.</p>
+</div>
+
+<div>
+<h3 class="text-[10px] font-extrabold text-lime-300">Explore</h3>
+<div class="mt-3 space-y-2 text-[9px] text-green-50">
+<p><a href="index.html">Home</a></p>
+<p><a href="bus.html">Bus</a></p>
+<p><a href="metro.html">Metro</a></p>
+<p><a href="train.html">Train</a></p>
+</div>
+</div>
+
+<div>
+<h3 class="text-[10px] font-extrabold text-lime-300">Quick Links</h3>
+<div class="mt-3 space-y-2 text-[9px] text-green-50">
+<p><a href="planner.html">Planner</a></p>
+<p><a href="about.html">About</a></p>
+<p><a href="calculator.html">Calculator</a></p>
+<p><a href="contact.html">Contact</a></p>
+<p><a href="login.html">Login</a></p>
+</div>
+</div>
+
+<div>
+<h3 class="text-[10px] font-extrabold text-lime-300">Follow Us</h3>
+<div class="mt-3 flex gap-2">
+<a href="#" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">f</a>
+<a href="#" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">◎</a>
+<a href="#" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">𝕏</a>
+<a href="#" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[9px]">in</a>
+<a href="#" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">▶</a>
+</div>
+</div>
+
+</div>
+
+<div class="mx-auto mt-6 max-w-6xl border-t border-white/15 pt-3 text-center text-[8px] text-green-200">
+© 2026 EcoMove. All rights reserved.
+</div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.addEventListener("click", function () {
+    mobileMenu.classList.toggle("show");
+
+    const isOpen = mobileMenu.classList.contains("show");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+
+    menuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+});
+</script>
+
+</body>
+</html>

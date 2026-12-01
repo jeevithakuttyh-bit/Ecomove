@@ -1,0 +1,1413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoMove | Smart Journey Planner</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      font-family: "DM Sans", sans-serif;
+    }
+
+    body {
+      background: #f4faf5;
+      color: #103e2c;
+    }
+
+    .display-font {
+      font-family: "Playfair Display", serif;
+    }
+
+    .forest {
+      background: #063e2c;
+    }
+
+    .light-green {
+      background: #e9f8e9;
+    }
+
+    .lime {
+      color: #a8ed62;
+    }
+
+    .green-button {
+      background: #07834c;
+      transition: 0.25s;
+    }
+
+    .green-button:hover {
+      background: #05653b;
+      transform: translateY(-2px);
+    }
+
+    .soft-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #dceee1;
+      box-shadow: 0 10px 35px rgba(10, 75, 44, 0.07);
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(3, 53, 37, 0.94), rgba(3, 53, 37, 0.35)),
+        url("/images/transport.jpg.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-curve {
+      border-top-left-radius: 65px;
+      border-top-right-radius: 65px;
+      border-bottom-left-radius: 65px;
+      border-bottom-right-radius: 65px;
+    }
+
+    .sidebar-link {
+      transition: 0.25s;
+    }
+
+    .sidebar-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(3px);
+    }
+
+    .sidebar-link.active {
+      background: #a8ed62;
+      color: #073c29;
+      font-weight: 700;
+    }
+
+    #map {
+      height: 385px;
+      width: 100%;
+      border-radius: 22px;
+      z-index: 1;
+    }
+
+    .info-card {
+      border: 1px solid #dcefe3;
+      background: linear-gradient(135deg, #ffffff, #f3fbf4);
+      transition: 0.25s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(12, 91, 50, 0.08);
+    }
+
+    .transport-card {
+      border: 1px solid #d8eee0;
+      background: #f7fcf8;
+      transition: 0.25s;
+    }
+
+    .transport-card:hover {
+      border-color: #2caa65;
+      transform: translateY(-3px);
+    }
+
+    .transport-card.recommended {
+      border: 1.5px solid #25a45b;
+      background: #eaf9eb;
+    }
+
+    .footer-curve {
+      border-top-left-radius: 80px;
+      border-top-right-radius: 80px;
+    }
+
+    .leaf-decoration {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 1023px) {
+      #map {
+        height: 350px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="forest fixed left-0 top-0 z-40 hidden h-screen w-44 flex-col p-5 text-white lg:flex">
+
+    <div class="mb-12">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+        <span class="text-2xl font-bold">EcoMove</span>
+      </div>
+
+      <p class="mt-1 text-sm text-green-100">
+        Travel Smart.
+        <br>
+        Go Green.
+      </p>
+    </div>
+
+    <nav class="space-y-3 text-sm">
+
+      <a href="index.html" class="sidebar-link block rounded-xl px-3 py-3">
+        <i class="fa-solid fa-house mr-2"></i> Home
+      </a>
+
+      <a href="transport.html" class="sidebar-link block rounded-xl px-3 py-3">
+        <i class="fa-solid fa-plane mr-2"></i> Travel
+      </a>
+
+      <a href="planner.html" class="sidebar-link active block rounded-xl px-3 py-3">
+        <i class="fa-solid fa-location-dot mr-2"></i> Planner
+      </a>
+
+      <a href="calculator.html" class="sidebar-link block rounded-xl px-3 py-3">
+        <i class="fa-solid fa-calculator mr-2"></i> Calculator
+      </a>
+
+      <a href="about.html" class="sidebar-link block rounded-xl px-3 py-3">
+        <i class="fa-regular fa-circle-info mr-2"></i> About
+      </a>
+
+      <a href="contact.html" class="sidebar-link block rounded-xl px-3 py-3">
+        <i class="fa-regular fa-envelope mr-2"></i> Contact
+      </a>
+
+      <a id="sidebarLoginLink" href="login.html" class="sidebar-link block rounded-xl px-3 py-3">
+        <i class="fa-solid fa-user mr-2"></i>
+        <span id="sidebarUserName">Login</span>
+      </a>
+
+      <a href="dashboard.html" class="sidebar-link block rounded-xl px-3 py-3">
+        <i class="fa-solid fa-gear mr-2"></i> Dashboard
+      </a>
+
+    </nav>
+
+    <div class="mt-auto">
+      <p class="display-font text-xl italic text-green-100">
+        Small choices.
+      </p>
+
+      <p class="display-font text-xl italic lime">
+        Big impact.
+      </p>
+
+      <div class="mt-5 text-3xl"></div>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="min-h-screen lg:ml-44 lg:pl-4">
+
+    <!-- HERO SECTION -->
+    <section class="hero hero-curve relative mt-4 overflow-hidden px-5 pb-28 pt-12 text-white md:px-10 lg:px-12">
+
+      <div class="relative z-10 max-w-2xl">
+
+        <p class="display-font mb-3 text-2xl italic text-lime-300">
+          Plan Your Journey
+        </p>
+
+        <h1 class="text-4xl font-bold leading-tight md:text-5xl">
+          Smarter Routes for a
+          <span class="display-font text-5xl italic text-lime-300 md:text-6xl">
+            Greener
+          </span>
+          Tomorrow
+        </h1>
+
+        <p class="mt-5 max-w-xl text-sm leading-6 text-green-50 md:text-base">
+          Discover better routes, live weather and eco-friendly travel
+          recommendations for a cleaner and healthier planet.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- JOURNEY SEARCH -->
+    <section class="relative z-20 -mt-16 px-5 md:px-8 lg:px-12">
+
+      <div class="soft-card rounded-3xl p-5 md:p-7">
+
+        <div class="mb-5 flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-2xl">
+            📍
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold">
+              Plan Your Journey
+            </h2>
+
+            <p class="text-sm text-slate-500">
+              Enter your starting point and destination.
+            </p>
+          </div>
+        </div>
+
+        <form id="routeForm" class="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr_auto]">
+
+          <div>
+            <label for="start" class="mb-2 block text-sm font-semibold text-green-900">
+              From
+            </label>
+
+            <div class="flex items-center rounded-2xl border border-green-100 bg-white px-4">
+              <span class="mr-2 text-lg text-green-700">📍</span>
+
+              <input
+                id="start"
+                required
+                type="text"
+                placeholder="Enter start location (e.g. Bengaluru)"
+                class="w-full py-4 text-sm outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="destination" class="mb-2 block text-sm font-semibold text-green-900">
+              To
+            </label>
+
+            <div class="flex items-center rounded-2xl border border-green-100 bg-white px-4">
+              <span class="mr-2 text-lg text-green-700">📍</span>
+
+              <input
+                id="destination"
+                required
+                type="text"
+                placeholder="Enter destination (e.g. Mysuru)"
+                class="w-full py-4 text-sm outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-end">
+            <button
+              type="submit"
+              class="green-button flex w-full items-center justify-center gap-2 rounded-2xl px-7 py-4 font-semibold text-white lg:w-auto"
+            >
+              <span>➤</span>
+              Plan Route
+            </button>
+          </div>
+
+        </form>
+
+        <p id="status" class="mt-4 text-sm text-slate-500">
+          Enter two locations to plan your eco-friendly journey.
+        </p>
+
+        <!-- SUBMIT JOURNEY -->
+        <div id="submitJourneyContainer" class="mt-5 hidden">
+          <button
+            id="submitJourneyButton"
+            type="button"
+            class="green-button flex w-full items-center justify-center gap-2 rounded-2xl px-7 py-4 font-semibold text-white md:w-auto"
+          >
+            <i class="fa-solid fa-paper-plane"></i>
+            Submit Journey
+          </button>
+
+          <p id="submitJourneyStatus" class="mt-3 text-sm text-slate-500"></p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MAIN DASHBOARD -->
+    <section id="plannerResults" class="hidden px-5 py-8 md:px-8 lg:px-12">
+
+      <div class="grid grid-cols-1 gap-6 xl:grid-cols-[1.65fr_1fr]">
+
+        <!-- LEFT SIDE -->
+        <div class="space-y-6">
+
+          <!-- MAP -->
+          <section class="soft-card rounded-3xl p-4 md:p-5">
+
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">🗺️</span>
+
+                <div>
+                  <h2 class="text-xl font-bold">
+                    Live Route Map
+                  </h2>
+
+                  <p class="text-xs text-slate-500">
+                    View your planned route
+                  </p>
+                </div>
+              </div>
+
+              <span class="rounded-full bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700">
+                🔵 Blue line = Route
+              </span>
+
+            </div>
+
+            <div id="map"></div>
+
+          </section>
+
+
+          <!-- TRANSPORT OPTIONS -->
+          <section class="soft-card rounded-3xl p-5">
+
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+
+              <div>
+                <h2 class="text-xl font-bold">
+                  Available Transport Options
+                </h2>
+
+                <p class="mt-1 text-sm text-slate-500">
+                  Compare and choose an eco-friendly way to travel.
+                </p>
+              </div>
+
+              <span class="rounded-full bg-green-50 px-3 py-2 text-xs font-semibold text-green-700">
+                🍃 Lower emissions
+              </span>
+
+            </div>
+
+            <div id="transport" class="grid grid-cols-2 gap-3 md:grid-cols-3">
+
+              <div class="transport-card rounded-2xl p-4">
+                <div class="text-2xl">🚌</div>
+                <p class="mt-3 font-bold">Bus</p>
+                <p class="mt-1 text-xs text-slate-500">Shared travel</p>
+                <p class="mt-3 text-xs text-green-700">Lower emissions</p>
+              </div>
+
+              <div class="transport-card rounded-2xl p-4">
+                <div class="text-2xl">🚆</div>
+                <p class="mt-3 font-bold">Train</p>
+                <p class="mt-1 text-xs text-slate-500">Comfortable travel</p>
+                <p class="mt-3 text-xs text-green-700">Low emissions</p>
+              </div>
+
+              <div class="transport-card rounded-2xl p-4">
+                <div class="text-2xl">🚇</div>
+                <p class="mt-3 font-bold">Metro</p>
+                <p class="mt-1 text-xs text-slate-500">City routes</p>
+                <p class="mt-3 text-xs text-green-700">Efficient choice</p>
+              </div>
+
+              <div class="transport-card rounded-2xl p-4">
+                <div class="text-2xl">🚗</div>
+                <p class="mt-3 font-bold">Electric Cab</p>
+                <p class="mt-1 text-xs text-slate-500">Private ride</p>
+                <p class="mt-3 text-xs text-green-700">Cleaner option</p>
+              </div>
+
+              <div class="transport-card rounded-2xl p-4">
+                <div class="text-2xl">🚲</div>
+                <p class="mt-3 font-bold">Bicycle</p>
+                <p class="mt-1 text-xs text-slate-500">Active travel</p>
+                <p class="mt-3 text-xs text-green-700">Zero direct emissions</p>
+              </div>
+
+              <div class="transport-card rounded-2xl p-4">
+                <div class="text-2xl">🚶</div>
+                <p class="mt-3 font-bold">Walking</p>
+                <p class="mt-1 text-xs text-slate-500">Short distances</p>
+                <p class="mt-3 text-xs text-green-700">Zero direct emissions</p>
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="space-y-6">
+
+          <!-- WEATHER -->
+          <section class="soft-card overflow-hidden rounded-3xl">
+
+            <div class="relative overflow-hidden bg-gradient-to-br from-sky-100 to-blue-50 p-6">
+
+              <div class="absolute right-4 top-3 text-6xl opacity-50">
+                ☁️
+              </div>
+
+              <div class="relative z-10">
+
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">🌤️</span>
+
+                  <h2 class="text-lg font-bold text-green-950">
+                    Live Weather
+                  </h2>
+                </div>
+
+                <div id="weather" class="mt-5 text-sm text-slate-600">
+                  <p class="font-semibold text-green-950">
+                    Destination weather
+                  </p>
+
+                  <p class="mt-2 text-4xl font-bold text-green-950">
+                    --°C
+                  </p>
+
+                  <p class="mt-2">
+                    Weather information will appear after route search.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- AI RECOMMENDATION -->
+          <section class="soft-card rounded-3xl p-6">
+
+            <div class="mb-4 flex items-center justify-between gap-3">
+
+              <div class="flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-2xl">
+                  🤖
+                </div>
+
+                <h2 class="text-lg font-bold">
+                  AI Travel Recommendation
+                </h2>
+              </div>
+
+              <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
+                🍃 Eco
+              </span>
+
+            </div>
+
+            <div id="ai" class="rounded-2xl bg-green-50 p-4 text-sm leading-6 text-slate-600">
+              Your eco-friendly travel recommendation will appear here
+              after you search for a route.
+            </div>
+
+          </section>
+
+
+          <!-- ROUTE SUMMARY -->
+          <section class="soft-card rounded-3xl p-6">
+
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-2xl">
+                🧭
+              </div>
+
+              <h2 class="text-lg font-bold">
+                Route Summary
+              </h2>
+            </div>
+
+            <div id="summary" class="space-y-3 text-sm text-slate-600">
+
+              <div class="flex items-center justify-between rounded-xl bg-green-50 p-3">
+                <span>Distance</span>
+                <strong>--</strong>
+              </div>
+
+              <div class="flex items-center justify-between rounded-xl bg-green-50 p-3">
+                <span>Duration</span>
+                <strong>--</strong>
+              </div>
+
+              <div class="flex items-center justify-between rounded-xl bg-green-50 p-3">
+                <span>CO₂ Emissions</span>
+                <strong>--</strong>
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- ECO TIP -->
+          <section class="forest relative overflow-hidden rounded-3xl p-6 text-white">
+
+            <p class="text-sm font-semibold text-lime-300">
+              EcoMove Travel Tip
+            </p>
+
+            <h3 class="display-font mt-3 text-2xl italic">
+              Every journey can make a difference.
+            </h3>
+
+            <p class="mt-3 text-sm leading-6 text-green-100">
+              Choose shared transport whenever possible and help reduce
+              your carbon footprint.
+            </p>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="forest footer-curve px-6 pb-8 pt-14 text-white md:px-10 lg:px-12">
+
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+
+        <div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+            <span class="text-2xl font-bold">EcoMove</span>
+          </div>
+
+          <p class="mt-3 text-sm text-green-100">
+            Travel Smart. Go Green.
+          </p>
+
+          <p class="mt-4 max-w-xs text-sm leading-6 text-green-200">
+            Building a cleaner future through smarter and more sustainable transportation.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lime-300">
+            Quick Links
+          </h3>
+
+          <div class="mt-4 space-y-3 text-sm text-green-100">
+            <a href="index.html" class="block hover:text-lime-300">Home</a>
+            <a href="transport.html" class="block hover:text-lime-300">Travel</a>
+            <a href="planner.html" class="block hover:text-lime-300">Planner</a>
+            <a href="calculator.html" class="block hover:text-lime-300">Calculator</a>
+            <a href="about.html" class="block hover:text-lime-300">About</a>
+            <a href="contact.html" class="block hover:text-lime-300">Contact</a>
+            <a href="login.html" class="block hover:text-lime-300">Login</a>
+            <a href="dashboard.html" class="block hover:text-lime-300">Dashboard</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lime-300">
+            Stay Connected
+          </h3>
+
+          <p class="mt-4 text-sm text-green-100">
+            Explore greener ways to move every day.
+          </p>
+
+          <div class="mt-5 flex gap-3 text-xl">
+            <span>🌐</span>
+            <span>📸</span>
+            <span>▶️</span>
+            <span>💚</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-12 border-t border-green-800 pt-6 text-center text-sm text-green-200">
+        © 2026 EcoMove. Travel Smart. Go Green.
+      </div>
+
+    </footer>
+
+  </main>
+
+
+  <!-- LOGIN REQUIRED POPUP -->
+  <div id="loginModal"
+       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 px-5">
+
+    <div class="w-full max-w-md rounded-3xl bg-white p-7 text-center shadow-2xl">
+
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl">
+        🔒
+      </div>
+
+      <h2 class="mt-5 text-2xl font-bold text-green-950">
+        Login Required
+      </h2>
+
+      <p class="mt-3 text-sm leading-6 text-slate-600">
+        Please login or register to plan your journey and access
+        EcoMove's smart travel features.
+      </p>
+
+      <div class="mt-7 grid grid-cols-2 gap-3">
+
+        <a id="plannerLoginLink"
+           href="/login.html?next=%2Fplanner.html%3Fresume%3D1"
+           class="green-button rounded-xl px-5 py-3 font-semibold text-white">
+          Login
+        </a>
+
+        <a id="plannerRegisterLink"
+           href="/registration.html?next=%2Fplanner.html%3Fresume%3D1"
+           class="rounded-xl border border-green-600 px-5 py-3 font-semibold text-green-800 hover:bg-green-50">
+          Register
+        </a>
+
+      </div>
+
+      <button id="closeLoginModal"
+              type="button"
+              class="mt-5 text-sm font-medium text-slate-500 hover:text-green-800">
+        Maybe Later
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    // ==========================================
+    // COMMON HELPERS
+    // ==========================================
+
+    function showText(id, html) {
+      document.getElementById(id).innerHTML = html;
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function (character) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[character];
+      });
+    }
+
+    async function readJSON(response) {
+      try {
+        return await response.json();
+      } catch {
+        throw new Error(
+          "The server returned an invalid response. Please check the Flask terminal."
+        );
+      }
+    }
+
+
+    // ==========================================
+    // LOAD LOGGED-IN USER NAME
+    // ==========================================
+
+async function loadPlannerUser() {
+    const nameElement = document.getElementById("sidebarUserName");
+    const loginLink = document.getElementById("sidebarLoginLink");
+
+    try {
+        const response = await fetch("/api/current-user", {
+            method: "GET",
+            credentials: "same-origin",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (!response.ok) {
+            nameElement.textContent = "Login";
+            loginLink.href = "login.html";
+            return;
+        }
+
+        const data = await readJSON(response);
+
+        if (data.logged_in && data.user && data.user.name) {
+            nameElement.textContent = data.user.name;
+            loginLink.href = "dashboard.html";
+            loginLink.title = "Logged in as " + data.user.name;
+        } else {
+            nameElement.textContent = "Login";
+            loginLink.href = "login.html";
+        }
+
+    } catch (error) {
+        console.error("EcoMove user loading error:", error);
+    }
+}
+
+loadPlannerUser();
+    // ==========================================
+    // INITIALIZE MAP
+    // ==========================================
+
+    const map = L.map("map").setView([12.9716, 77.5946], 8);
+
+    L.tileLayer(
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        attribution: "© OpenStreetMap contributors"
+      }
+    ).addTo(map);
+
+
+    let routeLine = null;
+    let startMarker = null;
+    let destinationMarker = null;
+
+    let latestPlanData = null;
+
+
+    // ==========================================
+    // LOGIN POPUP
+    // ==========================================
+
+    function showLoginModal() {
+
+      const modal = document.getElementById("loginModal");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+    }
+
+
+    function closeLoginModal() {
+
+      const modal = document.getElementById("loginModal");
+
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+
+    }
+
+
+    function savePendingJourney(start, destination) {
+
+      sessionStorage.setItem("ecoPendingStart", start);
+      sessionStorage.setItem("ecoPendingDestination", destination);
+
+    }
+
+
+    document
+      .getElementById("closeLoginModal")
+      .addEventListener("click", closeLoginModal);
+
+
+    // ==========================================
+    // RESTORE LOCATIONS AFTER LOGIN
+    // ==========================================
+
+    const plannerParams = new URLSearchParams(window.location.search);
+
+    if (plannerParams.get("resume") === "1") {
+
+      const savedStart = sessionStorage.getItem("ecoPendingStart");
+      const savedDestination = sessionStorage.getItem("ecoPendingDestination");
+
+      if (savedStart && savedDestination) {
+
+        document.getElementById("start").value = savedStart;
+        document.getElementById("destination").value = savedDestination;
+
+        sessionStorage.removeItem("ecoPendingStart");
+        sessionStorage.removeItem("ecoPendingDestination");
+
+        window.addEventListener("load", function () {
+
+          document.getElementById("routeForm").requestSubmit();
+
+        });
+
+      }
+
+      window.history.replaceState({}, document.title, "/planner.html");
+
+    }
+
+
+    // ==========================================
+    // DRAW ROUTE ON MAP
+    // ==========================================
+
+    function drawRoute(coords) {
+
+      if (!Array.isArray(coords) || coords.length < 2) {
+        throw new Error("The route coordinates returned by the server are invalid.");
+      }
+
+      if (routeLine) {
+        map.removeLayer(routeLine);
+      }
+
+      if (startMarker) {
+        map.removeLayer(startMarker);
+      }
+
+      if (destinationMarker) {
+        map.removeLayer(destinationMarker);
+      }
+
+      routeLine = L.polyline(
+        coords,
+        {
+          color: "#147df5",
+          weight: 6,
+          opacity: 0.95
+        }
+      ).addTo(map);
+
+      startMarker = L.marker(coords[0])
+        .addTo(map)
+        .bindPopup("Start location");
+
+      destinationMarker = L.marker(coords[coords.length - 1])
+        .addTo(map)
+        .bindPopup("Destination");
+
+      map.fitBounds(
+        routeLine.getBounds(),
+        {
+          padding: [25, 25]
+        }
+      );
+
+    }
+
+
+    // ==========================================
+    // TRANSPORT OPTIONS
+    // CORRECT BACKEND FIELD NAMES
+    // ==========================================
+
+    function showTransportOptions(options) {
+
+      if (!Array.isArray(options) || !options.length) {
+        showText(
+          "transport",
+          '<p class="col-span-full text-sm text-slate-500">No transport options were returned.</p>'
+        );
+        return;
+      }
+
+      const icons = {
+        "Bus": "🚌",
+        "Train": "🚆",
+        "Metro": "🚇",
+        "Electric Cab": "🚗",
+        "Electric Vehicle": "🚗",
+        "Car": "🚘",
+        "Bicycle": "🚲",
+        "Walking": "🚶"
+      };
+
+      const html = options.map((option) => {
+
+        // Backend returns mode and estimated_emission.
+        const mode = option.mode || option.name || "Transport";
+        const emission = option.estimated_emission ?? option.emissions ?? "—";
+        const icon = option.icon || icons[mode] || "🚍";
+        const status = option.status || option.description || "Transport option";
+
+        const recommendedMode =
+          latestPlanData?.ai?.recommended_mode ||
+          latestPlanData?.ai?.recommended_transport ||
+          "";
+
+        const isRecommended =
+          recommendedMode.toLowerCase() === mode.toLowerCase();
+
+        return `
+          <div class="transport-card ${isRecommended ? "recommended" : ""} rounded-2xl p-4">
+
+            <div class="text-2xl">${escapeHTML(icon)}</div>
+
+            <p class="mt-3 font-bold">
+              ${escapeHTML(mode)}
+            </p>
+
+            <p class="mt-1 text-xs text-slate-500">
+              ${escapeHTML(status)}
+            </p>
+
+            <p class="mt-3 text-xs font-semibold text-green-700">
+              ${escapeHTML(emission)} kg CO₂
+            </p>
+
+            ${isRecommended ? `
+              <span class="mt-2 inline-block rounded-full bg-green-200 px-2 py-1 text-xs font-bold text-green-900">
+                AI Recommended
+              </span>
+            ` : ""}
+
+          </div>
+        `;
+
+      }).join("");
+
+      showText("transport", html);
+
+    }
+
+
+    // ==========================================
+    // ROUTE SUMMARY
+    // ==========================================
+
+    function showRouteSummary(route, start, destination, options) {
+
+      const validOptions = Array.isArray(options) ? options : [];
+
+      let lowestEmissionOption = null;
+
+      validOptions.forEach((option) => {
+
+        const emission = Number(option.estimated_emission);
+
+        if (Number.isFinite(emission)) {
+
+          if (
+            lowestEmissionOption === null ||
+            emission < lowestEmissionOption.emission
+          ) {
+            lowestEmissionOption = {
+              mode: option.mode,
+              emission: emission
+            };
+          }
+
+        }
+
+      });
+
+      let emissionHTML = "Not available";
+
+      if (lowestEmissionOption) {
+
+        emissionHTML = `
+          ${lowestEmissionOption.emission.toFixed(2)} kg CO₂
+          <span class="block text-xs font-normal text-slate-500">
+            Lowest estimate: ${escapeHTML(lowestEmissionOption.mode)}
+          </span>
+        `;
+
+      }
+
+      showText(
+        "summary",
+        `
+          <div class="rounded-xl bg-green-50 p-3">
+            <p class="text-xs text-slate-500">From</p>
+            <p class="mt-1 font-semibold text-green-950">
+              ${escapeHTML(route.start || start)}
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-green-50 p-3">
+            <p class="text-xs text-slate-500">To</p>
+            <p class="mt-1 font-semibold text-green-950">
+              ${escapeHTML(route.destination || destination)}
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between rounded-xl bg-green-50 p-3">
+            <span>Distance</span>
+            <strong>${escapeHTML(route.distance || route.distance_km || "—")}</strong>
+          </div>
+
+          <div class="flex items-center justify-between rounded-xl bg-green-50 p-3">
+            <span>Duration</span>
+            <strong>${escapeHTML(route.duration || "—")}</strong>
+          </div>
+
+          <div class="rounded-xl bg-green-50 p-3">
+            <div class="flex items-center justify-between gap-2">
+              <span>CO₂ Emissions</span>
+              <strong>${emissionHTML}</strong>
+            </div>
+          </div>
+        `
+      );
+
+    }
+
+
+    // ==========================================
+    // WEATHER DISPLAY
+    // ==========================================
+
+    function showWeather(weather, destination) {
+
+      if (!weather) {
+        showText(
+          "weather",
+          '<p class="text-sm text-slate-600">Weather information is currently unavailable.</p>'
+        );
+        return;
+      }
+
+      showText(
+        "weather",
+        `
+          <p class="font-semibold text-green-950">
+            📍 ${escapeHTML(weather.location || destination)}
+          </p>
+
+          <p class="mt-2 text-4xl font-bold text-green-950">
+            ${escapeHTML(weather.temperature ?? "—")}°C
+          </p>
+
+          <p class="mt-2 font-medium text-slate-700">
+            ${escapeHTML(weather.description || "Current conditions received")}
+          </p>
+
+          <div class="mt-4 grid grid-cols-2 gap-3 text-xs text-slate-600">
+
+            <div class="rounded-xl bg-white/70 p-3">
+              <p>💧 Humidity</p>
+              <strong>${escapeHTML(weather.humidity ?? "—")}%</strong>
+            </div>
+
+            <div class="rounded-xl bg-white/70 p-3">
+              <p>💨 Wind</p>
+              <strong>${escapeHTML(weather.wind_speed ?? "—")} km/h</strong>
+            </div>
+
+          </div>
+
+          <p class="mt-3 text-xs text-slate-500">
+            Updated: ${escapeHTML(weather.updated || "Current")}
+          </p>
+        `
+      );
+
+    }
+
+
+    // ==========================================
+    // PLAN ROUTE
+    // ==========================================
+
+    document
+      .getElementById("routeForm")
+      .addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const start = document.getElementById("start").value.trim();
+        const destination = document.getElementById("destination").value.trim();
+
+        if (!start || !destination) {
+          showText("status", "Please enter both locations.");
+          return;
+        }
+
+        latestPlanData = null;
+
+        document.getElementById("submitJourneyContainer").classList.add("hidden");
+
+        document.getElementById("submitJourneyStatus").textContent = "";
+
+        const planButton = this.querySelector('button[type="submit"]');
+
+        planButton.disabled = true;
+
+        planButton.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin"></i> Planning...';
+
+        showText(
+          "status",
+          "⏳ Searching route, weather and eco recommendation..."
+        );
+
+        try {
+
+          const response = await fetch("/api/plan", {
+            method: "POST",
+
+            credentials: "same-origin",
+
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+
+            body: JSON.stringify({
+              start: start,
+              destination: destination
+            })
+
+          });
+
+          const data = await readJSON(response);
+
+
+          // LOGIN REQUIRED
+          if (response.status === 401 && data.login_required) {
+
+            savePendingJourney(start, destination);
+
+            showText(
+              "status",
+              "Please login or register to plan your journey."
+            );
+
+            showLoginModal();
+
+            return;
+          }
+
+
+          if (!response.ok) {
+
+            const message =
+              data.message ||
+              data.error ||
+              "Unable to plan this route.";
+
+            throw new Error(message);
+
+          }
+
+
+          const route = data.route || {};
+
+          const transportOptions = data.transport_options || [];
+
+          if (!route.coordinates || !route.coordinates.length) {
+            throw new Error("The route API did not return route coordinates.");
+          }
+
+
+          // DISPLAY RESULTS
+          document
+            .getElementById("plannerResults")
+            .classList.remove("hidden");
+
+          setTimeout(() => {
+            map.invalidateSize();
+          }, 150);
+
+
+          // MAP
+          drawRoute(route.coordinates);
+
+
+          // WEATHER
+          showWeather(data.weather, destination);
+
+
+          // AI RECOMMENDATION
+          const aiRecommendation =
+            data.ai_recommendation ||
+            data.ai_html ||
+            "";
+
+          if (aiRecommendation) {
+
+            showText("ai", aiRecommendation);
+
+          } else {
+
+            showText(
+              "ai",
+              "AI recommendation is currently unavailable."
+            );
+
+          }
+
+
+          // SAVE DATA BEFORE RENDERING TRANSPORT OPTIONS
+          latestPlanData = {
+            start: start,
+            destination: destination,
+            route: route,
+            transport_options: transportOptions,
+            ai: data.ai || {},
+            weather: data.weather || {},
+            ai_recommendation: aiRecommendation
+          };
+
+
+          // TRANSPORT OPTIONS
+          showTransportOptions(transportOptions);
+
+
+          // SUMMARY
+          showRouteSummary(
+            route,
+            start,
+            destination,
+            transportOptions
+          );
+
+
+          showText(
+            "status",
+            "✅ Route, weather and recommendation loaded successfully."
+          );
+
+
+          // SHOW SUBMIT BUTTON
+          document
+            .getElementById("submitJourneyContainer")
+            .classList.remove("hidden");
+
+          document.getElementById("submitJourneyButton").disabled = false;
+
+          document.getElementById("submitJourneyButton").innerHTML =
+            '<i class="fa-solid fa-paper-plane"></i> Submit Journey';
+
+          document.getElementById("submitJourneyStatus").textContent = "";
+
+
+        } catch (error) {
+
+          console.error("EcoMove planner error:", error);
+
+          showText(
+            "status",
+            `❌ ${escapeHTML(error.message || "Unable to plan this journey.")}`
+          );
+
+        } finally {
+
+          planButton.disabled = false;
+
+          planButton.innerHTML = '<span>➤</span> Plan Route';
+
+        }
+
+      });
+
+
+    // ==========================================
+    // SUBMIT JOURNEY
+    // ==========================================
+
+    document
+      .getElementById("submitJourneyButton")
+      .addEventListener("click", async function () {
+
+        if (!latestPlanData) {
+
+          document.getElementById("submitJourneyStatus").textContent =
+            "Please plan a journey successfully before submitting.";
+
+          return;
+
+        }
+
+        const button = this;
+
+        button.disabled = true;
+
+        button.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+
+        document.getElementById("submitJourneyStatus").textContent =
+          "Saving your journey...";
+
+
+        try {
+
+          const response = await fetch("/api/submit-trip", {
+            method: "POST",
+
+            credentials: "same-origin",
+
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+
+            body: JSON.stringify(latestPlanData)
+
+          });
+
+
+          const result = await readJSON(response);
+
+
+          // LOGIN REQUIRED
+          if (response.status === 401) {
+
+            savePendingJourney(
+              latestPlanData.start,
+              latestPlanData.destination
+            );
+
+            document.getElementById("submitJourneyStatus").textContent =
+              "Please login or register to submit your journey.";
+
+            button.disabled = false;
+
+            button.innerHTML =
+              '<i class="fa-solid fa-paper-plane"></i> Submit Journey';
+
+            showLoginModal();
+
+            return;
+
+          }
+
+
+          if (!response.ok || !result.success) {
+
+            throw new Error(
+              result.message || result.error || "Unable to submit this journey."
+            );
+
+          }
+
+
+          button.innerHTML =
+            '<i class="fa-solid fa-check"></i> Journey Submitted';
+
+          document.getElementById("submitJourneyStatus").textContent =
+            result.message || "Your journey has been submitted successfully.";
+
+
+        } catch (error) {
+
+          console.error("EcoMove submit journey error:", error);
+
+          document.getElementById("submitJourneyStatus").textContent =
+            error.message || "Unable to submit this journey. Please try again.";
+
+          button.disabled = false;
+
+          button.innerHTML =
+            '<i class="fa-solid fa-paper-plane"></i> Submit Journey';
+
+        }
+
+      });
+
+  </script>
+
+</body>
+</html>

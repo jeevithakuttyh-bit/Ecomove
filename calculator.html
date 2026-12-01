@@ -1,0 +1,1220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMove | Carbon Footprint Calculator</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: "DM Sans", sans-serif;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f4faf5;
+      color: #103e2c;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .display-font {
+      font-family: "Playfair Display", serif;
+    }
+
+    .forest {
+      background: #06432f;
+    }
+
+    .lime {
+      color: #a8ed62;
+    }
+
+    .sidebar-link {
+      transition: 0.25s;
+    }
+
+    .sidebar-link:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateX(3px);
+    }
+
+    .sidebar-link.active {
+      background: #a8ed62;
+      color: #073c29;
+      font-weight: 700;
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(2,55,37,0.92), rgba(2,55,37,0.12)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85");
+      background-size: cover;
+      background-position: center 48%;
+    }
+
+    .soft-card {
+      background: rgba(255,255,255,0.96);
+      border: 1px solid #e0eee4;
+      box-shadow: 0 8px 28px rgba(9,70,42,0.07);
+    }
+
+    .green-button {
+      background: #07834c;
+      transition: 0.25s;
+    }
+
+    .green-button:hover {
+      background: #05653b;
+      transform: translateY(-2px);
+    }
+
+    .transport-option {
+      border: 1px solid #dcebe1;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .transport-option.selected {
+      border: 2px solid #35b75d;
+      background: #eaffdf;
+      box-shadow: 0 4px 14px rgba(48,160,78,0.12);
+    }
+
+    .transport-option:hover {
+      border-color: #43b86b;
+      transform: translateY(-2px);
+    }
+
+    .footer-curve {
+      border-top-left-radius: 60px;
+      border-top-right-radius: 60px;
+    }
+
+    input, select {
+      outline: none;
+      max-width: 100%;
+    }
+
+    /* TABLET */
+    @media(max-width: 1023px) {
+      main {
+        margin-left: 0 !important;
+        width: 100% !important;
+      }
+
+      .desktop-sidebar {
+        display: none !important;
+      }
+
+      .hero {
+        min-height: 240px;
+      }
+    }
+
+    /* MOBILE */
+    @media(max-width: 767px) {
+
+      .hero {
+        min-height: 220px;
+        padding: 28px 22px;
+        border-radius: 25px;
+        background-position: center;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+        line-height: 1.1;
+      }
+
+      .hero p {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .soft-card {
+        border-radius: 22px;
+      }
+
+      .soft-card > div:first-child {
+        align-items: center;
+      }
+
+      .footer-curve {
+        border-top-left-radius: 35px;
+        border-top-right-radius: 35px;
+      }
+
+      #comparison {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #mainEmission {
+        font-size: 46px;
+      }
+
+      #calculatorForm input,
+      #calculatorForm select {
+        min-width: 0;
+      }
+
+      #calculatorForm button {
+        touch-action: manipulation;
+      }
+    }
+
+    /* SMALL MOBILE */
+    @media(max-width: 480px) {
+
+      main {
+        width: 100%;
+      }
+
+      .hero {
+        margin-left: 10px;
+        margin-right: 10px;
+        min-height: 210px;
+        padding: 25px 18px;
+      }
+
+      .hero h2 {
+        font-size: 25px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        max-width: 100%;
+        font-size: 12px;
+      }
+
+      main > section {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .soft-card {
+        padding: 17px;
+      }
+
+      .soft-card > div:first-child .h-16 {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+      }
+
+      .soft-card > div:first-child .text-4xl {
+        font-size: 28px;
+      }
+
+      .soft-card h2 {
+        font-size: 21px;
+      }
+
+      #mainEmission {
+        font-size: 40px;
+      }
+
+      .footer-curve {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .footer-curve .grid {
+        gap: 25px;
+      }
+    }
+
+    /* EXTRA SMALL MOBILE */
+    @media(max-width: 360px) {
+
+      .hero h2 {
+        font-size: 22px;
+      }
+
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      .hero p {
+        font-size: 11px;
+      }
+
+      .soft-card {
+        padding: 14px;
+      }
+
+      #comparison {
+        gap: 7px;
+      }
+
+      #comparison .transport-option {
+        padding: 9px;
+      }
+
+      #comparison .transport-option .text-3xl {
+        font-size: 25px;
+      }
+
+      #comparison .transport-option p {
+        font-size: 11px;
+      }
+
+      #mainEmission {
+        font-size: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="desktop-sidebar forest fixed left-0 top-0 z-40 flex h-screen w-[174px] flex-col p-4 text-white">
+
+  <div class="mb-12">
+    <a href="index.html" class="flex items-center gap-1 whitespace-nowrap">
+      <i class="fa-solid fa-leaf text-2xl text-lime-300"></i>
+      <span class="text-xl font-bold">EcoMove</span>
+    </a>
+
+    <p class="mt-1 text-sm text-green-100">
+      Travel Smart. Go Green.
+    </p>
+  </div>
+
+  <nav class="space-y-3 text-sm">
+
+    <a href="index.html" class="sidebar-link block rounded-xl px-4 py-3">
+      <i class="fa-solid fa-house mr-3"></i> Home
+    </a>
+
+    <a href="transport.html" class="sidebar-link block rounded-xl px-4 py-3">
+      <i class="fa-solid fa-plane mr-3"></i> Travel
+    </a>
+
+    <a href="planner.html" class="sidebar-link block rounded-xl px-4 py-3">
+      <i class="fa-solid fa-location-dot mr-3"></i> Planner
+    </a>
+
+    <a href="calculator.html" class="sidebar-link active block rounded-xl px-4 py-3">
+      <i class="fa-solid fa-calculator mr-3"></i> Calculator
+    </a>
+
+    <a href="about.html" class="sidebar-link block rounded-xl px-4 py-3">
+      <i class="fa-regular fa-circle-question mr-3"></i> About
+    </a>
+
+    <a href="contact.html" class="sidebar-link block rounded-xl px-4 py-3">
+      <i class="fa-regular fa-envelope mr-3"></i> Contact
+    </a>
+
+    <a href="dashboard.html" class="sidebar-link block rounded-xl px-4 py-3">
+      <i class="fa-solid fa-gauge-high mr-3"></i> Dashboard
+</a>
+
+
+<a id="calculatorLoginLink" href="login.html" class="sidebar-link block rounded-xl px-4 py-3">
+    <i class="fa-solid fa-user mr-3"></i>
+    <span id="calculatorUserName">Login</span>
+</a>
+
+
+  </nav>
+
+  <div class="mt-auto">
+    <p class="display-font text-2xl italic text-green-100">
+      Small choices.
+    </p>
+
+    <p class="display-font text-2xl italic lime">
+      Big impact.
+    </p>
+
+    <div class="mt-5 text-3xl text-lime-300">
+      <i class="fa-solid fa-leaf"></i>
+    </div>
+  </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="min-h-screen lg:ml-[174px]">
+
+  <!-- HERO -->
+  <section class="hero relative mx-3 mt-3 overflow-hidden rounded-[35px] px-8 py-12 text-white md:mx-5 md:px-12">
+
+    <div class="relative z-10 max-w-2xl">
+
+      <h2 class="display-font text-3xl font-semibold italic text-lime-300 md:text-4xl">
+        <i class="fa-solid fa-leaf mr-2"></i>
+        Carbon Footprint
+      </h2>
+
+      <h1 class="display-font -mt-1 text-4xl font-semibold italic text-white md:text-5xl">
+        Calculator
+      </h1>
+
+      <p class="mt-4 max-w-xl text-sm leading-6 text-green-50 md:text-base">
+        Measure your travel impact and choose greener options
+        for a healthier planet.
+      </p>
+
+    </div>
+
+    <div class="absolute right-8 top-1/2 hidden -translate-y-1/2 text-right md:block">
+      <p class="display-font text-4xl italic text-lime-300"></p>
+    </div>
+
+  </section>
+
+
+  <!-- CALCULATOR CONTENT -->
+  <section class="px-4 py-5 md:px-5">
+
+    <div class="grid grid-cols-1 gap-4 xl:grid-cols-[0.95fr_1.3fr]">
+
+
+      <!-- LEFT: TRAVEL DETAILS -->
+      <div class="space-y-3">
+
+        <section class="soft-card rounded-[28px] p-5 md:p-6">
+
+          <div class="mb-5 flex items-center gap-4">
+
+            <div class="flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+              <i class="fa-solid fa-leaf text-4xl text-green-600"></i>
+            </div>
+
+            <div>
+              <h2 class="display-font text-2xl font-bold">
+                Your Travel Details
+              </h2>
+
+              <p class="mt-1 text-sm text-slate-600">
+                Enter the details below to calculate your carbon footprint.
+              </p>
+            </div>
+
+          </div>
+
+
+          <form id="calculatorForm">
+
+            <!-- LOCATIONS -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+              <div>
+                <label for="from" class="mb-2 block text-sm font-bold">
+                  <i class="fa-solid fa-location-dot mr-2 text-green-700"></i>
+                  From
+                </label>
+
+                <input
+                  id="from"
+                  type="text"
+                  required
+                  placeholder="e.g. Bengaluru"
+                  class="w-full rounded-2xl border border-green-100 bg-white px-4 py-3 text-sm focus:border-green-500"
+                >
+              </div>
+
+
+              <div>
+                <label for="to" class="mb-2 block text-sm font-bold">
+                  <i class="fa-solid fa-location-dot mr-2 text-green-700"></i>
+                  To
+                </label>
+
+                <input
+                  id="to"
+                  type="text"
+                  required
+                  placeholder="e.g. Mysuru"
+                  class="w-full rounded-2xl border border-green-100 bg-white px-4 py-3 text-sm focus:border-green-500"
+                >
+              </div>
+
+            </div>
+
+
+            <!-- TRANSPORT AND PASSENGERS -->
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+              <div>
+                <label for="transportMode" class="mb-2 block text-sm font-bold">
+                  <i class="fa-solid fa-car mr-2 text-green-700"></i>
+                  Transport Mode
+                </label>
+
+                <select
+                  id="transportMode"
+                  class="w-full rounded-2xl border border-green-100 bg-white px-4 py-3 text-sm"
+                >
+                  <option value="bus">🚌 Bus</option>
+                  <option value="train">🚆 Train</option>
+                  <option value="metro">🚇 Metro</option>
+                  <option value="electric">🚗 Electric Cab</option>
+                  <option value="bicycle">🚲 Bicycle</option>
+                  <option value="walking">🚶 Walking</option>
+                </select>
+              </div>
+
+
+              <div>
+                <label class="mb-2 block text-sm font-bold">
+                  <i class="fa-solid fa-users mr-2 text-green-700"></i>
+                  Number of Passengers
+                </label>
+
+                <div class="flex h-[46px] items-center overflow-hidden rounded-2xl border border-green-100">
+
+                  <button type="button" id="minusPassenger" class="h-full w-14 bg-green-50 text-xl font-bold hover:bg-green-100">
+                    −
+                  </button>
+
+                  <input
+                    id="passengers"
+                    type="number"
+                    value="1"
+                    min="1"
+                    max="100"
+                    class="h-full w-full text-center font-semibold"
+                  >
+
+                  <button type="button" id="plusPassenger" class="h-full w-14 bg-green-50 text-xl font-bold hover:bg-green-100">
+                    +
+                  </button>
+
+                </div>
+              </div>
+
+            </div>
+
+
+            <!-- DISTANCE STATUS -->
+            <div class="mt-4 rounded-xl bg-green-50 p-3">
+
+              <div class="flex items-center justify-between gap-2">
+
+                <span class="text-sm font-semibold">
+                  <i class="fa-solid fa-route mr-2 text-green-700"></i>
+                  Journey Distance
+                </span>
+
+                <span id="distanceDisplay" class="text-sm font-bold text-green-800">
+                  Not calculated
+                </span>
+
+              </div>
+
+              <p id="distanceMessage" class="mt-1 text-xs text-slate-500">
+                Distance will be estimated automatically from your locations.
+              </p>
+
+              <div id="manualDistanceBox" class="mt-3 hidden">
+                <label for="manualDistance" class="mb-1 block text-xs font-semibold">
+                  Enter distance manually (km)
+                </label>
+                <input id="manualDistance" type="number" min="0.1" step="0.1" placeholder="Enter distance in km" class="w-full rounded-xl border border-green-200 bg-white px-3 py-2 text-sm">
+              </div>
+
+            </div>
+
+
+            <!-- CALCULATE BUTTON -->
+            <button
+              id="calculateButton"
+              type="submit"
+              class="green-button mt-5 flex w-full items-center justify-center gap-3 rounded-2xl px-6 py-4 font-bold text-white"
+            >
+              <i class="fa-solid fa-calculator"></i>
+              Calculate Footprint
+            </button>
+
+            <p id="formStatus" class="mt-3 text-center text-xs text-slate-500">
+              Enter your journey details to calculate your estimated emissions.
+            </p>
+
+          </form>
+
+        </section>
+
+
+        <!-- GREEN MESSAGE -->
+        <section class="flex items-center gap-4 overflow-hidden rounded-[28px] bg-gradient-to-r from-green-100 to-lime-100 p-5">
+
+          <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-4xl text-green-700">
+            <i class="fa-solid fa-earth-americas"></i>
+          </div>
+
+          <div>
+            <h3 class="display-font text-xl font-bold italic text-green-900">
+              Make Every Journey Count
+            </h3>
+
+            <p class="mt-1 text-sm text-green-900">
+              Choose sustainable travel. Reduce CO₂. Save our planet.
+            </p>
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- RIGHT: RESULTS -->
+      <div class="space-y-3">
+
+
+        <!-- CARBON FOOTPRINT RESULT -->
+        <section class="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-green-950 via-green-800 to-green-950 p-6 text-white shadow-lg md:p-7">
+
+          <div class="absolute -right-5 -top-5 text-8xl text-green-500 opacity-20">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 items-center gap-4 sm:grid-cols-[auto_1fr]">
+
+            <div class="flex justify-center text-lime-300">
+              <i class="fa-solid fa-shoe-prints text-8xl"></i>
+            </div>
+
+            <div class="text-center sm:text-left">
+
+              <h2 class="display-font text-2xl font-bold">
+                Your Carbon Footprint
+              </h2>
+
+              <p id="mainEmission" class="display-font mt-2 text-5xl font-bold text-lime-300 md:text-6xl">
+                0.0 kg
+              </p>
+
+              <p class="mt-2 text-sm text-green-100">
+                <i class="fa-solid fa-leaf mr-1 text-lime-300"></i>
+                Estimated CO₂ emissions for this journey.
+              </p>
+
+              <p id="perPassenger" class="mt-2 text-xs text-green-200">
+                Per passenger: 0.0 kg CO₂
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- TRANSPORT COMPARISON -->
+        <section class="soft-card rounded-[28px] p-5 md:p-6">
+
+          <div class="mb-4 flex items-center gap-3">
+            <i class="fa-solid fa-chart-simple text-2xl text-green-700"></i>
+
+            <div>
+              <h2 class="display-font text-2xl font-bold">
+                Transport Comparison
+              </h2>
+
+              <p class="text-xs text-slate-500">
+                Compare estimated emissions for your journey.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" id="comparison">
+
+            <div class="transport-option selected rounded-2xl p-3 text-center">
+              <div class="text-3xl">🚌</div>
+              <p class="mt-2 text-sm font-bold">Bus</p>
+              <p class="mt-1 text-xs">-- kg</p>
+            </div>
+
+            <div class="transport-option rounded-2xl p-3 text-center">
+              <div class="text-3xl">🚆</div>
+              <p class="mt-2 text-sm font-bold">Train</p>
+              <p class="mt-1 text-xs">-- kg</p>
+            </div>
+
+            <div class="transport-option rounded-2xl p-3 text-center">
+              <div class="text-3xl">🚇</div>
+              <p class="mt-2 text-sm font-bold">Metro</p>
+              <p class="mt-1 text-xs">-- kg</p>
+            </div>
+
+            <div class="transport-option rounded-2xl p-3 text-center">
+              <div class="text-3xl">🚗</div>
+              <p class="mt-2 text-sm font-bold">Electric Cab</p>
+              <p class="mt-1 text-xs">-- kg</p>
+            </div>
+
+            <div class="transport-option rounded-2xl p-3 text-center">
+              <div class="text-3xl">🚲</div>
+              <p class="mt-2 text-sm font-bold">Bicycle</p>
+              <p class="mt-1 text-xs">-- kg</p>
+            </div>
+
+            <div class="transport-option rounded-2xl p-3 text-center">
+              <div class="text-3xl">🚶</div>
+              <p class="mt-2 text-sm font-bold">Walk</p>
+              <p class="mt-1 text-xs">-- kg</p>
+            </div>
+
+          </div>
+
+          <p class="mt-3 text-xs text-slate-500">
+            Estimates are based on indicative transport emission factors and the selected passenger count.
+          </p>
+
+        </section>
+
+
+        <!-- BOTTOM RESULT CARDS -->
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+
+
+          <!-- ECO INSIGHT -->
+          <section class="rounded-[28px] border border-green-100 bg-gradient-to-br from-green-100 to-lime-50 p-5">
+
+            <div class="flex items-center gap-3">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-lime-200 text-3xl text-green-800">
+                <i class="fa-regular fa-lightbulb"></i>
+              </div>
+
+              <h2 class="display-font text-xl font-bold">
+                Eco Insight
+              </h2>
+            </div>
+
+            <p id="ecoInsight" class="mt-3 text-sm leading-6 text-green-950">
+              Choose sustainable transport whenever possible. Even small changes can help reduce your carbon footprint.
+            </p>
+
+          </section>
+
+
+          <!-- CO2 SAVED -->
+          <section class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-green-950 to-green-800 p-5 text-white">
+
+            <div class="absolute -right-2 bottom-0 text-6xl text-lime-300 opacity-20">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div class="relative z-10">
+
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-leaf text-2xl text-lime-300"></i>
+
+                <h2 class="display-font text-xl font-bold">
+                  CO₂ Saved
+                </h2>
+              </div>
+
+              <p id="savedEmission" class="display-font mt-3 text-4xl font-bold text-lime-300">
+                0.0 kg
+              </p>
+
+              <p class="mt-1 text-xs text-green-100">
+                Compared with travelling by a conventional car.
+              </p>
+
+            </div>
+
+          </section>
+
+        </div>
+
+
+        <!-- RESET -->
+        <div class="flex justify-end">
+          <button id="resetButton" type="button" class="rounded-full border border-green-700 px-5 py-2 text-sm font-semibold text-green-800 transition hover:bg-green-50">
+            <i class="fa-solid fa-rotate-left mr-2"></i>
+            Reset Calculator
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="forest footer-curve mt-5 px-6 pb-7 pt-10 text-white md:px-10">
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+
+      <div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+          <span class="text-2xl font-bold">EcoMove</span>
+        </div>
+
+        <p class="mt-3 text-sm text-green-100">
+          Travel Smart. Go Green.
+        </p>
+
+        <p class="mt-3 max-w-xs text-sm leading-6 text-green-200">
+          Building a cleaner future through smarter and more sustainable transportation.
+        </p>
+      </div>
+
+
+      <div>
+        <h3 class="font-bold text-lime-300">Quick Links</h3>
+
+        <div class="mt-4 space-y-2 text-sm text-green-100">
+          <a href="index.html" class="block hover:text-lime-300">Home</a>
+          <a href="transport.html" class="block hover:text-lime-300">Travel</a>
+          <a href="planner.html" class="block hover:text-lime-300">Planner</a>
+          <a href="calculator.html" class="block hover:text-lime-300">Calculator</a>
+        </div>
+      </div>
+
+
+      <div>
+        <h3 class="font-bold text-lime-300">Stay Connected</h3>
+
+        <p class="mt-4 text-sm text-green-100">
+          Explore greener ways to move every day.
+        </p>
+
+        <div class="mt-4 flex gap-4 text-xl text-lime-300">
+          <i class="fa-solid fa-globe"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-youtube"></i>
+          <i class="fa-solid fa-heart"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mt-9 border-t border-green-800 pt-5 text-center text-xs text-green-200">
+      © 2026 EcoMove. Travel Smart. Go Green.
+    </div>
+
+  </footer>
+
+</main>
+
+
+<!-- CALCULATOR JAVASCRIPT -->
+<script>
+
+  // INDICATIVE OPERATIONAL CO2e FACTORS
+  // kg CO2e per passenger-kilometre.
+  // These are estimates, not live vehicle measurements.
+
+  const emissionFactors = {
+    bus: 0.089,
+    train: 0.041,
+    metro: 0.035,
+    electric: 0.055,
+    bicycle: 0,
+    walking: 0
+  };
+
+  const modeNames = {
+    bus: "Bus",
+    train: "Train",
+    metro: "Metro",
+    electric: "Electric Cab",
+    bicycle: "Bicycle",
+    walking: "Walking"
+  };
+
+  const modeIcons = {
+    bus: "🚌",
+    train: "🚆",
+    metro: "🚇",
+    electric: "🚗",
+    bicycle: "🚲",
+    walking: "🚶"
+  };
+
+  // Conventional car comparison baseline.
+  const carFactor = 0.192;
+
+  let journeyDistance = 0;
+
+
+  // PASSENGER CONTROLS
+
+  const passengerInput = document.getElementById("passengers");
+
+  document.getElementById("minusPassenger").addEventListener("click", () => {
+    let value = parseInt(passengerInput.value) || 1;
+    passengerInput.value = Math.max(1, value - 1);
+  });
+
+  document.getElementById("plusPassenger").addEventListener("click", () => {
+    let value = parseInt(passengerInput.value) || 1;
+    passengerInput.value = Math.min(100, value + 1);
+  });
+
+
+  // GET REAL ROAD DISTANCE FROM THE EXISTING FLASK BACKEND
+  // The backend reuses the existing Nominatim geocoder and ORS route function.
+
+  async function getRouteDistance(start, destination) {
+
+    const response = await fetch("/api/calculator/distance", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        start: start,
+        destination: destination
+      })
+    });
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch (error) {
+      throw new Error("The calculator server returned an invalid response.");
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to calculate the road-route distance.");
+    }
+
+    const distance = Number(data.distance_km);
+
+    if (!Number.isFinite(distance) || distance <= 0) {
+      throw new Error("The route service did not return a valid distance.");
+    }
+
+    return distance;
+  }
+
+
+  // CALCULATE EMISSIONS
+
+  function calculateEmissions(distance, passengers) {
+
+    const results = {};
+
+    Object.keys(emissionFactors).forEach(mode => {
+
+      results[mode] =
+        distance *
+        emissionFactors[mode] *
+        passengers;
+
+    });
+
+    return results;
+  }
+
+
+  // FORMAT RESULT
+
+  function formatEmission(value) {
+    return Number(value).toFixed(2) + " kg";
+  }
+
+
+  // UPDATE TRANSPORT COMPARISON
+
+  function updateComparison(results, selectedMode) {
+
+    const comparison = document.getElementById("comparison");
+
+    comparison.innerHTML = "";
+
+    Object.keys(emissionFactors).forEach(mode => {
+
+      const card = document.createElement("div");
+
+      card.className =
+        "transport-option rounded-2xl p-3 text-center";
+
+      if (mode === selectedMode) {
+        card.classList.add("selected");
+      }
+
+      const icon = document.createElement("div");
+      icon.className = "text-3xl";
+      icon.textContent = modeIcons[mode];
+
+      const name = document.createElement("p");
+      name.className = "mt-2 text-sm font-bold";
+      name.textContent = modeNames[mode];
+
+      const amount = document.createElement("p");
+      amount.className = "mt-1 text-xs font-semibold text-green-800";
+      amount.textContent = formatEmission(results[mode]);
+
+      card.append(icon, name, amount);
+      comparison.appendChild(card);
+
+    });
+
+  }
+
+
+  // MAIN CALCULATOR
+
+  document.getElementById("calculatorForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const start = document.getElementById("from").value.trim();
+    const destination = document.getElementById("to").value.trim();
+
+    const mode = document.getElementById("transportMode").value;
+
+    const passengers = Number(passengerInput.value);
+
+    const status = document.getElementById("formStatus");
+    const button = document.getElementById("calculateButton");
+
+    if (!start || !destination) {
+      status.textContent = "Please enter both locations.";
+      return;
+    }
+
+    if (!Number.isInteger(passengers) || passengers < 1 || passengers > 100) {
+      status.textContent = "Please enter between 1 and 100 passengers.";
+      return;
+    }
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Calculating...';
+
+    status.textContent = "Finding your route and calculating emissions...";
+
+    try {
+
+      let distance;
+
+      const manualBox = document.getElementById("manualDistanceBox");
+      const manualValue = Number(document.getElementById("manualDistance").value);
+
+      if (manualBox.classList.contains("block") && manualValue > 0) {
+        distance = manualValue;
+      } else {
+        distance = await getRouteDistance(start, destination);
+      }
+
+      if (!Number.isFinite(distance) || distance <= 0) {
+        throw new Error("Please enter a valid journey distance.");
+      }
+
+      journeyDistance = distance;
+
+      document.getElementById("distanceDisplay").textContent =
+        distance.toFixed(1) + " km";
+
+      document.getElementById("distanceMessage").textContent =
+        "Estimated road-route distance. Actual public transport routes may differ.";
+
+      const results = calculateEmissions(distance, passengers);
+
+      const selectedEmission = results[mode];
+
+      const perPersonEmission =
+        distance * emissionFactors[mode];
+
+      const carEmission =
+        distance * carFactor * passengers;
+
+      const saved = Math.max(0, carEmission - selectedEmission);
+
+      // MAIN RESULT
+
+      document.getElementById("mainEmission").textContent =
+        formatEmission(selectedEmission);
+
+      document.getElementById("perPassenger").textContent =
+        "Per passenger: " + formatEmission(perPersonEmission);
+
+      // TRANSPORT COMPARISON
+
+      updateComparison(results, mode);
+
+      // SAVED EMISSIONS
+
+      document.getElementById("savedEmission").textContent =
+        formatEmission(saved);
+
+      // ECO INSIGHT
+
+      let insight = "";
+
+      if (mode === "bicycle" || mode === "walking") {
+
+        insight =
+          "Excellent choice! Walking and cycling produce zero direct travel CO₂ emissions. Keep choosing active travel for suitable distances.";
+
+      } else if (mode === "train" || mode === "metro") {
+
+        insight =
+          "Great choice! Rail-based transport can help reduce travel emissions. Consider using public transport for your next journey too.";
+
+      } else if (mode === "bus") {
+
+        insight =
+          "Good choice! Shared public transport can reduce emissions per passenger compared with travelling alone by car.";
+
+      } else {
+
+        insight =
+          "Electric vehicles have no tailpipe CO₂ emissions. Their estimated footprint depends on the electricity used for charging.";
+
+      }
+
+      document.getElementById("ecoInsight").textContent = insight;
+
+      status.textContent =
+        "Calculation completed successfully! Estimated distance: " +
+        distance.toFixed(1) + " km.";
+
+    } catch(error) {
+
+      console.error(error);
+
+      status.textContent = error.message +
+        " You can enter the distance manually.";
+
+      document.getElementById("manualDistanceBox").classList.remove("hidden");
+      document.getElementById("manualDistanceBox").classList.add("block");
+
+    } finally {
+
+      button.disabled = false;
+
+      button.innerHTML =
+        '<i class="fa-solid fa-calculator"></i> Calculate Footprint';
+
+    }
+
+  });
+
+
+  // RESET CALCULATOR
+
+  document.getElementById("resetButton").addEventListener("click", () => {
+
+    document.getElementById("calculatorForm").reset();
+
+    passengerInput.value = 1;
+
+    journeyDistance = 0;
+
+    document.getElementById("mainEmission").textContent = "0.0 kg";
+
+    document.getElementById("perPassenger").textContent =
+      "Per passenger: 0.0 kg CO₂";
+
+    document.getElementById("savedEmission").textContent = "0.0 kg";
+
+    document.getElementById("distanceDisplay").textContent =
+      "Not calculated";
+
+    document.getElementById("distanceMessage").textContent =
+      "Distance will be estimated automatically from your locations.";
+
+    document.getElementById("manualDistanceBox").classList.add("hidden");
+    document.getElementById("manualDistanceBox").classList.remove("block");
+
+    document.getElementById("manualDistance").value = "";
+
+    document.getElementById("formStatus").textContent =
+      "Enter your journey details to calculate your estimated emissions.";
+
+    document.getElementById("ecoInsight").textContent =
+      "Choose sustainable transport whenever possible. Even small changes can help reduce your carbon footprint.";
+
+    document.getElementById("comparison").innerHTML = "";
+
+    Object.keys(emissionFactors).forEach(mode => {
+
+      const card = document.createElement("div");
+
+      card.className =
+        "transport-option rounded-2xl p-3 text-center";
+
+      const icon = document.createElement("div");
+      icon.className = "text-3xl";
+      icon.textContent = modeIcons[mode];
+
+      const name = document.createElement("p");
+      name.className = "mt-2 text-sm font-bold";
+      name.textContent = modeNames[mode];
+
+      const amount = document.createElement("p");
+      amount.className = "mt-1 text-xs";
+      amount.textContent = "-- kg";
+
+      card.append(icon, name, amount);
+
+      if (mode === "bus") {
+        card.classList.add("selected");
+      }
+
+      document.getElementById("comparison").appendChild(card);
+
+    });
+
+  });
+
+</script>
+
+
+<script>
+async function loadCalculatorUser() {
+    const nameElement = document.getElementById("calculatorUserName");
+    const loginLink = document.getElementById("calculatorLoginLink");
+
+    try {
+        const response = await fetch("/api/dashboard", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (data.success && data.user && data.user.name) {
+            nameElement.textContent = data.user.name;
+            loginLink.href = "/dashboard";
+            loginLink.title = "Logged in as " + data.user.name;
+        }
+
+    } catch (error) {
+        console.error("Calculator user loading error:", error);
+    }
+}
+
+loadCalculatorUser();
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walking | EcoMove</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',sans-serif;color:#17432f}
+.heading{font-family:'Playfair Display',serif}
+
+.navbar{
+  position:relative;
+  z-index:50;
+  background:#00472e;
+  border-radius:0 0 8% 8% / 0 0 25% 25%;
+}
+.nav-link{
+  color:white;
+  transition:.2s;
+}
+.nav-link:hover{color:#b9f477}
+.mobile-menu{display:none}
+.mobile-menu.show{display:block}
+
+.hero{
+  position:relative;
+  background:#174b35;
+  overflow:hidden;
+  height:260px;
+  min-height:260px;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  left:-5%;
+  bottom:-65px;
+  width:110%;
+  height:105px;
+  background:white;
+  border-radius:50% 50% 0 0;
+}
+.hero-photo{
+  height:260px;
+  width:100%;
+  object-fit:cover;
+  clip-path:ellipse(100% 100% at 100% 50%);
+}
+.round-photo{
+  width:270px;height:270px;
+  border-radius:50%;
+  object-fit:cover;
+  border:9px solid #eaf5e9;
+}
+.route-card img{height:105px;width:100%;object-fit:cover}
+.route-card{transition:.25s}
+.route-card:hover{transform:translateY(-4px)}
+.cta{
+  position:relative;
+  border-radius:50% 50% 0 0 / 12% 12% 0 0;
+}
+
+/* COMPACT HERO CONTENT */
+.hero .hero-content{
+  padding-top:20px;
+  padding-bottom:12px;
+}
+.hero .hero-content > p:first-child{
+  margin-bottom:9px;
+}
+.hero .hero-content h1{
+  font-size:40px;
+  line-height:1.08;
+  margin-bottom:9px;
+}
+.hero .hero-content p:nth-of-type(2){
+  font-size:12px;
+  line-height:1.5;
+  margin-bottom:12px;
+}
+.hero .hero-content .flex.gap-3{
+  gap:9px;
+}
+.hero .hero-content .flex.gap-3 a{
+  padding-top:8px;
+  padding-bottom:8px;
+}
+.hero .hero-content p:last-child{
+  margin-top:10px;
+}
+
+@media(max-width:767px){
+ .hero{
+  height:auto;
+  min-height:0;
+  padding-bottom:0;
+ }
+ .hero-photo{
+  height:145px;
+  clip-path:none;
+ }
+ .hero:after{display:none}
+ .hero .hero-content{
+  padding:18px 7% 15px;
+ }
+ .hero .hero-content h1{
+  font-size:33px;
+  margin-bottom:8px;
+ }
+ .hero .hero-content p:nth-of-type(2){
+  font-size:12px;
+  line-height:1.5;
+  margin-bottom:11px;
+ }
+ .hero .hero-content p:last-child{
+  margin-top:8px;
+ }
+ .round-photo{width:220px;height:220px}
+ .cta{border-radius:0}
+
+ /* COMPACT MOBILE FOOTER */
+ footer{
+  padding:22px 5% 14px !important;
+ }
+ footer .grid{
+  gap:16px 18px;
+  padding-bottom:16px;
+ }
+ footer .grid > div:first-child,
+ footer .grid > div:last-child{
+  grid-column:1 / -1;
+ }
+ footer .grid h3{
+  margin-bottom:8px;
+ }
+ footer .grid ul{
+  line-height:1.35;
+ }
+ footer .grid ul li{
+  margin-top:5px;
+  margin-bottom:5px;
+ }
+ footer .grid .mb-3{
+  margin-bottom:8px;
+ }
+ footer .grid .mt-4{
+  margin-top:10px;
+ }
+ footer .grid .mt-3{
+  margin-top:8px;
+ }
+ footer > div > div:last-child{
+  padding-top:11px;
+  gap:6px;
+ }
+}
+
+@media(max-width:420px){
+ .hero .hero-content h1{font-size:31px}
+ .hero-photo{height:130px}
+ footer .grid{
+  grid-template-columns:1fr 1fr;
+  gap:14px 14px;
+ }
+}
+</style>
+</head>
+
+<body class="bg-white">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+ <div class="max-w-6xl mx-auto px-5 py-3">
+
+  <div class="flex items-center justify-between gap-3">
+
+   <!-- APPROVED ECOMOVE LOGO -->
+   <a href="index.html" class="flex items-center gap-3 text-white">
+    <i class="fa-solid fa-leaf text-4xl text-lime-300"></i>
+    <div>
+     <h1 class="text-2xl font-extrabold leading-none">
+      Eco<span class="text-lime-300">Move</span>
+     </h1>
+     <p class="text-[9px] tracking-wide text-white/80">
+      Travel Smart. Travel Green.
+     </p>
+    </div>
+   </a>
+
+   <!-- DESKTOP NAVIGATION -->
+   <div class="hidden md:flex items-center gap-5 text-[11px] font-semibold">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="planner.html" class="nav-link">Planner</a>
+    <a href="transport.html" class="nav-link border-b-2 border-lime-300 pb-1 text-lime-300">Travel</a>
+    <a href="calculator.html" class="nav-link">Calculator</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+   </div>
+
+   <!-- LOGIN AND SIGNUP -->
+   <div class="hidden md:flex items-center gap-3">
+    <a href="login.html" class="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/40 px-4 py-2 text-[10px] font-bold text-white transition hover:bg-white hover:text-green-900">
+     <i class="fa-regular fa-user"></i>
+     Login
+    </a>
+
+    <a href="signup.html" class="rounded-full bg-[#b9f477] px-4 py-2 text-[10px] font-extrabold text-green-950 transition hover:bg-lime-200">
+     Sign Up
+    </a>
+   </div>
+
+   <!-- MOBILE MENU BUTTON -->
+   <button id="menuBtn" class="text-2xl text-white md:hidden" aria-label="Toggle navigation" aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+   </button>
+
+  </div>
+
+  <!-- MOBILE NAVIGATION -->
+  <div id="mobileMenu" class="mobile-menu hidden border-t border-white/15 pb-4 pt-3 md:hidden">
+   <div class="flex flex-col gap-3 text-sm font-semibold">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="planner.html" class="nav-link">Planner</a>
+    <a href="transport.html" class="nav-link text-lime-300">Travel</a>
+    <a href="calculator.html" class="nav-link">Calculator</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+
+    <div class="mt-2 flex flex-wrap gap-3">
+     <a href="login.html" class="rounded-full border border-white/50 px-5 py-2 text-xs font-bold text-white">
+      <i class="fa-regular fa-user mr-1"></i> Login
+     </a>
+     <a href="signup.html" class="rounded-full bg-[#b9f477] px-5 py-2 text-xs font-extrabold text-green-950">
+      Sign Up
+     </a>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="max-w-6xl mx-auto grid md:grid-cols-2 items-center">
+  <div class="hero-content px-7 md:pl-10 py-12 text-white relative z-10">
+   <p class="text-xs tracking-[4px] uppercase text-green-200 mb-4">A greener way to move</p>
+   <h1 class="heading text-4xl md:text-5xl font-bold leading-tight mb-4">
+    Small Steps.<br>
+    <span class="text-[#c8e99a]">Big Impact.</span>
+   </h1>
+   <p class="text-sm text-green-50 leading-6 max-w-md mb-5">
+    Walking is a simple step towards a healthier lifestyle and a cleaner planet.
+    Explore beautiful places and make every step count.
+   </p>
+   <div class="flex gap-3 flex-wrap">
+    <a href="#routes" class="bg-[#c8e99a] text-[#174b35] px-5 py-2.5 rounded-full text-xs font-bold">Explore Walking Routes →</a>
+    <a href="planner.html" class="border border-white text-white px-5 py-2.5 rounded-full text-xs font-semibold">Plan Journey</a>
+   </div>
+   <p class="text-xs text-green-100 mt-5">Every step makes a difference</p>
+  </div>
+
+  <div class="h-full">
+   <img class="hero-photo" src="/images/walking.jpg" alt="Beautiful green walking path">
+  </div>
+ </div>
+</section>
+
+<!-- WHY WALKING -->
+<section class="py-12 px-6">
+ <div class="max-w-6xl mx-auto grid md:grid-cols-[1.5fr_0.8fr] gap-8 items-center">
+
+  <div>
+   <p class="text-[10px] tracking-[3px] uppercase font-bold text-green-700 mb-2">A healthier way to travel</p>
+   <h2 class="heading text-3xl md:text-4xl mb-3">Why Choose Walking?</h2>
+   <p class="text-gray-500 text-sm leading-6 max-w-xl mb-6">
+    Walking is one of the simplest ways to travel sustainably. It keeps you
+    active, saves money and helps create cleaner surroundings.
+   </p>
+
+   <div class="grid grid-cols-2 gap-x-6 gap-y-5">
+    <div class="flex gap-3 items-center">
+     <span class="w-10 h-10 rounded-full bg-[#e3f6e8] flex items-center justify-center text-xl shrink-0">❤️</span>
+     <div><h3 class="text-sm font-bold">Better Health</h3><p class="text-xs text-gray-500 mt-1">Stay active and fit.</p></div>
+    </div>
+    <div class="flex gap-3 items-center">
+     <span class="w-10 h-10 rounded-full bg-[#e3f6e8] flex items-center justify-center text-xl shrink-0">🌍</span>
+     <div><h3 class="text-sm font-bold">Zero Emissions</h3><p class="text-xs text-gray-500 mt-1">No harmful emissions.</p></div>
+    </div>
+    <div class="flex gap-3 items-center">
+     <span class="w-10 h-10 rounded-full bg-[#e3f6e8] flex items-center justify-center text-xl shrink-0">💰</span>
+     <div><h3 class="text-sm font-bold">Save Money</h3><p class="text-xs text-gray-500 mt-1">Travel without expenses.</p></div>
+    </div>
+    <div class="flex gap-3 items-center">
+     <span class="w-10 h-10 rounded-full bg-[#e3f6e8] flex items-center justify-center text-xl shrink-0">🌱</span>
+     <div><h3 class="text-sm font-bold">Eco Friendly</h3><p class="text-xs text-gray-500 mt-1">A cleaner environment.</p></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="flex justify-center">
+   <img class="round-photo shadow-lg" src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=85" alt="Hikers walking in nature">
+  </div>
+ </div>
+</section>
+
+<!-- POPULAR ROUTES -->
+<section id="routes" class="bg-[#f1f7ed] py-12 px-6">
+ <div class="max-w-6xl mx-auto grid md:grid-cols-[0.9fr_2fr] gap-8 items-center">
+
+  <div>
+   <p class="text-[10px] tracking-[3px] uppercase font-bold text-green-700 mb-2">Discover nearby places</p>
+   <h2 class="heading text-3xl mb-3">Popular Walking Routes</h2>
+   <p class="text-gray-500 text-sm leading-6 mb-5">
+    Discover peaceful trails, beautiful parks and scenic paths.
+    Find a place to enjoy your next walk.
+   </p>
+   <a href="planner.html" class="inline-block bg-[#174b35] text-white px-5 py-2.5 rounded-full text-xs font-bold">Find Your Route →</a>
+  </div>
+
+  <div class="grid grid-cols-3 gap-3">
+   <div class="route-card bg-white rounded-xl overflow-hidden shadow-sm">
+    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=80" alt="Forest trail">
+    <div class="p-3">
+     <h3 class="text-xs font-bold">Forest Trails</h3>
+     <p class="text-[10px] text-gray-500 mt-1">Peaceful nature walks</p>
+     <p class="text-[10px] text-green-700 font-bold mt-2">🌿 Nature</p>
+    </div>
+   </div>
+
+   <div class="route-card bg-white rounded-xl overflow-hidden shadow-sm">
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500&q=80" alt="Lakeside path">
+    <div class="p-3">
+     <h3 class="text-xs font-bold">Lakeside Paths</h3>
+     <p class="text-[10px] text-gray-500 mt-1">Relax beside the water</p>
+     <p class="text-[10px] text-green-700 font-bold mt-2">💧 Relaxing</p>
+    </div>
+   </div>
+
+   <div class="route-card bg-white rounded-xl overflow-hidden shadow-sm">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80" alt="Scenic mountain path">
+    <div class="p-3">
+     <h3 class="text-xs font-bold">Scenic Paths</h3>
+     <p class="text-[10px] text-gray-500 mt-1">Enjoy beautiful views</p>
+     <p class="text-[10px] text-green-700 font-bold mt-2">⛰️ Explore</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- MAP AND MAKE EVERY STEP COUNT -->
+<section class="py-12 px-6">
+ <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+
+  <!-- MAP -->
+  <div class="relative">
+   <div class="rounded-2xl overflow-hidden bg-[#edf4e7] p-4">
+    <div class="flex items-center justify-between mb-3">
+     <div>
+      <p class="text-[10px] uppercase tracking-[2px] text-green-700 font-bold">Explore your way</p>
+      <h3 class="heading text-xl">Your Walking Route</h3>
+     </div>
+     <span class="text-2xl">📍</span>
+    </div>
+
+    <svg viewBox="0 0 500 250" class="w-full" aria-label="Illustrated walking route map">
+     <rect width="500" height="250" rx="15" fill="#e2edd9"/>
+     <path d="M0 65 Q90 0 170 75 T330 60 T510 70" fill="none" stroke="#c8dfbd" stroke-width="28"/>
+     <path d="M0 200 Q100 130 180 190 T340 180 T510 210" fill="none" stroke="#c8dfbd" stroke-width="25"/>
+     <path d="M30 220 Q85 170 150 170 T240 105 Q280 60 350 90 T460 25" fill="none" stroke="white" stroke-width="14" stroke-linecap="round"/>
+     <path d="M30 220 Q85 170 150 170 T240 105 Q280 60 350 90 T460 25" fill="none" stroke="#398358" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+     <g fill="#79a86d">
+      <circle cx="85" cy="65" r="18"/><circle cx="110" cy="80" r="13"/>
+      <circle cx="390" cy="175" r="19"/><circle cx="420" cy="160" r="13"/>
+      <circle cx="270" cy="215" r="15"/>
+     </g>
+     <circle cx="30" cy="220" r="10" fill="#174b35" stroke="white" stroke-width="4"/>
+     <circle cx="460" cy="25" r="10" fill="#a3ce70" stroke="white" stroke-width="4"/>
+     <g fill="#174b35" font-size="12" font-weight="bold">
+      <text x="15" y="198">START</text>
+      <text x="380" y="50">DESTINATION</text>
+     </g>
+    </svg>
+    <div class="flex justify-between text-xs text-gray-600 mt-2">
+     <span>🌿 Nature walking route</span>
+     <a href="planner.html" class="font-bold text-green-800">Explore more →</a>
+    </div>
+   </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div>
+   <p class="text-[10px] tracking-[3px] uppercase font-bold text-green-700 mb-2">Walk with confidence</p>
+   <h2 class="heading text-3xl mb-3">Make Every Step Count</h2>
+   <p class="text-gray-500 text-sm leading-6 mb-5">
+    A few simple choices can make every walking journey safer,
+    healthier and more enjoyable.
+   </p>
+
+   <div class="grid grid-cols-2 gap-3">
+    <div class="bg-[#f1f7ed] rounded-xl p-4">
+     <span class="text-xl">👟</span>
+     <h3 class="font-bold text-xs mt-2">Wear Comfortable Shoes</h3>
+     <p class="text-[11px] text-gray-500 mt-1">Choose footwear that supports your feet.</p>
+    </div>
+    <div class="bg-[#f1f7ed] rounded-xl p-4">
+     <span class="text-xl">💧</span>
+     <h3 class="font-bold text-xs mt-2">Stay Hydrated</h3>
+     <p class="text-[11px] text-gray-500 mt-1">Carry water during longer walks.</p>
+    </div>
+    <div class="bg-[#f1f7ed] rounded-xl p-4">
+     <span class="text-xl">🛣️</span>
+     <h3 class="font-bold text-xs mt-2">Choose Safe Routes</h3>
+     <p class="text-[11px] text-gray-500 mt-1">Use pedestrian-friendly paths.</p>
+    </div>
+    <div class="bg-[#f1f7ed] rounded-xl p-4">
+     <span class="text-xl">🌤️</span>
+     <h3 class="font-bold text-xs mt-2">Check the Weather</h3>
+     <p class="text-[11px] text-gray-500 mt-1">Choose a comfortable time to walk.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta bg-[#174b35] text-white text-center px-6 pt-12 pb-10">
+ <p class="text-[10px] tracking-[3px] uppercase text-green-200 mb-2">Start your green journey</p>
+ <h2 class="heading text-3xl md:text-4xl mb-3">Walk Today. Change Tomorrow.</h2>
+ <p class="text-xs md:text-sm text-green-100 max-w-xl mx-auto mb-5 leading-6">
+  Every small step creates a big difference. Choose walking and be a part
+  of a healthier, greener world.
+ </p>
+ <a href="planner.html" class="inline-block bg-[#c8e99a] text-[#174b35] px-6 py-2.5 rounded-full text-xs font-bold">Plan Your Journey →</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#103b2a] text-white px-6 pt-9 pb-5">
+ <div class="max-w-6xl mx-auto">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-7 border-b border-white/15">
+
+   <!-- FOOTER LOGO -->
+   <div>
+    <a href="index.html" class="inline-flex items-center gap-3 mb-3">
+     <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+     <div>
+      <h2 class="text-xl font-extrabold leading-none">
+       Eco<span class="text-lime-300">Move</span>
+      </h2>
+      <p class="text-[8px] tracking-wide text-white/80 mt-1">
+       Travel Smart. Travel Green.
+      </p>
+     </div>
+    </a>
+
+    <p class="text-xs text-green-100/75 leading-5 max-w-xs">
+     Smart and sustainable transportation for a cleaner and greener future.
+    </p>
+
+    <div class="flex gap-3 mt-4 text-sm">
+     <a href="#" aria-label="Instagram">◎</a>
+     <a href="#" aria-label="Facebook">f</a>
+     <a href="#" aria-label="Twitter">𝕏</a>
+    </div>
+   </div>
+
+   <div>
+    <h3 class="font-bold text-sm mb-3 text-lime-300">Quick Links</h3>
+    <ul class="space-y-2 text-xs text-green-100/75">
+     <li><a href="index.html">Home</a></li>
+     <li><a href="transport.html">Travel Options</a></li>
+     <li><a href="planner.html">Journey Planner</a></li>
+     <li><a href="about.html">About Us</a></li>
+     <li><a href="calculator.html">Carbon Calculator</a></li>
+     <li><a href="contact.html">Contact</a></li>
+    </ul>
+   </div>
+
+   <div>
+    <h3 class="font-bold text-sm mb-3 text-lime-300">Transportation</h3>
+    <ul class="space-y-2 text-xs text-green-100/75">
+     <li><a href="bus.html">Bus</a></li>
+     <li><a href="metro.html">Metro</a></li>
+     <li><a href="train.html">Train</a></li>
+     <li><a href="electric-cab.html">Electric Cab</a></li>
+     <li><a href="carpooling.html">Carpooling</a></li>
+     <li><a href="walking.html">Walking</a></li>
+    </ul>
+   </div>
+
+   <div>
+    <h3 class="font-bold text-sm mb-3 text-lime-300">Our Mission</h3>
+    <p class="text-xs text-green-100/75 leading-5">
+     Encouraging eco-friendly travel choices to reduce carbon emissions
+     and protect our environment.
+    </p>
+    <a href="about.html" class="text-[#c8e99a] text-xs font-bold inline-block mt-3">Know More →</a>
+   </div>
+
+  </div>
+
+  <div class="flex flex-col md:flex-row justify-between items-center gap-2 pt-4 text-[10px] text-green-100/60">
+   <p>© 2026 EcoMove. All Rights Reserved.</p>
+   <p>Move Green. Breathe Clean. Live Better. 🌿</p>
+  </div>
+ </div>
+</footer>
+
+<!-- MOBILE MENU SCRIPT -->
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.addEventListener("click", function () {
+    mobileMenu.classList.toggle("show");
+
+    const isOpen = mobileMenu.classList.contains("show");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+
+    menuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+});
+</script>
+
+</body>
+</html>

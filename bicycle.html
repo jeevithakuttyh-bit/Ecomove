@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoMove | Bicycle</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+:root {
+  --green:#075239;
+  --dark:#063d2c;
+  --lime:#c4f56e;
+  --pale:#edf7df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--dark);font-family:'DM Sans',sans-serif}
+.serif{font-family:'Playfair Display',serif}
+.script{font-family:'Caveat',cursive}
+a{text-decoration:none}
+img{display:block}
+.container-main{width:min(1180px,96%);margin:auto}
+
+/* NAVBAR */
+.navbar{
+ background:#00472e;
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:10px 5%;
+ position:relative;
+ z-index:20;
+ border-radius:0 0 8% 8% / 0 0 25% 25%;
+ box-shadow:0 4px 15px #00000018;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ color:white;
+}
+
+.logo-icon{
+ font-size:34px;
+ color:#a8ed62;
+}
+
+.logo-text h1{
+ font-size:25px;
+ font-weight:800;
+ line-height:1;
+}
+
+.logo-text h1 span{color:#a8ed62}
+
+.logo-text p{
+ font-size:9px;
+ letter-spacing:.5px;
+ color:#ffffffd9;
+ margin-top:5px;
+}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:25px;
+ font-size:13px;
+ font-weight:700;
+ color:white;
+}
+
+.nav-links a{
+ color:white;
+ transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+ color:#a8ed62;
+}
+
+.nav-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.user-icon{
+ color:#a8ed62;
+ font-size:16px;
+}
+
+.login-btn{
+ color:white;
+ border:1px solid #a8ed62;
+ padding:9px 19px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.signup-btn{
+ background:#a8ed62;
+ color:#06432f;
+ padding:10px 19px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
+}
+
+.menu-toggle{
+ display:none;
+ background:transparent;
+ color:white;
+ border:0;
+ font-size:23px;
+ cursor:pointer;
+}
+
+.mobile-menu{
+ display:none;
+ position:absolute;
+ top:100%;
+ left:0;
+ width:100%;
+ background:#00472e;
+ padding:15px 6% 22px;
+ z-index:30;
+ border-radius:0 0 18px 18px;
+ box-shadow:0 8px 15px #0002;
+}
+
+.mobile-menu a{
+ display:block;
+ color:white;
+ padding:11px 0;
+ font-size:14px;
+ font-weight:700;
+ border-bottom:1px solid #ffffff20;
+}
+
+.mobile-menu a:hover{color:#a8ed62}
+.mobile-menu.show{display:block}
+
+/* HERO */
+.hero{
+ height:300px;
+ background:var(--green);
+ position:relative;
+ overflow:hidden;
+}
+
+.hero-photo{
+ position:absolute;
+ right:0;
+ top:0;
+ width:54%;
+ height:100%;
+ overflow:hidden;
+ clip-path:ellipse(100% 145% at 100% 50%);
+}
+
+.hero-photo img{
+ height:100%;
+ width:100%;
+ object-fit:cover;
+ object-position:center;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ width:55%;
+ height:100%;
+ padding:22px 0 16px 5%;
+ color:#fff;
+}
+
+.eyebrow{
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:800;
+ color:#c4ed7b;
+}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:49px;
+ line-height:1.04;
+ margin:10px 0 9px;
+ letter-spacing:-1.4px;
+}
+
+.hero h1 span{color:var(--lime)}
+
+.hero-description{
+ font-size:13px;
+ line-height:1.5;
+ max-width:390px;
+ color:#f0f7f2;
+}
+
+.hero-actions{
+ display:flex;
+ gap:14px;
+ margin-top:11px;
+ align-items:center;
+}
+
+.btn-lime{
+ display:inline-block;
+ background:var(--lime);
+ color:#10462f;
+ padding:10px 20px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
+}
+
+.btn-outline{
+ display:inline-block;
+ border:1px solid white;
+ color:white;
+ padding:9px 19px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.hero-script{
+ font-family:'Caveat',cursive;
+ font-size:23px;
+ color:#c5ed83;
+ margin-top:6px;
+}
+
+/* BENEFITS */
+.benefits{
+ padding:23px 5% 25px;
+ display:grid;
+ grid-template-columns:1.25fr 1fr;
+ gap:30px;
+ align-items:center;
+}
+
+.section-kicker{
+ font-size:10px;
+ letter-spacing:1.7px;
+ font-weight:800;
+ color:#6d9c3b;
+}
+
+.section-title{
+ font-family:'Playfair Display',serif;
+ font-size:34px;
+ line-height:1.2;
+ color:#075239;
+ margin:5px 0;
+}
+
+.section-desc{
+ font-size:13px;
+ line-height:1.5;
+ color:#333;
+ max-width:480px;
+}
+
+.benefit-items{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:15px;
+}
+
+.benefit{text-align:center}
+
+.benefit-icon{
+ width:51px;
+ height:51px;
+ border-radius:50%;
+ background:#e9f5d8;
+ display:grid;
+ place-items:center;
+ margin:auto;
+ font-size:25px;
+ color:#145d37;
+}
+
+.benefit h3{
+ font-size:12px;
+ font-weight:800;
+ margin-top:6px;
+}
+
+.benefit p{
+ font-size:10px;
+ margin-top:2px;
+ color:#405548;
+}
+
+.bicycle-picture{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:18px;
+}
+
+.bicycle-circle{
+ width:235px;
+ height:235px;
+ border-radius:50%;
+ padding:8px;
+ background:#e4f4d0;
+ border:1px solid #a9d779;
+ flex-shrink:0;
+}
+
+.bicycle-circle img{
+ width:100%;
+ height:100%;
+ border-radius:50%;
+ object-fit:cover;
+}
+
+.bicycle-script{
+ font-family:'Caveat',cursive;
+ font-size:36px;
+ line-height:1.05;
+ color:#075239;
+ transform:rotate(-5deg);
+}
+
+/* ROUTES */
+.routes-wrap{padding:0 2% 24px}
+
+.routes{
+ background:#edf7df;
+ border-radius:25px;
+ padding:16px 24px;
+ display:grid;
+ grid-template-columns:1.12fr 2fr;
+ gap:20px;
+ align-items:center;
+}
+
+.routes h2{
+ font-family:'Playfair Display',serif;
+ font-size:28px;
+ line-height:1.2;
+ margin:5px 0;
+ color:#075239;
+}
+
+.routes-intro p{
+ font-size:13px;
+ line-height:1.45;
+ max-width:235px;
+ color:#253d2d;
+}
+
+.find-btn{
+ display:inline-block;
+ background:#075239;
+ color:#fff;
+ padding:9px 18px;
+ border-radius:25px;
+ font-size:11px;
+ font-weight:800;
+ margin-top:10px;
+}
+
+.route-cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+
+.route-card{
+ background:#fff;
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 3px 8px #1748321c;
+}
+
+.route-card img{
+ width:100%;
+ height:83px;
+ object-fit:cover;
+}
+
+.route-info{padding:8px 12px 10px}
+
+.route-location{
+ font-size:10px;
+ font-weight:800;
+ color:#164a32;
+}
+
+.route-name{
+ font-size:13px;
+ font-weight:800;
+ margin-top:2px;
+}
+
+.route-distance{
+ font-size:10px;
+ color:#3b7e36;
+ margin-top:6px;
+ font-weight:700;
+}
+
+/* MAP AND TIPS */
+.map-tips{
+ padding:0 2.3% 25px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:center;
+}
+
+.map-box{
+ height:225px;
+ position:relative;
+ overflow:hidden;
+ border-radius:20px;
+ background:#eef4e7;
+}
+
+.map-box img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.map-overlay{
+ position:absolute;
+ inset:0;
+ background:#eff5e833;
+}
+
+.map-label{
+ position:absolute;
+ top:9px;
+ left:15px;
+ background:#075239;
+ color:white;
+ border-radius:25px;
+ padding:8px 14px;
+ font-size:12px;
+ font-weight:800;
+}
+
+.map-bottom{
+ position:absolute;
+ bottom:12px;
+ left:12px;
+ background:#eaf5dc;
+ color:#075239;
+ border-radius:25px;
+ padding:8px 13px;
+ font-size:11px;
+ font-weight:800;
+}
+
+.map-explore{
+ position:absolute;
+ bottom:10px;
+ right:12px;
+ background:white;
+ border:1px solid #075239;
+ color:#075239;
+ border-radius:25px;
+ padding:8px 14px;
+ font-size:11px;
+ font-weight:800;
+}
+
+.tips-title{
+ font-family:'Playfair Display',serif;
+ font-size:29px;
+ color:#075239;
+ margin:5px 0;
+}
+
+.tips-description{
+ font-size:12px;
+ color:#333;
+}
+
+.tips-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-top:16px;
+}
+
+.tip{
+ background:#edf7df;
+ border-radius:15px;
+ min-height:61px;
+ padding:10px 13px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.tip-icon{font-size:25px}
+
+.tip h3{
+ font-size:12px;
+ font-weight:800;
+}
+
+.tip p{
+ font-size:10px;
+ margin-top:2px;
+ color:#344c3b;
+}
+
+/* CTA */
+.cta{
+ background:#075239;
+ color:white;
+ text-align:center;
+ padding:22px 20px 20px;
+ position:relative;
+ overflow:hidden;
+ border-radius:50% 50% 0 0 / 7% 7% 0 0;
+}
+
+.cta-script{
+ font-family:'Caveat',cursive;
+ font-size:37px;
+ color:#c4f56e;
+}
+
+.cta h2{
+ font-family:'Playfair Display',serif;
+ font-size:28px;
+ margin:0 0 3px;
+}
+
+.cta p{font-size:13px}
+
+.cta-btn{
+ display:inline-block;
+ background:#c4f56e;
+ color:#12472f;
+ padding:11px 26px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
+ margin-top:10px;
+}
+
+.leaf-left,.leaf-right{
+ position:absolute;
+ font-size:66px;
+ opacity:.55;
+ bottom:0;
+}
+
+.leaf-left{left:18px}
+.leaf-right{right:18px}
+
+/* FOOTER */
+.footer{
+ background:#063d2c;
+ color:white;
+ padding:27px 3% 0;
+}
+
+.footer-columns{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1.3fr;
+ gap:30px;
+ max-width:1180px;
+ margin:auto;
+ padding-bottom:24px;
+}
+
+.footer-col:not(:first-child){
+ border-left:1px solid #ffffff50;
+ padding-left:35px;
+}
+
+.footer-brand{
+ display:flex;
+ align-items:center;
+ gap:9px;
+}
+
+.footer-brand i{
+ font-size:30px;
+ color:#c4f56e;
+}
+
+.footer-logo{
+ font-size:29px;
+ font-weight:800;
+}
+
+.footer-logo span{color:#c4f56e}
+
+.footer-tagline{
+ font-size:9px;
+ color:#e0e9e3;
+ letter-spacing:.4px;
+}
+
+.footer-description{
+ font-size:12px;
+ line-height:1.5;
+ color:#e0e9e3;
+ max-width:250px;
+ margin-top:9px;
+}
+
+.footer h3{
+ font-size:15px;
+ color:#c4f56e;
+ font-weight:800;
+ margin-bottom:12px;
+}
+
+.footer ul{
+ list-style:none;
+ padding:0;
+ margin:0;
+}
+
+.footer li{
+ font-size:12px;
+ margin:6px 0;
+ color:#f1f5f1;
+}
+
+.footer li a{color:#f1f5f1}
+.footer li a:hover{color:#c4f56e}
+
+.socials{
+ display:flex;
+ gap:12px;
+ margin-top:17px;
+}
+
+.socials a{
+ width:32px;
+ height:32px;
+ border:1px solid white;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:15px;
+ color:white;
+}
+
+.mission-tag{
+ font-size:14px;
+ color:#c4f56e;
+ font-weight:800;
+ margin-top:18px;
+}
+
+.copyright{
+ border-top:1px solid #a4c67b;
+ padding:15px 0;
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ color:#e6eee7;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+ .nav-links{gap:13px;font-size:11px}
+ .nav-actions{gap:7px}
+ .login-btn,.signup-btn{padding:8px 12px}
+ .hero h1{font-size:43px}
+ .benefits{grid-template-columns:1fr}
+ .bicycle-picture{padding:10px}
+ .routes{grid-template-columns:1fr}
+ .map-tips{grid-template-columns:1fr}
+ .footer-columns{grid-template-columns:1fr 1fr}
+ .footer-col:not(:first-child){border-left:0;padding-left:0}
+}
+
+@media(max-width:700px){
+ .navbar{padding:10px 5%;min-height:70px}
+ .nav-links,.nav-actions{display:none}
+ .menu-toggle{display:block}
+
+ .hero{height:auto}
+ .hero-content{
+  width:100%;
+  height:auto;
+  padding:22px 7% 16px;
+ }
+ .hero-photo{
+  position:relative;
+  width:100%;
+  height:170px;
+  clip-path:none;
+ }
+ .hero h1{font-size:36px;margin:8px 0}
+ .hero-description{font-size:12px;max-width:100%}
+ .hero-actions{gap:9px;flex-wrap:wrap;margin-top:10px}
+ .btn-lime{padding:9px 15px;font-size:11px}
+ .btn-outline{padding:8px 14px;font-size:11px}
+ .hero-script{font-size:21px;margin-top:5px}
+
+ .benefits{padding:25px 5%}
+ .section-title{font-size:29px}
+ .benefit-items{
+  grid-template-columns:repeat(2,1fr);
+  row-gap:18px;
+ }
+ .bicycle-circle{width:190px;height:190px}
+ .bicycle-script{font-size:27px}
+ .route-cards{grid-template-columns:1fr}
+ .route-card img{height:140px}
+ .map-tips{gap:22px}
+ .tips-title{font-size:25px}
+ .cta{border-radius:25px 25px 0 0}
+ .cta h2{font-size:23px}
+ .leaf-left,.leaf-right{font-size:35px}
+
+ .footer{padding:22px 5% 0}
+ .footer-columns{
+  grid-template-columns:1fr 1fr;
+  gap:18px 22px;
+  padding-bottom:18px;
+ }
+ .footer-columns > div:first-child,
+ .footer-columns > div:last-child{
+  grid-column:1 / -1;
+ }
+ .footer-col:not(:first-child){
+  border-left:0;
+  padding-left:0;
+ }
+ .footer-logo{font-size:25px}
+ .footer h3{margin-bottom:8px}
+ .footer li{margin:5px 0}
+ .mission-tag{margin-top:10px}
+ .copyright{flex-direction:column;gap:7px;padding:12px 0}
+}
+
+@media(max-width:420px){
+ .bicycle-picture{gap:10px}
+ .bicycle-circle{width:155px;height:155px}
+ .bicycle-script{font-size:23px}
+ .routes{padding:16px}
+ .tips-grid{grid-template-columns:1fr}
+
+ /* Keep footer in two columns on small phones */
+ .footer-columns{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+
+ <a href="index.html" class="logo">
+  <i class="fa-solid fa-leaf logo-icon"></i>
+  <div class="logo-text">
+   <h1>Eco<span>Move</span></h1>
+   <p>Travel Smart. Travel Green.</p>
+  </div>
+ </a>
+
+ <nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="transport.html" class="active">Travel</a>
+  <a href="planner.html">Planner</a>
+  <a href="calculator.html">Calculator</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+ </nav>
+
+ <div class="nav-actions">
+  <i class="fa-regular fa-user user-icon"></i>
+  <a href="login.html" class="login-btn">Login</a>
+  <a href="signup.html" class="signup-btn">Sign Up</a>
+ </div>
+
+ <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+  <i class="fa-solid fa-bars"></i>
+ </button>
+
+ <nav class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="transport.html">Travel</a>
+  <a href="planner.html">Planner</a>
+  <a href="calculator.html">Calculator</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html">Login</a>
+  <a href="signup.html">Sign Up</a>
+ </nav>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-photo">
+  <img src="/images/bicycle1.jpg" alt="Cyclist riding through a beautiful mountain road">
+ </div>
+
+ <div class="hero-content">
+  <p class="eyebrow">RIDE GREEN. LIVE CLEAN ─────────</p>
+  <h1>Cycle More.<br><span>Pollute Less.</span></h1>
+
+  <p class="hero-description">
+   Choose cycling for a healthier you and a greener planet.
+   Explore cities, enjoy the outdoors and reduce your carbon emissions.
+  </p>
+
+  <div class="hero-actions">
+   <a href="planner.html" class="btn-lime">Explore Bicycle Routes →</a>
+   <a href="planner.html" class="btn-outline">Plan Your Ride</a>
+  </div>
+
+  <p class="hero-script"> Go Green on Two Wheels</p>
+ </div>
+</section>
+
+<!-- WHY CHOOSE CYCLING -->
+<section class="benefits">
+ <div>
+  <p class="section-kicker">— A GREENER RIDE —</p>
+  <h2 class="section-title">Why Choose Cycling?</h2>
+
+  <p class="section-desc">
+   Cycling is an eco-friendly, affordable and healthy way to travel.
+   It helps you stay fit while reducing your environmental impact.
+  </p>
+
+  <div class="benefit-items">
+   <div class="benefit">
+    <div class="benefit-icon">💚</div>
+    <h3>Better Health</h3>
+    <p>Stay active & fit</p>
+   </div>
+
+   <div class="benefit">
+    <div class="benefit-icon">🍃</div>
+    <h3>Zero Emissions</h3>
+    <p>Breathe cleaner air</p>
+   </div>
+
+   <div class="benefit">
+    <div class="benefit-icon">🐷</div>
+    <h3>Save Money</h3>
+    <p>Travel for less</p>
+   </div>
+
+   <div class="benefit">
+    <div class="benefit-icon">🌍</div>
+    <h3>Save Planet</h3>
+    <p>Go greener</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="bicycle-picture">
+  <div class="bicycle-circle">
+   <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=90" alt="Bicycle in a beautiful green landscape">
+  </div>
+  <p class="bicycle-script">Pedal Up<br>for a<br>Greener<br>Tomorrow</p>
+ </div>
+</section>
+
+<!-- POPULAR ROUTES -->
+<section class="routes-wrap">
+ <div class="routes">
+
+  <div class="routes-intro">
+   <p class="section-kicker">— DISCOVER SCENIC ROUTES</p>
+   <h2>Popular Cycling Routes</h2>
+   <p>Find the ideal cycling paths, discover new places and enjoy scenic rides.</p>
+   <a href="planner.html" class="find-btn">Find Your Route →</a>
+  </div>
+
+  <div class="route-cards">
+
+   <article class="route-card">
+    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=85" alt="Cubbon Park">
+    <div class="route-info">
+     <p class="route-location">📍 BENGALURU</p>
+     <h3 class="route-name">Cubbon Park</h3>
+     <p class="route-distance">🟢 4.2 km</p>
+    </div>
+   </article>
+
+   <article class="route-card">
+    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=600&q=85" alt="Marine Drive">
+    <div class="route-info">
+     <p class="route-location">📍 MUMBAI</p>
+     <h3 class="route-name">Marine Drive</h3>
+     <p class="route-distance">🟢 5.5 km</p>
+    </div>
+   </article>
+
+   <article class="route-card">
+    <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=600&q=85" alt="Lodhi Garden">
+    <div class="route-info">
+     <p class="route-location">📍 DELHI</p>
+     <h3 class="route-name">Lodhi Garden</h3>
+     <p class="route-distance">🟢 3.8 km</p>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- MAP AND TIPS -->
+<section class="map-tips">
+
+ <div class="map-box">
+  <img src="https://images.unsplash.com/photo-1524666041070-9b8768338530?auto=format&fit=crop&w=1100&q=85" alt="City map">
+
+  <div class="map-overlay"></div>
+  <div class="map-label">🚲 Your Cycling Route</div>
+  <div class="map-bottom">📍 LALBAGH ROAD</div>
+  <a href="planner.html" class="map-explore">Explore more →</a>
+
+  <svg viewBox="0 0 500 220" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+   <path d="M55 165 C115 155 130 80 220 105 S345 135 450 35" fill="none" stroke="#6eaa35" stroke-width="4" stroke-dasharray="9 7"/>
+   <circle cx="55" cy="165" r="8" fill="#075239" stroke="white" stroke-width="3"/>
+   <circle cx="450" cy="35" r="8" fill="#075239" stroke="white" stroke-width="3"/>
+  </svg>
+ </div>
+
+ <div>
+  <p class="section-kicker">— RIDE SMART —</p>
+  <h2 class="tips-title">Make Every Ride Count</h2>
+  <p class="tips-description">Follow these simple tips for a safe and enjoyable cycling experience.</p>
+
+  <div class="tips-grid">
+
+   <div class="tip">
+    <span class="tip-icon">⛑️</span>
+    <div>
+     <h3>Wear a Helmet</h3>
+     <p>Keep safe on every ride.</p>
+    </div>
+   </div>
+
+   <div class="tip">
+    <span class="tip-icon">🔧</span>
+    <div>
+     <h3>Check Your Bike</h3>
+     <p>Ensure your bicycle is fit.</p>
+    </div>
+   </div>
+
+   <div class="tip">
+    <span class="tip-icon">☀️</span>
+    <div>
+     <h3>Use Lights</h3>
+     <p>Be visible every night.</p>
+    </div>
+   </div>
+
+   <div class="tip">
+    <span class="tip-icon">🧴</span>
+    <div>
+     <h3>Carry Water</h3>
+     <p>Stay hydrated.</p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+ <span class="leaf-left"></span>
+ <span class="leaf-right"></span>
+
+ <p class="cta-script">Go Green. Live Better.</p>
+ <h2>Start Your Cycling Journey Today</h2>
+ <p>A healthier you, a greener planet.</p>
+ <a href="planner.html" class="cta-btn">Plan Your Ride →</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+ <div class="footer-columns">
+
+  <div>
+   <div class="footer-brand">
+    <i class="fa-solid fa-leaf"></i>
+    <div>
+     <h2 class="footer-logo">Eco<span>Move</span></h2>
+     <p class="footer-tagline">Travel Smart. Travel Green.</p>
+    </div>
+   </div>
+
+   <p class="footer-description">
+    Your smart companion for sustainable travel. Discover greener routes and make every journey count.
+   </p>
+
+   <div class="socials">
+    <a href="#" aria-label="Facebook">f</a>
+    <a href="#" aria-label="Instagram">◎</a>
+    <a href="#" aria-label="X">𝕏</a>
+    <a href="#" aria-label="LinkedIn">in</a>
+   </div>
+  </div>
+
+  <div class="footer-col">
+   <h3>Quick Links</h3>
+   <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="transport.html">Travel</a></li>
+    <li><a href="planner.html">Planner</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="contact.html">Contact</a></li>
+   </ul>
+  </div>
+
+  <div class="footer-col">
+   <h3>Transport</h3>
+   <ul>
+    <li><a href="bus.html">Bus</a></li>
+    <li><a href="metro.html">Metro</a></li>
+    <li><a href="train.html">Train</a></li>
+    <li><a href="bicycle.html">Bicycle</a></li>
+    <li><a href="walking.html">Walking</a></li>
+    <li><a href="ev-charging.html">EV Charging</a></li>
+    <li><a href="carpooling.html">Carpooling</a></li>
+   </ul>
+  </div>
+
+  <div class="footer-col">
+   <h3>Our Mission</h3>
+   <p class="footer-description">
+    Promoting eco-friendly travel and inspiring everyone to make sustainable choices for a cleaner future.
+   </p>
+   <p class="mission-tag">🍃 Move Smart. Live Green.</p>
+  </div>
+
+ </div>
+
+ <div class="copyright">
+  <p>© 2026 EcoMove. All Rights Reserved.</p>
+  <p>Together for a Greener Future 🍃</p>
+ </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuToggle.addEventListener("click", function(){
+ mobileMenu.classList.toggle("show");
+
+ const isOpen = mobileMenu.classList.contains("show");
+ menuToggle.setAttribute("aria-expanded", isOpen);
+
+ menuToggle.innerHTML = isOpen
+  ? '<i class="fa-solid fa-xmark"></i>'
+  : '<i class="fa-solid fa-bars"></i>';
+});
+
+mobileMenu.querySelectorAll("a").forEach(function(link){
+ link.addEventListener("click", function(){
+  mobileMenu.classList.remove("show");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+ });
+});
+</script>
+
+</body>
+</html>

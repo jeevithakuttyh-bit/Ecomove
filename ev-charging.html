@@ -1,0 +1,1269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Charging | EcoMove</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+      color: #183d30;
+      background: #f7f8f2;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    :root {
+      --forest: #103e30;
+      --forest-dark: #092c23;
+      --lime: #c7e86b;
+      --cream: #f7f8f2;
+    }
+
+    .handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: relative;
+      z-index: 50;
+      background: #00472e;
+      border-radius: 0 0 8% 8% / 0 0 25% 25%;
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,.9);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .25s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #b9f477;
+    }
+
+    .auth-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 17px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .login-btn {
+      border: 1px solid rgba(255,255,255,.45);
+      color: white;
+    }
+
+    .login-btn:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    .signup-btn {
+      background: #b9f477;
+      color: #06432f;
+    }
+
+    .signup-btn:hover {
+      background: white;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .mobile-menu.show {
+      display: block;
+    }
+
+    .mobile-link {
+      display: block;
+      padding: 12px 4px;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .mobile-link:hover {
+      color: #b9f477;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 380px;
+      overflow: hidden;
+      border-radius: 0 0 32px 32px;
+      background: var(--forest-dark);
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0 0 0 43%;
+      background-image: url('https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1600&q=85');
+      background-position: center;
+      background-size: cover;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        #092c23 0%,
+        #103e30 34%,
+        rgba(16, 62, 48, .97) 42%,
+        rgba(16, 62, 48, .68) 56%,
+        rgba(16, 62, 48, .08) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(199, 232, 107, .35);
+      border-radius: 50px;
+      background: rgba(255, 255, 255, .07);
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 21px;
+      border-radius: 50px;
+      background: var(--lime);
+      color: #183d30;
+      font-size: 14px;
+      font-weight: 800;
+      transition: .25s;
+    }
+
+    .primary-btn:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 20px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 50px;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .secondary-btn:hover {
+      background: white;
+      color: var(--forest);
+    }
+
+    .section-label {
+      color: #70932e;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .place-card,
+    .charger-card {
+      overflow: hidden;
+      border: 1px solid #e8ecdf;
+      border-radius: 19px;
+      background: white;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .place-card:hover,
+    .charger-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(16, 62, 48, .10);
+    }
+
+    .place-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .charger-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+    }
+
+    .green-strip {
+      background: var(--forest);
+      border-radius: 24px;
+    }
+
+    .feature-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: #edf5d9;
+      font-size: 21px;
+    }
+
+    .station-search {
+      display: flex;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid #e3e9dc;
+      border-radius: 16px;
+      background: white;
+    }
+
+    .station-search input,
+    .station-search select {
+      width: 100%;
+      min-width: 0;
+      outline: none;
+      border: none;
+      background: transparent;
+      color: #183d30;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .station-search button {
+      flex-shrink: 0;
+      padding: 11px 17px;
+      border-radius: 11px;
+      background: var(--forest);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .station-search button:hover {
+      background: #235b43;
+    }
+
+    .info-box {
+      border: 1px solid #e4e9dc;
+      border-radius: 16px;
+      background: #fbfcf7;
+    }
+
+    footer a:hover {
+      color: var(--lime);
+    }
+
+    /* TABLET */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero {
+        min-height: 360px;
+      }
+
+      .hero-content {
+        min-height: 360px;
+        padding-top: 35px;
+        padding-bottom: 35px;
+      }
+
+      .hero-photo {
+        inset: 0 0 0 40%;
+      }
+
+      .hero-gradient {
+        background: linear-gradient(
+          90deg,
+          #092c23 0%,
+          #103e30 38%,
+          rgba(16, 62, 48, .88) 53%,
+          rgba(16, 62, 48, .25) 100%
+        );
+      }
+
+      .navbar nav {
+        gap: 10px;
+      }
+
+      .nav-link {
+        font-size: 12px;
+      }
+
+      .auth-btn {
+        padding: 9px 12px;
+        font-size: 11px;
+      }
+
+      .place-card img {
+        height: 155px;
+      }
+
+      .charger-card img {
+        height: 150px;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 767px) {
+      .navbar {
+        border-radius: 0 0 25px 25px;
+      }
+
+      .navbar nav {
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .navbar nav > a h1 {
+        font-size: 21px;
+      }
+
+      .navbar nav > a > i {
+        font-size: 29px;
+      }
+
+      .mobile-menu {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .mobile-link {
+        padding: 10px 3px;
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: auto;
+        border-radius: 0 0 24px 24px;
+      }
+
+      .hero-photo {
+        inset: 0;
+        background-position: center;
+      }
+
+      .hero-gradient {
+        background: linear-gradient(
+          90deg,
+          rgba(9, 44, 35, .96),
+          rgba(16, 62, 48, .82)
+        );
+      }
+
+      .hero-content {
+        min-height: 0;
+        padding: 45px 22px;
+      }
+
+      .hero-content > div {
+        max-width: 100%;
+      }
+
+      .eyebrow {
+        margin-bottom: 16px;
+        padding: 7px 11px;
+        font-size: 10px;
+      }
+
+      .hero-content h1 {
+        font-size: clamp(32px, 8vw, 42px);
+        line-height: 1.12;
+      }
+
+      .hero-content p {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .hero-content .mt-8 {
+        margin-top: 22px;
+      }
+
+      .hero-content .mt-7 {
+        margin-top: 20px;
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        padding: 11px 16px;
+        font-size: 12px;
+      }
+
+      .hero-content .flex-wrap {
+        gap: 10px;
+      }
+
+      .place-card img {
+        height: 145px;
+      }
+
+      .charger-card img {
+        height: 155px;
+      }
+
+      .station-search {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .station-search input,
+      .station-search select {
+        padding: 12px 10px;
+        font-size: 13px;
+      }
+
+      .station-search button {
+        width: 100%;
+        padding: 12px;
+      }
+
+      .station-search > * + * {
+        border-top: 1px solid #edf0e8;
+      }
+
+      #stationResult .flex {
+        gap: 12px;
+      }
+
+      #stationResult .feature-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .green-strip {
+        border-radius: 20px;
+      }
+
+      footer {
+        border-radius: 25px 25px 0 0;
+      }
+
+      /* COMPACT MOBILE FOOTER */
+      footer {
+        padding-top: 28px;
+        padding-bottom: 16px;
+      }
+
+      footer > div > .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 16px;
+        row-gap: 19px;
+      }
+
+      /* Logo and description take the full width */
+      footer > div > .grid > div:first-child {
+        grid-column: 1 / -1;
+      }
+
+      /* Explore and Transport stay side by side */
+      footer > div > .grid > div:nth-child(2),
+      footer > div > .grid > div:nth-child(3) {
+        grid-column: auto;
+      }
+
+      /* Mission takes the full width below */
+      footer > div > .grid > div:last-child {
+        grid-column: 1 / -1;
+      }
+
+      /* Reduce footer text spacing */
+      footer > div > .grid > div > p.mt-4 {
+        margin-top: 8px;
+      }
+
+      footer > div > .grid > div > div.mt-4 {
+        margin-top: 9px;
+      }
+
+      footer > div > .grid > div > div.mt-4.space-y-3 > * + * {
+        margin-top: 7px;
+      }
+
+      footer > div > .grid > div > a.mt-4 {
+        margin-top: 9px;
+      }
+
+      /* Compact copyright section */
+      footer > div > div.mt-10 {
+        margin-top: 19px;
+        padding-top: 13px;
+      }
+    }
+
+    /* VERY SMALL MOBILE */
+    @media (max-width: 380px) {
+      .hero-content {
+        padding: 36px 18px;
+      }
+
+      .hero-content h1 {
+        font-size: 31px;
+      }
+
+      .hero-content .primary-btn,
+      .hero-content .secondary-btn {
+        width: 100%;
+      }
+
+      .place-card img {
+        height: 125px;
+      }
+
+      .charger-card img {
+        height: 140px;
+      }
+
+      #stationResult {
+        padding: 14px;
+      }
+
+      .green-strip {
+        padding: 25px 18px;
+      }
+    }
+
+    /* EXTRA NARROW PHONES */
+    @media (max-width: 359px) {
+      footer > div > .grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer > div > .grid > div:first-child,
+      footer > div > .grid > div:last-child {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar sticky top-0">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+
+      <!-- APPROVED ECOMOVE LOGO -->
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <i class="fa-solid fa-leaf text-4xl text-lime-300"></i>
+        <div>
+          <h1 class="text-2xl font-extrabold leading-none text-white">
+            Eco<span class="text-lime-300">Move</span>
+          </h1>
+          <p class="text-[9px] tracking-wide text-white/80">
+            Travel Smart. Travel Green.
+          </p>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+      <div class="hidden items-center gap-6 lg:flex">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="planner.html" class="nav-link">Planner</a>
+        <a href="transport.html" class="nav-link active">Travel</a>
+        <a href="calculator.html" class="nav-link">Calculator</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <!-- LOGIN / SIGNUP -->
+      <div class="hidden items-center gap-2 md:flex">
+        <i class="fa-regular fa-user text-lg text-white"></i>
+        <a href="login.html" class="auth-btn login-btn">Login</a>
+        <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
+      </div>
+
+      <!-- MOBILE MENU BUTTON -->
+      <button id="menuBtn"
+        class="text-2xl text-white md:hidden"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </nav>
+
+    <!-- MOBILE NAVIGATION -->
+    <div id="mobileMenu" class="mobile-menu hidden px-6 pb-5 md:hidden">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="planner.html" class="mobile-link">Planner</a>
+      <a href="transport.html" class="mobile-link">Travel</a>
+      <a href="calculator.html" class="mobile-link">Calculator</a>
+      <a href="about.html" class="mobile-link">About</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+
+      <div class="flex items-center gap-3 pt-5">
+        <i class="fa-regular fa-user text-lg text-white"></i>
+        <a href="login.html" class="auth-btn login-btn">Login</a>
+        <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-gradient"></div>
+
+    <div class="hero-content mx-auto flex min-h-[480px] max-w-7xl items-center px-6 py-16 lg:px-10">
+      <div class="max-w-xl">
+
+        <div class="eyebrow mb-6">
+          <span>⚡</span>
+          CHARGE CLEAN. TRAVEL GREEN.
+        </div>
+
+        <h1 class="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-[58px]">
+          Power Your Journey.
+          <span class="block text-lime-300">Go Green.</span>
+        </h1>
+
+        <p class="mt-5 max-w-lg text-sm leading-7 text-green-50 sm:text-base">
+          Discover electric vehicle charging options, explore greener travel,
+          and make every kilometre a step towards a cleaner future.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#find-stations" class="primary-btn">
+            Find Charging Options <span>→</span>
+          </a>
+          <a href="#charging-types" class="secondary-btn">
+            Explore Chargers
+          </a>
+        </div>
+
+        <p class="mt-7 text-xs text-green-100">
+          🌱 Cleaner journeys begin with smarter charging.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- INTRODUCTION -->
+  <section class="px-5 py-16 sm:py-20">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 lg:gap-16">
+
+      <div>
+        <p class="section-label">The future is electric</p>
+
+        <h2 class="mt-3 text-3xl font-extrabold leading-tight text-green-950 sm:text-4xl">
+          Every charge can make
+          <span class="text-lime-700">a difference.</span>
+        </h2>
+
+        <p class="mt-5 text-sm leading-7 text-gray-600 sm:text-base">
+          Electric vehicles offer an alternative to petrol and diesel vehicles.
+          With convenient charging options and cleaner electricity, EV travel
+          can help reduce transport-related emissions.
+        </p>
+
+        <div class="mt-7 space-y-4">
+
+          <div class="flex items-start gap-3">
+            <span class="feature-icon">🌍</span>
+            <div>
+              <h3 class="font-bold text-green-950">A cleaner choice</h3>
+              <p class="mt-1 text-sm leading-6 text-gray-600">
+                Support lower-emission mobility by choosing electric transport.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="feature-icon">🔌</span>
+            <div>
+              <h3 class="font-bold text-green-950">Flexible charging</h3>
+              <p class="mt-1 text-sm leading-6 text-gray-600">
+                Learn about home charging and public charging options.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="feature-icon">🧭</span>
+            <div>
+              <h3 class="font-bold text-green-950">Plan ahead</h3>
+              <p class="mt-1 text-sm leading-6 text-gray-600">
+                Consider your route, vehicle range, and charging needs before travelling.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="relative">
+        <img
+          src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1100&q=85"
+          alt="Electric vehicle"
+          class="h-[330px] w-full rounded-[25px] object-cover sm:h-[420px]"
+        >
+
+        <div class="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/60 bg-white/95 p-5 shadow-lg sm:bottom-7 sm:left-7 sm:right-7">
+          <p class="handwritten text-3xl text-lime-700">Small choices, big impact</p>
+          <p class="mt-1 text-sm text-gray-600">
+            Choose smarter mobility for a greener tomorrow.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FIND STATIONS -->
+  <section id="find-stations" class="bg-white px-5 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl">
+
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="section-label">Explore charging options</p>
+
+        <h2 class="mt-3 text-3xl font-extrabold text-green-950 sm:text-4xl">
+          Where will you charge next?
+        </h2>
+
+        <p class="mt-4 text-sm leading-7 text-gray-600 sm:text-base">
+          Choose a city to explore example charging information. This demo does
+          not display live station locations or real-time availability.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-8 max-w-3xl">
+        <form id="stationForm" class="station-search">
+          <select id="citySelect" aria-label="Choose a city">
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="New Delhi">New Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+          </select>
+
+          <input
+            id="vehicleInput"
+            type="text"
+            placeholder="Vehicle model (optional)"
+            aria-label="Vehicle model"
+          >
+
+          <button type="submit">Explore Options →</button>
+        </form>
+
+        <div id="stationResult" class="info-box mt-5 hidden p-5 sm:p-6" aria-live="polite">
+          <div class="flex items-start gap-4">
+            <span class="feature-icon">⚡</span>
+            <div>
+              <h3 id="resultTitle" class="text-lg font-extrabold text-green-950"></h3>
+              <p id="resultText" class="mt-2 text-sm leading-6 text-gray-600"></p>
+              <p id="vehicleText" class="mt-2 text-sm font-semibold text-green-800"></p>
+              <a
+                id="mapLink"
+                href="https://www.google.com/maps/search/EV+charging+stations/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 inline-flex rounded-full bg-green-900 px-5 py-3 text-sm font-bold text-white hover:bg-green-700"
+              >
+                Search on Google Maps ↗
+              </a>
+              <p class="mt-3 text-xs leading-5 text-gray-500">
+                Google Maps results may vary. Check the operator's information
+                for current availability, connector compatibility, and pricing.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CITY CARDS -->
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+        <article class="place-card">
+          <img
+            src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=700&q=80"
+            alt="Bengaluru city"
+            loading="lazy"
+          >
+          <div class="p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Karnataka</p>
+            <h3 class="mt-1 text-lg font-extrabold text-green-950">Bengaluru</h3>
+            <p class="mt-2 text-sm leading-6 text-gray-600">
+              Explore charging options around the city.
+            </p>
+            <button onclick="exploreCity('Bengaluru')"
+              class="mt-4 text-sm font-bold text-green-800 hover:text-lime-700">
+              Explore city →
+            </button>
+          </div>
+        </article>
+
+        <article class="place-card">
+          <img
+            src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=700&q=80"
+            alt="New Delhi landmark"
+            loading="lazy"
+          >
+          <div class="p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-lime-700">North India</p>
+            <h3 class="mt-1 text-lg font-extrabold text-green-950">New Delhi</h3>
+            <p class="mt-2 text-sm leading-6 text-gray-600">
+              Find public charging search results in the capital.
+            </p>
+            <button onclick="exploreCity('New Delhi')"
+              class="mt-4 text-sm font-bold text-green-800 hover:text-lime-700">
+              Explore city →
+            </button>
+          </div>
+        </article>
+
+        <article class="place-card">
+          <img
+            src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=700&q=80"
+            alt="Mumbai city"
+            loading="lazy"
+          >
+          <div class="p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Maharashtra</p>
+            <h3 class="mt-1 text-lg font-extrabold text-green-950">Mumbai</h3>
+            <p class="mt-2 text-sm leading-6 text-gray-600">
+              Explore charging options for city journeys.
+            </p>
+            <button onclick="exploreCity('Mumbai')"
+              class="mt-4 text-sm font-bold text-green-800 hover:text-lime-700">
+              Explore city →
+            </button>
+          </div>
+        </article>
+
+        <article class="place-card">
+          <img
+            src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=700&q=80"
+            alt="Hyderabad city"
+            loading="lazy"
+          >
+          <div class="p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Telangana</p>
+            <h3 class="mt-1 text-lg font-extrabold text-green-950">Hyderabad</h3>
+            <p class="mt-2 text-sm leading-6 text-gray-600">
+              Plan your next EV trip with charging stops in mind.
+            </p>
+            <button onclick="exploreCity('Hyderabad')"
+              class="mt-4 text-sm font-bold text-green-800 hover:text-lime-700">
+              Explore city →
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CHARGING TYPES -->
+  <section id="charging-types" class="px-5 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl">
+
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="section-label">Know your options</p>
+          <h2 class="mt-3 text-3xl font-extrabold text-green-950 sm:text-4xl">
+            Charging made simple.
+          </h2>
+        </div>
+
+        <p class="max-w-lg text-sm leading-7 text-gray-600">
+          Charging speed depends on the vehicle, charger, battery level, and
+          power supply. Check compatibility before connecting.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        <article class="charger-card">
+          <img
+            src="/images/evcharging2.jpg"
+            alt="Electric car charging"
+            loading="lazy"
+          >
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-green-950">AC Charging</h3>
+              <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">Everyday</span>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-gray-600">
+              Commonly used for home, workplace, and longer parking periods.
+              Charging time varies by vehicle and power rating.
+            </p>
+          </div>
+        </article>
+
+        <article class="charger-card">
+          <img
+            src="/images/evcharging1.jpg"
+            alt="EV charging equipment"
+            loading="lazy"
+          >
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-green-950">DC Fast Charging</h3>
+              <span class="rounded-full bg-lime-100 px-3 py-1 text-xs font-bold text-lime-800">Faster</span>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-gray-600">
+              Designed to charge compatible EVs more quickly at suitable public
+              charging locations.
+            </p>
+          </div>
+        </article>
+
+        <article class="charger-card">
+          <img
+            src="/images/evcharging3.jpg"
+            alt="Electric vehicle"
+            loading="lazy"
+          >
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-green-950">Home Charging</h3>
+              <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">Convenient</span>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-gray-600">
+              Charge while parked at home using suitable equipment installed
+              according to electrical safety requirements.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CHARGING TIPS -->
+  <section class="bg-white px-5 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl">
+
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="section-label">Before you plug in</p>
+        <h2 class="mt-3 text-3xl font-extrabold text-green-950 sm:text-4xl">
+          Charge smarter, travel further.
+        </h2>
+        <p class="mt-4 text-sm leading-7 text-gray-600">
+          A little planning can make your electric journey smoother.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div class="info-box p-5">
+          <span class="text-3xl">🔋</span>
+          <h3 class="mt-4 font-extrabold text-green-950">Check your range</h3>
+          <p class="mt-2 text-sm leading-6 text-gray-600">
+            Consider battery level, distance, terrain, traffic, and weather.
+          </p>
+        </div>
+
+        <div class="info-box p-5">
+          <span class="text-3xl">🔌</span>
+          <h3 class="mt-4 font-extrabold text-green-950">Check connectors</h3>
+          <p class="mt-2 text-sm leading-6 text-gray-600">
+            Confirm the charging connector and power rating suit your vehicle.
+          </p>
+        </div>
+
+        <div class="info-box p-5">
+          <span class="text-3xl">📍</span>
+          <h3 class="mt-4 font-extrabold text-green-950">Plan a backup</h3>
+          <p class="mt-2 text-sm leading-6 text-gray-600">
+            Identify another charging option in case your first choice is unavailable.
+          </p>
+        </div>
+
+        <div class="info-box p-5">
+          <span class="text-3xl">🛡️</span>
+          <h3 class="mt-4 font-extrabold text-green-950">Stay safe</h3>
+          <p class="mt-2 text-sm leading-6 text-gray-600">
+            Follow the charging equipment instructions and site safety rules.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GREEN IMPACT SECTION -->
+  <section class="px-5 py-16 sm:py-20">
+    <div class="green-strip mx-auto max-w-7xl overflow-hidden px-6 py-10 sm:px-10 sm:py-14">
+      <div class="grid items-center gap-10 md:grid-cols-2">
+
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[2px] text-lime-300">
+            Better choices. Better journeys.
+          </p>
+
+          <h2 class="mt-4 text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+            Drive electric.
+            <span class="text-lime-300">Think greener.</span>
+          </h2>
+
+          <p class="mt-4 max-w-lg text-sm leading-7 text-green-50">
+            EcoMove encourages thoughtful travel choices. Explore transport
+            alternatives, plan your journey, and consider the impact of how you move.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="planner.html" class="primary-btn">Plan a Journey →</a>
+            <a href="transport.html" class="secondary-btn">View Transport</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+
+          <div class="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <span class="text-3xl">🌱</span>
+            <h3 class="mt-4 font-extrabold text-white">Think sustainably</h3>
+            <p class="mt-2 text-sm leading-6 text-green-100">
+              Compare different ways to reach your destination.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <span class="text-3xl">🗺️</span>
+            <h3 class="mt-4 font-extrabold text-white">Plan ahead</h3>
+            <p class="mt-2 text-sm leading-6 text-green-100">
+              Include charging stops when planning an EV trip.
+            </p>
+          </div>
+
+          <div class="col-span-2 rounded-2xl bg-lime-300 p-5">
+            <p class="handwritten text-3xl text-green-950">Go green, one journey at a time.</p>
+            <p class="mt-1 text-sm text-green-900">
+              Every thoughtful travel decision counts.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="px-5 pb-16">
+    <div class="mx-auto max-w-4xl text-center">
+
+      <p class="handwritten text-3xl text-lime-700">Your next journey starts here</p>
+
+      <h2 class="mt-2 text-3xl font-extrabold text-green-950 sm:text-4xl">
+        Ready to move smarter?
+      </h2>
+
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-600">
+        Explore EcoMove's transport options and find a travel choice that fits your journey.
+      </p>
+
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="planner.html"
+           class="rounded-full bg-green-900 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-green-700">
+          Plan Your Journey →
+        </a>
+
+        <a href="transport.html"
+           class="rounded-full border border-green-800 px-7 py-3.5 text-sm font-bold text-green-900 transition hover:bg-green-100">
+          Explore Transport
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="rounded-t-[32px] bg-green-950 px-5 pb-7 pt-12 text-white sm:pt-14">
+    <div class="mx-auto max-w-7xl">
+
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- FOOTER LOGO -->
+        <div>
+          <a href="index.html" class="flex items-center gap-3">
+            <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+            <div>
+              <h2 class="text-2xl font-extrabold leading-none text-white">
+                Eco<span class="text-lime-300">Move</span>
+              </h2>
+              <p class="mt-1 text-[9px] tracking-wide text-white/80">
+                Travel Smart. Travel Green.
+              </p>
+            </div>
+          </a>
+
+          <p class="mt-4 max-w-xs text-sm leading-7 text-green-100">
+            Your companion for smarter, greener, and more thoughtful transportation.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-extrabold text-lime-300">Explore</h3>
+          <div class="mt-4 space-y-3 text-sm text-green-100">
+            <a class="block" href="index.html">Home</a>
+            <a class="block" href="transport.html">Travel Options</a>
+            <a class="block" href="planner.html">Journey Planner</a>
+            <a class="block" href="calculator.html">Carbon Calculator</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-extrabold text-lime-300">Transport</h3>
+          <div class="mt-4 space-y-3 text-sm text-green-100">
+            <a class="block" href="bus.html">Bus</a>
+            <a class="block" href="metro.html">Metro</a>
+            <a class="block" href="train.html">Train</a>
+            <a class="block" href="electric-cab.html">Electric Cab</a>
+            <a class="block" href="carpooling.html">Carpooling</a>
+            <a class="block" href="ev-charging.html">EV Charging</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-extrabold text-lime-300">Our Mission</h3>
+          <p class="mt-4 text-sm leading-7 text-green-100">
+            Making sustainable travel easier to understand and plan.
+          </p>
+
+          <a href="about.html"
+             class="mt-4 inline-flex text-sm font-bold text-lime-300 hover:text-white">
+            Learn About EcoMove →
+          </a>
+        </div>
+
+      </div>
+
+      <div class="mt-10 flex flex-col justify-between gap-3 border-t border-white/15 pt-6 text-xs text-green-200 sm:flex-row">
+        <p>© 2026 EcoMove. All rights reserved.</p>
+        <p>Designed for a greener tomorrow 🌱</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- PAGE JAVASCRIPT -->
+  <script>
+    // MOBILE NAVIGATION
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', function () {
+      mobileMenu.classList.toggle('show');
+
+      const isOpen = mobileMenu.classList.contains('show');
+
+      menuBtn.setAttribute('aria-expanded', isOpen);
+      menuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    // CLOSE MOBILE MENU AFTER CLICKING A LINK
+    document.querySelectorAll('.mobile-link').forEach(function(link) {
+      link.addEventListener('click', function() {
+        mobileMenu.classList.remove('show');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    // EV CHARGING SEARCH
+    const stationForm = document.getElementById('stationForm');
+    const citySelect = document.getElementById('citySelect');
+    const vehicleInput = document.getElementById('vehicleInput');
+
+    function exploreCity(city) {
+      citySelect.value = city;
+      document.getElementById('find-stations').scrollIntoView({
+        behavior: 'smooth'
+      });
+
+      showStationResults();
+    }
+
+    function showStationResults() {
+      const city = citySelect.value;
+      const vehicle = vehicleInput.value.trim();
+
+      document.getElementById('resultTitle').textContent =
+        'EV charging options in ' + city;
+
+      document.getElementById('resultText').textContent =
+        'This is a demonstration search. Use Google Maps to explore charging locations in ' +
+        city + '. Confirm opening hours, charger compatibility, prices, and availability before travelling.';
+
+      document.getElementById('vehicleText').textContent = vehicle
+        ? 'Vehicle entered: ' + vehicle + '. Check that the selected charger supports your vehicle.'
+        : 'Tip: Enter your vehicle model to remember what compatibility details to check.';
+
+      const query = encodeURIComponent('EV charging stations in ' + city);
+
+      document.getElementById('mapLink').href =
+        'https://www.google.com/maps/search/' + query;
+
+      document.getElementById('stationResult').classList.remove('hidden');
+    }
+
+    stationForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      showStationResults();
+    });
+  </script>
+
+</body>
+</html>

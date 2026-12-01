@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoMove | Admin Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #f5faf7;
+}
+
+.sidebar {
+  width: 176px;
+  background: linear-gradient(180deg, #00452f, #003b29);
+}
+
+.main-content {
+  margin-left: 176px;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a5d6b5 #f5faf7;
+}
+
+.active {
+  background: linear-gradient(90deg, #8be83f, #188b30);
+  border-radius: 0 12px 12px 0;
+}
+
+.metric {
+  background: linear-gradient(135deg, #e6f9ed, #d4f5df);
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e2e9e5;
+  border-radius: 16px;
+}
+
+.table-row {
+  border-bottom: 1px solid #edf1ee;
+}
+
+.table-row:last-child {
+  border: 0;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    width: 150px;
+  }
+
+  .main-content {
+    margin-left: 150px;
+    padding: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIXED LEFT SIDEBAR -->
+<aside class="sidebar fixed top-0 left-0 z-50 h-screen overflow-y-auto text-white flex flex-col">
+
+  <div class="px-4 pt-8 pb-10">
+    <a href="/" class="flex items-center gap-2">
+      <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+      <div>
+        <h1 class="text-xl font-extrabold leading-none">EcoMove</h1>
+        <p class="text-[9px] tracking-wide text-white/80 mt-1">
+          Travel Smart.<br>Travel Green.
+        </p>
+      </div>
+    </a>
+  </div>
+
+  <nav class="space-y-2 pr-3 text-sm font-semibold">
+
+    <a href="/admin" class="active flex items-center gap-3 px-4 py-5">
+      <i class="fa-solid fa-house w-4 text-center"></i>
+      <span>Admin Dashboard</span>
+    </a>
+
+    <a href="/admin-users.html" class="flex items-center gap-3 px-4 py-4 hover:bg-white/10">
+      <i class="fa-solid fa-users w-4 text-center"></i>
+      <span>Users</span>
+    </a>
+
+    <a href="/admin-journeys.html" class="flex items-center gap-3 px-4 py-4 hover:bg-white/10">
+      <i class="fa-solid fa-route w-4 text-center"></i>
+      <span>Journeys</span>
+    </a>
+
+    <a href="/admin-messages.html" class="flex items-center gap-3 px-4 py-4 hover:bg-white/10">
+      <i class="fa-solid fa-envelope w-4 text-center"></i>
+      <span>Contact Messages</span>
+    </a>
+
+    <a href="/admin-analytics.html" class="flex items-center gap-3 px-4 py-4 hover:bg-white/10">
+      <i class="fa-solid fa-chart-column w-4 text-center"></i>
+      <span>Analytics</span>
+    </a>
+
+    <a href="/admin-settings.html" class="flex items-center gap-3 px-4 py-4 hover:bg-white/10">
+      <i class="fa-solid fa-gear w-4 text-center"></i>
+      <span>Settings</span>
+    </a>
+
+  </nav>
+
+  <div class="mx-4 mt-5 border-t border-white/30"></div>
+
+  <button onclick="adminLogout()" class="flex items-center gap-3 px-4 py-5 text-sm font-semibold hover:bg-white/10 text-left">
+    <i class="fa-solid fa-right-from-bracket w-4 text-center"></i>
+    <span>Logout</span>
+  </button>
+
+  <div class="mt-auto px-3 pb-7 pt-8 text-center">
+    <div class="text-lime-300 text-5xl mb-3">
+      <i class="fa-solid fa-earth-asia"></i>
+    </div>
+
+    <p class="text-base font-bold">Greener Tomorrow</p>
+    <p class="text-base font-bold">Together</p>
+
+    <div class="flex items-center justify-center gap-2 mt-5 text-lime-300">
+      <span class="w-8 h-px bg-lime-400"></span>
+      <i class="fa-solid fa-leaf"></i>
+      <span class="w-8 h-px bg-lime-400"></span>
+    </div>
+  </div>
+
+</aside>
+
+
+<!-- RIGHT CONTENT -->
+<main class="main-content p-6 lg:p-8">
+
+  <!-- HEADER -->
+  <header class="flex flex-wrap items-center justify-between gap-5 mb-8">
+
+    <div class="flex items-center gap-5">
+      <div class="text-5xl text-green-800">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+
+      <div>
+        <h2 class="text-3xl font-extrabold text-green-900">
+          Admin Dashboard
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Manage users, monitor impact and keep EcoMove growing.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-5">
+      <div class="bg-green-100 rounded-full px-5 py-3 text-sm font-semibold text-green-950">
+        <i class="fa-regular fa-calendar mr-2"></i>
+        <span id="currentDate"></span>
+      </div>
+
+      <div class="border-l border-slate-300 pl-5 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-green-900 text-white flex items-center justify-center font-bold">
+          A
+        </div>
+        <span class="font-bold">Admin</span>
+        <i class="fa-solid fa-chevron-down text-sm"></i>
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- STATISTICS -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+
+    <div class="metric rounded-2xl p-6 flex items-center gap-5">
+      <div class="w-20 h-20 rounded-full bg-green-200 flex items-center justify-center text-green-900 text-4xl">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <div>
+        <h3 class="text-3xl font-extrabold text-slate-900" id="totalUsers">0</h3>
+        <p class="text-sm">Total Users</p>
+        <p class="text-green-700 font-bold mt-2">Registered Users</p>
+      </div>
+    </div>
+
+    <div class="metric rounded-2xl p-6 flex items-center gap-5">
+      <div class="w-20 h-20 rounded-full bg-lime-200 flex items-center justify-center text-green-900 text-4xl">
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+      <div>
+        <h3 class="text-3xl font-extrabold text-slate-900" id="totalJourneys">0</h3>
+        <p class="text-sm">Total Journeys</p>
+        <p class="text-green-700 font-bold mt-2">Saved Journeys</p>
+      </div>
+    </div>
+
+    <div class="metric rounded-2xl p-6 flex items-center gap-5">
+      <div class="w-20 h-20 rounded-full bg-green-200 flex items-center justify-center text-green-900 text-4xl">
+        <i class="fa-solid fa-road"></i>
+      </div>
+      <div>
+        <h3 class="text-3xl font-extrabold text-slate-900" id="totalDistance">0 km</h3>
+        <p class="text-sm">Total Distance</p>
+        <p class="text-green-700 font-bold mt-2">Distance Travelled</p>
+      </div>
+    </div>
+
+    <div class="metric rounded-2xl p-6 flex items-center gap-5">
+      <div class="w-20 h-20 rounded-full bg-lime-200 flex items-center justify-center text-green-900 text-3xl font-bold">
+        CO₂
+      </div>
+      <div>
+        <h3 class="text-3xl font-extrabold text-slate-900" id="totalCo2Saved">0 kg</h3>
+        <p class="text-sm">CO₂ Saved</p>
+        <p class="text-green-700 font-bold mt-2">Environmental Impact</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- CHARTS -->
+  <section class="grid grid-cols-1 xl:grid-cols-2 gap-4 mb-6">
+
+    <div class="panel p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-xl font-extrabold text-slate-900">
+          <i class="fa-solid fa-leaf text-green-600 mr-2"></i>
+          Environmental Impact
+        </h3>
+
+        <span class="border rounded-lg px-3 py-2 text-sm bg-white">
+          Recent Journeys
+        </span>
+      </div>
+
+      <div class="h-64">
+        <canvas id="impactChart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel p-6">
+      <h3 class="text-xl font-extrabold text-slate-900 mb-5">
+        <i class="fa-solid fa-chart-column text-green-700 mr-2"></i>
+        Transport Mode Popularity
+      </h3>
+
+      <div class="h-64 flex justify-center">
+        <canvas id="transportChart"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- RECENT USERS, JOURNEYS AND MESSAGES -->
+  <section class="grid grid-cols-1 2xl:grid-cols-3 gap-4">
+
+    <!-- RECENT USERS -->
+    <div class="panel overflow-hidden">
+
+      <div class="p-5 flex items-center justify-between">
+        <h3 class="font-extrabold text-lg">
+          <i class="fa-solid fa-users text-green-800 mr-2"></i>
+          Recent Users
+        </h3>
+        <a href="/admin-users.html" class="text-green-700 text-sm font-bold">View All →</a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left whitespace-nowrap">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-3">Name</th>
+              <th class="p-3">Email</th>
+              <th class="p-3">Joined On</th>
+            </tr>
+          </thead>
+          <tbody id="recentUsersBody">
+            <tr>
+              <td colspan="3" class="p-4 text-center text-slate-500">
+                Loading users...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <!-- RECENT JOURNEYS -->
+    <div class="panel overflow-hidden">
+
+      <div class="p-5 flex items-center justify-between">
+        <h3 class="font-extrabold text-lg">
+          <i class="fa-solid fa-location-dot text-green-800 mr-2"></i>
+          Recent Journeys
+        </h3>
+        <a href="/admin-journeys.html" class="text-green-700 text-sm font-bold">View All →</a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left whitespace-nowrap">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-3">From → To</th>
+              <th class="p-3">Mode</th>
+              <th class="p-3">CO₂ Saved</th>
+              <th class="p-3">Date</th>
+            </tr>
+          </thead>
+          <tbody id="recentJourneysBody">
+            <tr>
+              <td colspan="4" class="p-4 text-center text-slate-500">
+                Loading journeys...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <!-- LIVE CONTACT MESSAGES -->
+    <div class="panel overflow-hidden">
+
+      <div class="p-5 flex items-center justify-between">
+        <h3 class="font-extrabold text-lg">
+          <i class="fa-solid fa-envelope text-green-800 mr-2"></i>
+          Contact Messages
+          <span id="messageCount" class="bg-red-500 text-white rounded-full px-2 py-1 text-xs">0</span>
+        </h3>
+
+        <a href="/admin-messages.html" class="text-green-700 text-sm font-bold">View All →</a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left whitespace-nowrap">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-3">Name</th>
+              <th class="p-3">Subject</th>
+              <th class="p-3">Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="recentMessagesBody">
+            <tr>
+              <td colspan="3" class="p-4 text-center text-slate-500">
+                Loading messages...
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <p class="text-center text-xs text-slate-400 mt-8 mb-4">
+    © 2026 EcoMove. Travel Smart. Travel Green.
+  </p>
+
+</main>
+
+
+<script>
+
+// CURRENT DATE
+document.getElementById("currentDate").textContent =
+  new Date().toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+
+
+// SAFE HTML OUTPUT
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+
+// FORMAT DATE
+function formatDate(value) {
+  if (!value) return "-";
+
+  const date = new Date(value);
+
+  if (isNaN(date.getTime())) return "-";
+
+  return date.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+
+// FORMAT NUMBERS
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  });
+}
+
+
+let impactChart = null;
+let transportChart = null;
+
+
+// LOAD REAL ADMIN DASHBOARD DATA
+async function loadAdminDashboard() {
+
+  try {
+
+    const response = await fetch("/api/admin/dashboard-data");
+
+    if (response.status === 401) {
+      window.location.href = "/admin/login";
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error("Dashboard data could not be loaded.");
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "Unable to load dashboard.");
+    }
+
+
+    // LIVE STATISTICS FROM MYSQL
+
+    document.getElementById("totalUsers").textContent =
+      formatNumber(result.stats.total_users);
+
+    document.getElementById("totalJourneys").textContent =
+      formatNumber(result.stats.total_journeys);
+
+    document.getElementById("totalDistance").textContent =
+      formatNumber(result.stats.total_distance) + " km";
+
+    document.getElementById("totalCo2Saved").textContent =
+      formatNumber(result.stats.total_co2_saved) + " kg";
+
+
+    // RECENT USERS
+
+    const usersBody = document.getElementById("recentUsersBody");
+
+    if (!result.recent_users || result.recent_users.length === 0) {
+
+      usersBody.innerHTML = `
+        <tr>
+          <td colspan="3" class="p-4 text-center text-slate-500">
+            No registered users yet.
+          </td>
+        </tr>`;
+
+    } else {
+
+      usersBody.innerHTML = result.recent_users.map(user => `
+        <tr class="table-row">
+          <td class="p-3 font-semibold">${escapeHTML(user.name)}</td>
+          <td class="p-3">${escapeHTML(user.email)}</td>
+          <td class="p-3">${formatDate(user.created_at)}</td>
+        </tr>
+      `).join("");
+
+    }
+
+
+    // RECENT JOURNEYS
+
+    const journeysBody = document.getElementById("recentJourneysBody");
+
+    if (!result.recent_journeys || result.recent_journeys.length === 0) {
+
+      journeysBody.innerHTML = `
+        <tr>
+          <td colspan="4" class="p-4 text-center text-slate-500">
+            No saved journeys yet.
+          </td>
+        </tr>`;
+
+    } else {
+
+      journeysBody.innerHTML = result.recent_journeys.map(journey => `
+        <tr class="table-row">
+          <td class="p-3">
+            ${escapeHTML(journey.start_location)}
+            → ${escapeHTML(journey.destination)}
+          </td>
+
+          <td class="p-3 text-green-700">
+            ${escapeHTML(journey.transport_mode || "Not selected")}
+          </td>
+
+          <td class="p-3">
+            ${formatNumber(journey.co2_saved)} kg
+          </td>
+
+          <td class="p-3">
+            ${formatDate(journey.travel_date)}
+          </td>
+        </tr>
+      `).join("");
+
+    }
+
+
+    // ENVIRONMENTAL IMPACT CHART
+
+    const journeys = [...(result.recent_journeys || [])].reverse();
+
+    const impactLabels = journeys.map(journey =>
+      `${journey.start_location} → ${journey.destination}`
+    );
+
+    const impactValues = journeys.map(journey =>
+      Number(journey.co2_saved || 0)
+    );
+
+    if (impactChart) {
+      impactChart.destroy();
+    }
+
+    impactChart = new Chart(
+      document.getElementById("impactChart"),
+      {
+        type: "line",
+
+        data: {
+          labels: impactLabels,
+
+          datasets: [{
+            label: "CO₂ Saved (kg)",
+            data: impactValues,
+            borderColor: "#078b39",
+            backgroundColor: "rgba(105,220,132,0.22)",
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5,
+            pointBackgroundColor: "#078b39"
+          }]
+        },
+
+        options: {
+          maintainAspectRatio: false,
+
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "CO₂ Saved (kg)"
+              },
+              grid: {
+                color: "#e9efeb"
+              }
+            },
+
+            x: {
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      }
+    );
+
+
+    // TRANSPORT MODE POPULARITY CHART
+
+    const modeCounts = {};
+
+    (result.recent_journeys || []).forEach(journey => {
+
+      const mode = journey.transport_mode || "Not selected";
+
+      modeCounts[mode] = (modeCounts[mode] || 0) + 1;
+
+    });
+
+    if (transportChart) {
+      transportChart.destroy();
+    }
+
+    transportChart = new Chart(
+      document.getElementById("transportChart"),
+      {
+        type: "doughnut",
+
+        data: {
+          labels: Object.keys(modeCounts),
+
+          datasets: [{
+            data: Object.values(modeCounts),
+
+            backgroundColor: [
+              "#38a91c",
+              "#9be65e",
+              "#00563a",
+              "#54d5b0",
+              "#c5cbd1"
+            ],
+
+            borderWidth: 3,
+            borderColor: "#fff"
+          }]
+        },
+
+        options: {
+          maintainAspectRatio: false,
+          cutout: "65%",
+
+          plugins: {
+            legend: {
+              position: "right"
+            }
+          }
+        }
+      }
+    );
+
+  } catch (error) {
+
+    console.error("Admin dashboard error:", error);
+
+    alert("Unable to load dashboard data. Please refresh the page.");
+
+  }
+
+}
+
+
+// LOAD REAL CONTACT MESSAGES FROM MYSQL
+async function loadAdminMessages() {
+
+  const messagesBody = document.getElementById("recentMessagesBody");
+  const messageCount = document.getElementById("messageCount");
+
+  try {
+
+    const response = await fetch("/api/admin/messages");
+
+    if (response.status === 401) {
+      window.location.href = "/admin/login";
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error("Messages could not be loaded.");
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "Unable to load messages.");
+    }
+
+    const messages = result.messages || [];
+
+    // UPDATE MESSAGE COUNT
+    messageCount.textContent = result.total ?? messages.length;
+
+    // SHOW EMPTY MESSAGE
+    if (messages.length === 0) {
+
+      messagesBody.innerHTML = `
+        <tr>
+          <td colspan="3" class="p-4 text-center text-slate-500">
+            No contact messages yet.
+          </td>
+        </tr>`;
+
+      return;
+    }
+
+    // DISPLAY REAL MYSQL MESSAGES
+    messagesBody.innerHTML = messages.map(message => `
+      <tr class="table-row">
+        <td class="p-3 font-semibold">
+          ${escapeHTML(message.name)}
+        </td>
+
+        <td class="p-3">
+          ${escapeHTML(message.subject)}
+        </td>
+
+        <td class="p-3">
+          <span class="bg-green-100 text-green-800 rounded-full px-3 py-1">
+            Received
+          </span>
+        </td>
+      </tr>
+    `).join("");
+
+  } catch (error) {
+
+    console.error("Admin messages error:", error);
+
+    messagesBody.innerHTML = `
+      <tr>
+        <td colspan="3" class="p-4 text-center text-red-500">
+          Unable to load contact messages.
+        </td>
+      </tr>`;
+
+  }
+
+}
+
+
+// ADMIN LOGOUT
+async function adminLogout() {
+
+  try {
+
+    const response = await fetch("/api/admin/logout", {
+      method: "POST"
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      window.location.href = result.redirect || "/admin/login";
+    } else {
+      alert("Unable to logout. Please try again.");
+    }
+
+  } catch (error) {
+
+    console.error("Admin logout error:", error);
+    alert("Logout failed. Please try again.");
+
+  }
+
+}
+
+
+// START DASHBOARD
+loadAdminDashboard();
+loadAdminMessages();
+
+</script>
+
+</body>
+</html>

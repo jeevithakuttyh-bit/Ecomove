@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metro Transport | EcoMove</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4fbf6;color:#06452f;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+img{max-width:100%}
+.hand{font-family:'Caveat',cursive}
+.green{background:#003d2b}
+.lime{background:#b9f477}
+
+/* NAVBAR */
+.navbar{
+    position:relative;
+    z-index:50;
+    background:#00472e;
+    border-radius:0 0 8% 8% / 0 0 25% 25%;
+}
+
+.nav-link{
+    color:rgba(255,255,255,.9);
+    font-size:13px;
+    font-weight:600;
+    transition:color .25s;
+}
+
+.nav-link:hover,
+.nav-link.active{
+    color:#b9f477;
+}
+
+.auth-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:10px 16px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    transition:.25s;
+    white-space:nowrap;
+}
+
+.login-btn{
+    border:1px solid rgba(255,255,255,.45);
+    color:white;
+}
+
+.login-btn:hover{
+    background:rgba(255,255,255,.12);
+}
+
+.signup-btn{
+    background:#b9f477;
+    color:#06432f;
+}
+
+.signup-btn:hover{
+    background:white;
+}
+
+.mobile-menu{display:none}
+.mobile-menu.show{display:block}
+
+.mobile-link{
+    display:block;
+    padding:12px 4px;
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.mobile-link:hover{color:#b9f477}
+
+.hero{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    border-radius:0 0 34px 34px;
+    min-height:360px;
+}
+
+/* HERO PHOTO */
+.hero-image{
+    position:absolute;
+    inset:0 0 0 34%;
+    z-index:-2;
+    background:url('/images/metro.jpg') center/cover;
+}
+
+/* MIDDLE CURVE REMOVED */
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:linear-gradient(
+        to right,
+        #003d2b 0%,
+        #003d2b 45%,
+        rgba(0,61,43,.96) 50%,
+        rgba(0,61,43,.65) 57%,
+        transparent 68%
+    );
+    clip-path:none;
+}
+
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #003d2b18}
+.card img{transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+
+.routes-bg{
+    background:#def4e5;
+    border-radius:50% 50% 0 0/4% 4% 0 0;
+}
+
+/* TABLET RESPONSIVE */
+@media(min-width:768px) and (max-width:1023px){
+
+    .navbar nav{
+        padding-left:22px;
+        padding-right:22px;
+    }
+
+    .hero-image{
+        inset:0 0 0 28%;
+        background-position:center;
+    }
+
+    .hero-overlay{
+        background:linear-gradient(
+            to right,
+            #003d2b 0%,
+            #003d2b 38%,
+            rgba(0,61,43,.94) 49%,
+            rgba(0,61,43,.55) 65%,
+            transparent 82%
+        );
+    }
+
+    .hero > div:nth-child(3){
+        padding-left:32px;
+        padding-right:32px;
+    }
+
+    .routes-bg{
+        border-radius:35% 35% 0 0/3% 3% 0 0;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:767px){
+
+    .navbar{
+        border-radius:0 0 24px 24px;
+    }
+
+    .navbar nav{
+        padding:13px 17px;
+    }
+
+    .navbar nav > a i{
+        font-size:29px;
+    }
+
+    .navbar nav > a h1{
+        font-size:21px;
+    }
+
+    .mobile-menu{
+        padding-left:20px;
+        padding-right:20px;
+        padding-bottom:18px;
+    }
+
+    .mobile-link{
+        padding:11px 3px;
+        font-size:13px;
+    }
+
+    .mobile-menu .auth-btn{
+        padding:9px 15px;
+        font-size:11px;
+    }
+
+    .hero{
+        min-height:450px;
+        border-radius:0 0 25px 25px;
+    }
+
+    .hero-image{
+        inset:48% 0 0;
+        background-position:center;
+        background-size:cover;
+    }
+
+    .hero-overlay{
+        background:linear-gradient(
+            to bottom,
+            #003d2b 0%,
+            #003d2b 42%,
+            rgba(0,61,43,.15) 68%,
+            transparent 100%
+        );
+        clip-path:none;
+    }
+
+    .hero > div:nth-child(3){
+        min-height:450px;
+        align-items:flex-start;
+        padding:25px 22px 25px;
+    }
+
+    .hero > div:nth-child(3) > div{
+        max-width:100%;
+    }
+
+    .hero h1{
+        font-size:clamp(32px,8vw,39px);
+        line-height:1.08;
+    }
+
+    .hero p{
+        font-size:11px;
+    }
+
+    .hero > div:nth-child(3) > div > div{
+        column-gap:15px;
+        row-gap:12px;
+    }
+
+    .hero > div:nth-child(3) > div > div:last-child{
+        gap:10px;
+    }
+
+    .hero > div:nth-child(3) > div > div:last-child a{
+        padding:11px 15px;
+        font-size:10px;
+    }
+
+    .hero > span{
+        right:12px;
+        font-size:45px;
+    }
+
+    #cities{
+        padding:30px 17px;
+    }
+
+    #cities > div{
+        gap:20px;
+    }
+
+    #cities h2,
+    .routes-bg h2{
+        font-size:23px;
+    }
+
+    #cities .grid.grid-cols-2{
+        gap:10px;
+    }
+
+    #cities article img{
+        height:105px;
+    }
+
+    .routes-bg{
+        border-radius:25px 25px 0 0;
+        padding:32px 17px;
+    }
+
+    .routes-bg > div{
+        gap:20px;
+    }
+
+    .routes-bg .grid.grid-cols-2{
+        gap:10px;
+    }
+
+    .routes-bg article img{
+        height:90px;
+    }
+
+    .routes-bg article{
+        min-width:0;
+    }
+
+    .routes-bg article p{
+        overflow-wrap:anywhere;
+    }
+
+    body > section:nth-of-type(3){
+        padding:30px 17px;
+    }
+
+    body > section:nth-of-type(3) > div{
+        gap:22px;
+    }
+
+    body > section:nth-of-type(3) img{
+        height:220px;
+    }
+
+    body > section:nth-of-type(3) .grid.grid-cols-2{
+        gap:18px 12px;
+    }
+
+    body > section:nth-of-type(3) h2{
+        font-size:21px;
+        line-height:1.3;
+    }
+
+    body > section:nth-of-type(4){
+        padding:5px 17px 28px;
+    }
+
+    body > section:nth-of-type(4) > div{
+        padding:23px 18px;
+        border-radius:19px;
+    }
+
+    body > section:nth-of-type(4) h2{
+        font-size:17px;
+        line-height:1.4;
+    }
+
+    body > section:nth-of-type(4) .hand{
+        font-size:27px;
+        line-height:1.1;
+        padding-left:52px;
+    }
+
+    footer{
+        padding:27px 20px 15px;
+    }
+
+    footer > div:first-child{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:25px 18px;
+    }
+
+    footer > div:first-child > div:first-child{
+        grid-column:span 2;
+    }
+
+    footer > div:first-child > div{
+        min-width:0;
+    }
+
+    footer > div:first-child > div:last-child{
+        grid-column:span 2;
+    }
+
+    footer > div:first-child > div:last-child > div{
+        flex-wrap:wrap;
+    }
+
+    footer > div:last-child{
+        margin-top:22px;
+        padding-top:12px;
+        font-size:8px;
+    }
+
+} /* CLOSE MOBILE RESPONSIVE */
+
+/* SMALL MOBILE */
+@media(max-width:380px){
+
+    .navbar nav{
+        padding-left:13px;
+        padding-right:13px;
+    }
+
+    .hero > div:nth-child(3){
+        padding-left:17px;
+        padding-right:17px;
+    }
+
+    .hero h1{
+        font-size:31px;
+    }
+
+    .hero > div:nth-child(3) > div > div{
+        column-gap:10px;
+    }
+
+    #cities article img{
+        height:85px;
+    }
+
+    .routes-bg article img{
+        height:75px;
+    }
+
+    body > section:nth-of-type(4) > div{
+        padding:19px 14px;
+    }
+
+    body > section:nth-of-type(4) .hand{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar sticky top-0">
+<nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+
+<!-- ECOMOVE LOGO -->
+<a href="index.html" class="flex shrink-0 items-center gap-3">
+<i class="fa-solid fa-leaf text-4xl text-lime-300"></i>
+<div>
+<h1 class="text-2xl font-extrabold leading-none text-white">
+Eco<span class="text-lime-300">Move</span>
+</h1>
+<p class="text-[9px] tracking-wide text-white/80">
+Travel Smart. Travel Green.
+</p>
+</div>
+</a>
+
+<!-- DESKTOP NAVIGATION -->
+<div class="hidden items-center gap-6 lg:flex">
+<a href="index.html" class="nav-link">Home</a>
+<a href="planner.html" class="nav-link">Planner</a>
+<a href="transport.html" class="nav-link active">Travel</a>
+<a href="calculator.html" class="nav-link">Calculator</a>
+<a href="about.html" class="nav-link">About</a>
+<a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<!-- LOGIN AND SIGN UP -->
+<div class="hidden items-center gap-2 md:flex">
+<i class="fa-regular fa-user text-lg text-white"></i>
+<a href="login.html" class="auth-btn login-btn">Login</a>
+<a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
+</div>
+
+<!-- MOBILE MENU BUTTON -->
+<button id="menuBtn"
+class="text-2xl text-white md:hidden"
+aria-label="Open navigation menu"
+aria-expanded="false">
+<i class="fa-solid fa-bars"></i>
+</button>
+
+</nav>
+
+<!-- MOBILE NAVIGATION -->
+<div id="mobileMenu" class="mobile-menu hidden px-6 pb-5 md:hidden">
+<a href="index.html" class="mobile-link">Home</a>
+<a href="planner.html" class="mobile-link">Planner</a>
+<a href="transport.html" class="mobile-link">Travel</a>
+<a href="calculator.html" class="mobile-link">Calculator</a>
+<a href="about.html" class="mobile-link">About</a>
+<a href="contact.html" class="mobile-link">Contact</a>
+
+<div class="flex items-center gap-3 pt-5">
+<i class="fa-regular fa-user text-lg text-white"></i>
+<a href="login.html" class="auth-btn login-btn">Login</a>
+<a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
+</div>
+</div>
+</header>
+
+<!-- HERO SECTION -->
+<header class="hero">
+
+<div class="hero-image"></div>
+<div class="hero-overlay"></div>
+
+<div class="mx-auto flex min-h-[360px] max-w-6xl items-center px-6 py-8 md:px-10">
+<div class="max-w-[390px] text-white">
+
+<span class="inline-block rounded-full bg-green-800 px-3 py-1.5 text-[9px] font-extrabold uppercase">
+🚇 Metro Transport
+</span>
+
+<h1 class="mt-3 text-4xl font-extrabold leading-[1.04] tracking-tight md:text-[43px]">
+Fast. Reliable.<br>
+<span class="text-[#b9f477]">A Greener Way</span><br>
+to Move.
+</h1>
+
+<p class="mt-3 max-w-[315px] text-[11px] leading-[1.6] text-green-50">
+Discover faster city connections, comfortable journeys and a smarter way to travel sustainably.
+</p>
+
+<div class="mt-4 flex flex-wrap gap-5 text-[9px] font-bold">
+
+<div class="flex items-center gap-2">
+<span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">🌿</span>
+<span>Less<br>Emissions</span>
+</div>
+
+<div class="flex items-center gap-2">
+<span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">◷</span>
+<span>Save<br>Time</span>
+</div>
+
+<div class="flex items-center gap-2">
+<span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">↗</span>
+<span>Better<br>Connectivity</span>
+</div>
+
+</div>
+
+<div class="mt-5 flex flex-wrap gap-3">
+<a href="planner.html" class="lime rounded-full px-5 py-3 text-[10px] font-extrabold text-green-950">
+Plan Your Journey →
+</a>
+
+<a href="#cities" class="rounded-full border border-white/70 px-5 py-3 text-[10px] font-bold text-white">
+Explore Cities
+</a>
+</div>
+
+</div>
+</div>
+
+<span class="absolute bottom-0 right-4 text-6xl text-lime-300"></span>
+</header>
+
+<!-- POPULAR CITIES -->
+<section id="cities" class="px-5 py-8 md:px-10">
+<div class="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[235px_1fr]">
+
+<div>
+<p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Popular Metro Cities</p>
+<h2 class="mt-1.5 text-2xl font-extrabold leading-tight">Explore Top Cities</h2>
+<p class="hand text-3xl leading-8 text-green-700">with Metro</p>
+
+<p class="mt-2 max-w-[220px] text-[10px] leading-5 text-slate-600">
+Discover metro networks and explore India's busy cities in a greener way.
+</p>
+
+<a href="planner.html" class="green mt-3 inline-block rounded-full px-4 py-2.5 text-[9px] font-bold text-white">
+Explore All Cities →
+</a>
+</div>
+
+<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+<article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+<img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=500&q=85" alt="Bengaluru city" loading="lazy">
+<div class="p-2.5">
+<h3 class="text-[10px] font-extrabold">Bengaluru</h3>
+<p class="mt-1 text-[9px] text-slate-500">Namma Metro</p>
+<p class="mt-1 text-[8px]">📍 Karnataka</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+<article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+<img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=500&q=85" alt="Delhi India Gate" loading="lazy">
+<div class="p-2.5">
+<h3 class="text-[10px] font-extrabold">Delhi</h3>
+<p class="mt-1 text-[9px] text-slate-500">Delhi Metro</p>
+<p class="mt-1 text-[8px]">📍 Delhi</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+<article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+<img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=500&q=85" alt="Mumbai city" loading="lazy">
+<div class="p-2.5">
+<h3 class="text-[10px] font-extrabold">Mumbai</h3>
+<p class="mt-1 text-[9px] text-slate-500">Mumbai Metro</p>
+<p class="mt-1 text-[8px]">📍 Maharashtra</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+<article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+<img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=85" alt="Hyderabad city" loading="lazy">
+<div class="p-2.5">
+<h3 class="text-[10px] font-extrabold">Hyderabad</h3>
+<p class="mt-1 text-[9px] text-slate-500">Hyderabad Metro</p>
+<p class="mt-1 text-[8px]">📍 Telangana</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Explore →</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- MAJOR METRO ROUTES -->
+<section class="routes-bg px-5 py-10 md:px-10">
+<div class="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[235px_1fr]">
+
+<div>
+<p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Metro Lines</p>
+<h2 class="mt-1.5 text-2xl font-extrabold leading-tight">Major Metro Routes</h2>
+
+<p class="mt-2 max-w-[220px] text-[10px] leading-5 text-slate-600">
+Explore metro lines and connections that help you move around the city.
+</p>
+
+<a href="planner.html" class="green mt-3 inline-block rounded-full px-4 py-2.5 text-[9px] font-bold text-white">
+View Metro Routes →
+</a>
+</div>
+
+<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+<article class="card rounded-xl bg-white p-2 shadow-sm">
+<img class="h-[75px] w-full rounded-lg object-cover" src="/images/greenline.jpg" alt="Green Line city" loading="lazy">
+<div class="px-1 pb-1 pt-2">
+<h3 class="text-[10px] font-extrabold text-green-700">Green Line</h3>
+<p class="mt-1 text-[8px] text-slate-500">Nagasandra – Silk Institute</p>
+<p class="mt-1.5 text-[8px]">🟢 Bengaluru</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">View Details →</a>
+</div>
+</article>
+
+<article class="card rounded-xl bg-white p-2 shadow-sm">
+<img class="h-[75px] w-full rounded-lg object-cover" src="/images/yellowline.jpg" alt="Yellow Line city" loading="lazy">
+<div class="px-1 pb-1 pt-2">
+<h3 class="text-[10px] font-extrabold text-yellow-600">Yellow Line</h3>
+<p class="mt-1 text-[8px] text-slate-500">RV Road – Bommasandra</p>
+<p class="mt-1.5 text-[8px]">🟡 Bengaluru</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">View Details →</a>
+</div>
+</article>
+
+<article class="card rounded-xl bg-white p-2 shadow-sm">
+<img class="h-[75px] w-full rounded-lg object-cover" src="/images/blueline.jpg" alt="Blue Line city" loading="lazy">
+<div class="px-1 pb-1 pt-2">
+<h3 class="text-[10px] font-extrabold text-blue-600">Blue Line</h3>
+<p class="mt-1 text-[8px] text-slate-500">Delhi metro network</p>
+<p class="mt-1.5 text-[8px]">🔵 Delhi NCR</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">View Details →</a>
+</div>
+</article>
+
+<article class="card rounded-xl bg-white p-2 shadow-sm">
+<img class="h-[75px] w-full rounded-lg object-cover" src="/images/redline.jpg" alt="Red Line transport" loading="lazy">
+<div class="px-1 pb-1 pt-2">
+<h3 class="text-[10px] font-extrabold text-red-600">Red Line</h3>
+<p class="mt-1 text-[8px] text-slate-500">Shaheed Sthal – Rithala</p>
+<p class="mt-1.5 text-[8px]">🔴 Delhi</p>
+<a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">View Details →</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="px-5 py-9 md:px-10">
+<div class="mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-[.85fr_1.15fr]">
+
+<div class="relative">
+<img class="h-[205px] w-full rounded-[24px] object-cover" src="/images/metro.jpg" alt="Public transport" loading="lazy">
+<div class="absolute inset-x-0 bottom-0 rounded-b-[24px] bg-gradient-to-t from-green-950 to-transparent p-4 pt-12 text-white">
+<p class="hand text-3xl leading-7">Cleaner Cities</p>
+<p class="hand text-3xl leading-7">Brighter Futures </p>
+</div>
+</div>
+
+<div>
+<p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Why Choose Metro?</p>
+<h2 class="mt-1.5 text-xl font-extrabold sm:text-2xl">The Smart &amp; Sustainable Choice</h2>
+<p class="mt-2 text-[10px] leading-5 text-slate-600">
+Metro travel helps connect people while supporting cleaner, less congested cities.
+</p>
+
+<div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+
+<div>
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">🌿</span>
+<h3 class="mt-2 text-[9px] font-extrabold">Eco Friendly</h3>
+<p class="mt-1 text-[8px] leading-4 text-slate-600">Lower emissions per passenger.</p>
+</div>
+
+<div>
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">♧</span>
+<h3 class="mt-2 text-[9px] font-extrabold">Less Congestion</h3>
+<p class="mt-1 text-[8px] leading-4 text-slate-600">Fewer vehicles on the road.</p>
+</div>
+
+<div>
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">◷</span>
+<h3 class="mt-2 text-[9px] font-extrabold">Time Saving</h3>
+<p class="mt-1 text-[8px] leading-4 text-slate-600">Convenient urban travel.</p>
+</div>
+
+<div>
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">✓</span>
+<h3 class="mt-2 text-[9px] font-extrabold">Safe &amp; Reliable</h3>
+<p class="mt-1 text-[8px] leading-4 text-slate-600">Travel with confidence.</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="px-5 pb-8 md:px-10">
+<div class="relative mx-auto max-w-6xl overflow-hidden rounded-[22px] bg-green-950 px-6 py-6 text-white">
+
+<img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy">
+<div class="absolute inset-0 bg-gradient-to-r from-green-950 via-green-950/90 to-transparent"></div>
+
+<div class="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
+<div class="flex items-start gap-3">
+<span class="lime flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl text-green-950">🌿</span>
+<div>
+<p class="text-[8px] font-extrabold uppercase tracking-[.17em] text-lime-300">Ready to Explore?</p>
+<h2 class="mt-1 text-lg font-extrabold">Plan Your Metro Journey Today</h2>
+<p class="mt-1 text-[9px] text-green-100">Discover a smarter way to move around your city.</p>
+<a href="planner.html" class="lime mt-3 inline-block rounded-full px-4 py-2 text-[9px] font-extrabold text-green-950">Start Planning →</a>
+</div>
+</div>
+
+<p class="hand text-3xl leading-8 text-lime-200 sm:mr-5 sm:text-right">
+Clean Transport,<br>Green Cities 🌿
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="green px-6 pb-4 pt-7 text-white md:px-10">
+<div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 sm:grid-cols-4">
+
+<!-- FOOTER LOGO -->
+<div>
+<a href="index.html" class="flex items-center gap-2">
+<i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+<div>
+<h2 class="text-xl font-extrabold leading-none">
+Eco<span class="text-lime-300">Move</span>
+</h2>
+<p class="mt-1 text-[8px] tracking-wide text-white/80">
+Travel Smart. Travel Green.
+</p>
+</div>
+</a>
+
+<p class="mt-3 max-w-[190px] text-[9px] leading-4 text-green-100/70">
+Discover more sustainable ways to travel.
+</p>
+</div>
+
+<div>
+<h3 class="text-[10px] font-extrabold text-lime-300">Explore</h3>
+<div class="mt-3 space-y-2 text-[9px] text-green-50">
+<p><a href="index.html">Home</a></p>
+<p><a href="bus.html">Bus</a></p>
+<p><a href="metro.html">Metro</a></p>
+<p><a href="train.html">Train</a></p>
+</div>
+</div>
+
+<div>
+<h3 class="text-[10px] font-extrabold text-lime-300">Quick Links</h3>
+<div class="mt-3 space-y-2 text-[9px] text-green-50">
+<p><a href="planner.html">Planner</a></p>
+<p><a href="about.html">About</a></p>
+<p><a href="calculator.html">Calculator</a></p>
+<p><a href="contact.html">Contact</a></p>
+<p><a href="login.html">Login</a></p>
+</div>
+</div>
+
+<div>
+<h3 class="text-[10px] font-extrabold text-lime-300">Follow Us</h3>
+<div class="mt-3 flex gap-2">
+<a href="#" aria-label="Facebook" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">f</a>
+<a href="#" aria-label="Instagram" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">◎</a>
+<a href="#" aria-label="X" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">𝕏</a>
+<a href="#" aria-label="LinkedIn" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[9px]">in</a>
+<a href="#" aria-label="YouTube" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">▶</a>
+</div>
+</div>
+
+</div>
+
+<div class="mx-auto mt-6 max-w-6xl border-t border-white/15 pt-3 text-center text-[8px] text-green-200">
+© 2026 EcoMove. All rights reserved.
+</div>
+</footer>
+
+<!-- MOBILE MENU JAVASCRIPT -->
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+menuBtn.addEventListener('click', function(){
+    mobileMenu.classList.toggle('show');
+
+    const isOpen = mobileMenu.classList.contains('show');
+
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    menuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+});
+
+document.querySelectorAll('.mobile-link').forEach(function(link){
+    link.addEventListener('click', function(){
+        mobileMenu.classList.remove('show');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+});
+</script>
+
+</body>
+</html>

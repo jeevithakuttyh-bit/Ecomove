@@ -1,0 +1,1030 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | EcoMove</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #ffffff;
+      color: #123d29;
+      overflow-x: hidden;
+    }
+
+    .heading-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .script-font {
+      font-family: 'Kalam', cursive;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #003d25, #005331);
+      border-radius: 50px;
+      min-height: 62px;
+      margin: 9px 2.5% 8px;
+      padding: 0 35px;
+      box-shadow: 0 3px 12px rgba(0, 50, 28, 0.15);
+    }
+
+    .nav-link {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 22px 0;
+      transition: .25s;
+      position: relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #b4ee47;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #b4ee47;
+      border-radius: 10px;
+    }
+
+    .logo-leaf {
+      color: #b4ed48;
+      font-size: 32px;
+    }
+
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 21px;
+      line-height: 21px;
+    }
+
+    .logo-tagline {
+      color: #c6e985;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .hero {
+      min-height: 218px;
+      margin: 0 2.5%;
+      border-radius: 23px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(0, 57, 35, .96) 0%, rgba(0, 67, 43, .78) 35%, rgba(0, 35, 25, .05) 100%),
+        url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center 48%/cover;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      padding: 28px 4.5%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.12;
+      color: white;
+      font-weight: 800;
+    }
+
+    .hero-title span {
+      color: #b4ec49;
+    }
+
+    .hero-subtitle {
+      color: white;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #eaf8d6;
+      color: #164c2e;
+      padding: 7px 17px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .mission-section {
+      padding: 30px 7% 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 55px;
+      align-items: center;
+      position: relative;
+    }
+
+    .mission-title {
+      font-size: 32px;
+      line-height: 1.15;
+      color: #06492c;
+    }
+
+    .mission-title span {
+      color: #83c82f;
+    }
+
+    .mission-text {
+      color: #294638;
+      font-size: 14px;
+      line-height: 1.65;
+      margin-top: 10px;
+      max-width: 430px;
+    }
+
+    .mission-image {
+      height: 210px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 21px;
+      box-shadow: 0 4px 12px rgba(0, 55, 30, .12);
+    }
+
+    .green-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #087b39, #0b9b49);
+      color: white;
+      border-radius: 30px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 12px;
+      box-shadow: 0 4px 10px rgba(0, 100, 50, .18);
+      transition: .25s;
+    }
+
+    .green-button:hover {
+      transform: translateY(-2px);
+      background: #005c30;
+    }
+
+    .benefits-section {
+      padding: 0 4.3% 22px;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: 26px;
+      color: #06472b;
+      margin-bottom: 10px;
+    }
+
+    .section-heading span {
+      color: #81c52f;
+    }
+
+    .heading-line {
+      display: inline-block;
+      width: 125px;
+      height: 1px;
+      background: #a6c9ae;
+      vertical-align: middle;
+      margin: 0 16px 7px;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .benefit-card {
+      min-height: 115px;
+      border-radius: 23px;
+      background: linear-gradient(135deg, #f4faed, #f7fbf1);
+      border: 1px solid #edf3e7;
+      text-align: center;
+      padding: 14px 10px;
+      transition: .25s;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0, 70, 35, .09);
+    }
+
+    .benefit-icon {
+      font-size: 27px;
+      color: #08743a;
+      margin-bottom: 6px;
+    }
+
+    .benefit-card h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #103c27;
+      margin-bottom: 4px;
+    }
+
+    .benefit-card p {
+      font-size: 12px;
+      color: #43594d;
+      line-height: 1.5;
+    }
+
+    .impact-section {
+      padding: 0 3.7% 15px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr .65fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .impact-image {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 3px 10px rgba(0, 60, 30, .12);
+    }
+
+    .impact-title {
+      font-size: 28px;
+      line-height: 1.12;
+      color: #07502d;
+    }
+
+    .impact-title span {
+      color: #80c52e;
+    }
+
+    .impact-text {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #344d3f;
+      margin-top: 9px;
+    }
+
+    .impact-stats {
+      border-left: 1px solid #a8b8ae;
+      padding-left: 30px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 7px 0;
+    }
+
+    .stat-row i {
+      color: #07813b;
+      font-size: 29px;
+      width: 32px;
+      text-align: center;
+    }
+
+    .stat-row strong {
+      display: block;
+      color: #07502e;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .stat-row span {
+      font-size: 11px;
+      color: #3c4c43;
+    }
+
+    .team-section {
+      text-align: center;
+      padding: 0 20px 15px;
+    }
+
+    .team-title {
+      color: #07502e;
+      font-size: 23px;
+    }
+
+    .team-subtitle {
+      color: #4b5e52;
+      font-size: 12px;
+      margin: 3px 0 10px;
+    }
+
+    .team-grid {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+    }
+
+    .team-photo {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #a1d83c;
+      padding: 2px;
+      background: white;
+    }
+
+    .cta-banner {
+      margin: 0 2.5%;
+      min-height: 53px;
+      padding: 7px 25px;
+      background: linear-gradient(90deg, #00502e, #003b25);
+      border-radius: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 45px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner h2 {
+      font-size: 22px;
+      color: white;
+    }
+
+    .cta-button {
+      background: #b7ed4c;
+      color: #174326;
+      border-radius: 30px;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .cta-button:hover {
+      background: white;
+    }
+
+    footer {
+      background: linear-gradient(110deg, #003d26, #00502f);
+      color: white;
+      margin-top: 7px;
+      padding: 18px 3.7% 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .9fr 1.3fr 1fr;
+      gap: 35px;
+      padding-bottom: 15px;
+    }
+
+    .footer-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 9px;
+      color: white;
+    }
+
+    .footer-text {
+      color: #e0eddf;
+      font-size: 11px;
+      line-height: 1.6;
+      margin-top: 8px;
+      max-width: 230px;
+    }
+
+    .footer-link {
+      display: block;
+      font-size: 11px;
+      color: #e2efc8;
+      margin: 3px 0;
+      transition: .2s;
+    }
+
+    .footer-link:hover {
+      color: #b9ef4d;
+      padding-left: 3px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 17px;
+      margin-top: 12px;
+    }
+
+    .social-links a {
+      color: #b5e94c;
+      font-size: 17px;
+    }
+
+    .footer-contact p {
+      font-size: 11px;
+      margin: 8px 0;
+      color: #e5efdf;
+    }
+
+    .footer-contact i {
+      color: #b8ed4d;
+      width: 20px;
+      font-size: 13px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      background: white;
+      border-radius: 30px;
+      overflow: hidden;
+      margin-top: 10px;
+      max-width: 230px;
+      padding: 3px;
+    }
+
+    .newsletter-form input {
+      min-width: 0;
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px 10px;
+      font-size: 10px;
+      color: #16452c;
+    }
+
+    .newsletter-form button {
+      border-radius: 30px;
+      background: #b5e94c;
+      color: #174326;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 15px;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.35);
+      text-align: center;
+      padding: 10px 0;
+      color: #e4eddf;
+      font-size: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 12px 22px;
+        border-radius: 22px;
+      }
+
+      .nav-links {
+        gap: 17px;
+      }
+
+      .mission-section {
+        padding-left: 5%;
+        padding-right: 5%;
+        gap: 25px;
+      }
+
+      .impact-section {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .impact-stats {
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px solid #c7d5cb;
+        padding: 12px 0 0;
+        display: flex;
+        justify-content: space-around;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        margin: 8px 3%;
+        padding: 12px 17px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        margin: 0 3%;
+        min-height: 230px;
+        background-position: center;
+      }
+
+      .hero-content {
+        padding: 25px 7%;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+      }
+
+      .mission-section {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 27px 7%;
+      }
+
+      .mission-title {
+        font-size: 29px;
+      }
+
+      .mission-image {
+        height: 190px;
+      }
+
+      .benefit-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .heading-line {
+        width: 35px;
+        margin: 0 6px 7px;
+      }
+
+      .section-heading {
+        font-size: 21px;
+      }
+
+      .impact-section {
+        grid-template-columns: 1fr;
+        padding: 5px 6%;
+      }
+
+      .impact-image {
+        height: 190px;
+      }
+
+      .impact-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+      }
+
+      .stat-row {
+        gap: 5px;
+      }
+
+      .stat-row i {
+        font-size: 20px;
+        width: auto;
+      }
+
+      .stat-row strong {
+        font-size: 19px;
+      }
+
+      .stat-row span {
+        font-size: 9px;
+      }
+
+      .team-grid {
+        gap: 17px;
+      }
+
+      .team-photo {
+        width: 57px;
+        height: 57px;
+      }
+
+      .cta-banner {
+        margin: 0 3%;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px;
+        text-align: center;
+      }
+
+      .cta-banner h2 {
+        font-size: 17px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+      }
+
+      footer {
+        padding: 22px 6% 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar flex items-center justify-between">
+
+    <a href="index.html" class="flex items-center gap-3">
+      <i class="fa-solid fa-leaf logo-leaf"></i>
+      <div>
+        <div class="logo-name text-white">EcoMove</div>
+        <div class="logo-tagline">Travel Smart. Travel Green.</div>
+      </div>
+    </a>
+
+    <div class="nav-links flex items-center gap-8">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="planner.html" class="nav-link">Planner</a>
+      <a href="travel.html" class="nav-link">Travel</a>
+      <a href="calculator.html" class="nav-link">Calculator</a>
+      <a href="about.html" class="nav-link active">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+    </div>
+
+   
+<div id="aboutAuthArea" class="flex items-center gap-3">
+    <div id="aboutAuthLinks" class="flex items-center gap-3">
+        <a href="login.html" class="border border-white text-white rounded-full px-5 py-2 text-xs font-bold hover:bg-white hover:text-green-900 transition">
+            Login
+        </a>
+
+        <a href="registration.html" class="rounded-full px-5 py-2 text-xs font-bold bg-lime-300 text-green-950 hover:bg-white transition">
+            Sign Up
+        </a>
+    </div>
+</div>
+
+
+  </nav>
+
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-lime-300 text-sm font-extrabold tracking-wide">ABOUT ECOMOVE</span>
+        <span class="w-28 h-px bg-lime-300"></span>
+      </div>
+
+      <h1 class="hero-title heading-font">
+        Together for a<br>
+        <span>Greener</span> Tomorrow
+      </h1>
+
+      <p class="hero-subtitle script-font">
+        Travel smart, travel green — with EcoMove.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- OUR MISSION -->
+  <section class="mission-section">
+
+    <div>
+
+      <div class="section-label">
+        <i class="fa-solid fa-leaf"></i>
+        Our Mission
+      </div>
+
+      <h2 class="mission-title heading-font">
+        Making Travel<br>
+        More <span>Sustainable</span>
+      </h2>
+
+      <p class="mission-text">
+        At EcoMove, our mission is to promote eco-friendly
+        travel choices through smart planning, innovative
+        solutions, and greater awareness about our planet.
+      </p>
+
+      <a href="planner.html" class="green-button">
+        Learn More <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </div>
+
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=85"
+        alt="Nature and green environment"
+        class="mission-image">
+    </div>
+
+  </section>
+
+
+  <!-- WHY CHOOSE ECOMOVE -->
+  <section class="benefits-section">
+
+    <h2 class="section-heading heading-font">
+      <span class="heading-line"></span>
+      Why Choose <span>EcoMove?</span>
+      <span class="heading-line"></span>
+    </h2>
+
+    <div class="benefit-grid">
+
+      <div class="benefit-card">
+        <i class="fa-solid fa-leaf benefit-icon"></i>
+        <h3>Eco-Friendly Travel</h3>
+        <p>Reduce your carbon<br>footprint easily</p>
+      </div>
+
+      <div class="benefit-card">
+        <i class="fa-solid fa-microchip benefit-icon"></i>
+        <h3>Smart Planning</h3>
+        <p>Plan greener with<br>AI-powered insights</p>
+      </div>
+
+      <div class="benefit-card">
+        <i class="fa-solid fa-bus benefit-icon"></i>
+        <h3>Multiple Options</h3>
+        <p>Explore eco-friendly<br>transport choices</p>
+      </div>
+
+      <div class="benefit-card">
+        <i class="fa-solid fa-earth-americas benefit-icon"></i>
+        <h3>A Greener Planet</h3>
+        <p>Together for a<br>sustainable future</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- OUR IMPACT -->
+  <section class="impact-section">
+
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1100&q=85"
+        alt="Train travelling through green forest"
+        class="impact-image">
+    </div>
+
+    <div>
+
+      <div class="section-label">
+        <i class="fa-solid fa-chart-simple"></i>
+        Our Impact
+      </div>
+
+      <h2 class="impact-title heading-font">
+        A Greener World.<br>
+        <span>One Journey at a Time</span>
+      </h2>
+
+      <p class="impact-text">
+        With EcoMove, we aim to reduce carbon emissions,
+        inspire sustainable travel, and build a cleaner,
+        healthier planet for future generations.
+      </p>
+
+    </div>
+
+    <div class="impact-stats">
+
+      <div class="stat-row">
+        <i class="fa-solid fa-leaf"></i>
+        <div>
+          <strong>1M+</strong>
+          <span>Greener Journeys</span>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <i class="fa-solid fa-cloud"></i>
+        <div>
+          <strong>500K+</strong>
+          <span>Kg CO₂ Saved</span>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <i class="fa-solid fa-people-group"></i>
+        <div>
+          <strong>100K+</strong>
+          <span>Eco-Conscious Users</span>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- OUR TEAM -->
+  <section class="team-section">
+
+    <h2 class="team-title heading-font">
+      <span class="heading-line"></span>
+      Meet Our Team
+      <span class="heading-line"></span>
+    </h2>
+
+    <p class="team-subtitle">
+      A passionate team working towards a sustainable future.
+    </p>
+
+    <div class="team-grid">
+
+      <img
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=85"
+        alt="Team member"
+        class="team-photo">
+
+      <img
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=85"
+        alt="Team member"
+        class="team-photo">
+
+      <img
+        src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=85"
+        alt="Team member"
+        class="team-photo">
+
+      <img
+        src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=85"
+        alt="Team member"
+        class="team-photo">
+
+    </div>
+
+  </section>
+
+
+  <!-- CALL TO ACTION -->
+  <section class="cta-banner">
+
+    <h2 class="script-font">
+      Let's make every journey greener!
+    </h2>
+
+    <a href="planner.html" class="cta-button">
+      Plan Your Journey <i class="fa-solid fa-arrow-right ml-2"></i>
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-grid">
+
+      <!-- BRAND -->
+      <div>
+
+        <a href="index.html" class="flex items-center gap-3">
+          <i class="fa-solid fa-leaf logo-leaf"></i>
+          <div>
+            <div class="logo-name text-white">EcoMove</div>
+            <div class="logo-tagline">Travel Smart. Travel Green.</div>
+          </div>
+        </a>
+
+        <p class="footer-text">
+          Making sustainable transportation simple,
+          smart and accessible for everyone.
+        </p>
+
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+
+      </div>
+
+
+      <!-- QUICK LINKS -->
+      <div>
+
+        <h3 class="footer-title">Quick Links</h3>
+
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="planner.html" class="footer-link">Planner</a>
+        <a href="travel.html" class="footer-link">Travel</a>
+        <a href="calculator.html" class="footer-link">Calculator</a>
+        <a href="about.html" class="footer-link">About</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+
+      </div>
+
+
+      <!-- NEWSLETTER -->
+      <div>
+
+        <h3 class="footer-title">Newsletter</h3>
+
+        <p class="footer-text">
+          Stay updated with our eco-friendly travel ideas.
+        </p>
+
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+          <input type="email" placeholder="Your email" required>
+          <button type="submit">Join</button>
+        </form>
+
+      </div>
+
+
+      <!-- CONTACT -->
+      <div>
+
+        <h3 class="footer-title">Contact Us</h3>
+
+        <div class="footer-contact">
+          <p><i class="fa-solid fa-envelope"></i> support@ecomove.com</p>
+          <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fa-solid fa-location-dot"></i> India</p>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="copyright">
+      © 2026 EcoMove. All rights reserved.
+      <span class="mx-2">|</span>
+      Travel Smart. Travel Green.
+    </div>
+
+  </footer>
+
+<script>
+async function loadAboutUser() {
+    try {
+        const response = await fetch("/api/dashboard", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (!data.success || !data.user || !data.user.name) return;
+
+        const authLinks = document.getElementById("aboutAuthLinks");
+
+        if (!authLinks) return;
+
+        authLinks.innerHTML = "";
+
+        const profile = document.createElement("a");
+        profile.href = "/dashboard";
+        profile.className =
+            "border border-white text-white rounded-full px-5 py-2 text-xs font-bold hover:bg-white hover:text-green-900 transition flex items-center gap-2";
+
+        const icon = document.createElement("i");
+        icon.className = "fa-solid fa-user";
+
+        const name = document.createElement("span");
+        name.textContent = data.user.name;
+
+        profile.appendChild(icon);
+        profile.appendChild(name);
+        authLinks.appendChild(profile);
+
+    } catch (error) {
+        console.error("About user loading error:", error);
+    }
+}
+
+loadAboutUser();
+</script>
+
+
+</body>
+</html>

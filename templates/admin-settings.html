@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoMove | Admin Settings</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { font-family: 'Poppins', sans-serif; }
+body { background: #f4f8f5; }
+
+.sidebar {
+    width: 176px;
+    background: #06432f;
+}
+
+.nav-link {
+    color: #e5f5e9;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #176344;
+    color: #a8ed62;
+}
+
+.settings-card {
+    background: white;
+    border: 1px solid #edf1ee;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.025);
+}
+
+.form-input {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    outline: none;
+    transition: .2s;
+}
+
+.form-input:focus {
+    border-color: #16804f;
+    box-shadow: 0 0 0 2px rgba(22,128,79,.08);
+}
+</style>
+</head>
+
+<body class="text-gray-800">
+
+<div class="flex min-h-screen">
+
+<!-- LEFT SIDEBAR -->
+<aside class="sidebar fixed top-0 left-0 h-screen flex flex-col z-20 text-white">
+
+    <div class="px-5 py-6 border-b border-green-800">
+        <div class="flex items-center gap-2 text-xl font-bold text-white">
+            <i class="fa-solid fa-leaf text-lime-400"></i>
+            Eco<span class="text-lime-400">Move</span>
+        </div>
+        <p class="text-[10px] text-green-200 mt-1">ADMIN PANEL</p>
+    </div>
+
+    <nav class="p-3 space-y-2 text-xs flex-1">
+
+        <a href="/admin" class="nav-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <i class="fa-solid fa-chart-pie w-4"></i> Dashboard
+        </a>
+
+        <a href="/admin-users.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <i class="fa-solid fa-users w-4"></i> Users
+        </a>
+
+        <a href="/admin-journeys.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <i class="fa-solid fa-route w-4"></i> Journeys
+        </a>
+
+        <a href="/admin-messages.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <i class="fa-solid fa-envelope w-4"></i> Messages
+        </a>
+
+        <a href="/admin-analytics.html" class="nav-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <i class="fa-solid fa-chart-line w-4"></i> Analytics
+        </a>
+
+        <a href="/admin-settings.html" class="nav-link active flex items-center gap-3 px-3 py-3 rounded-lg">
+            <i class="fa-solid fa-gear w-4"></i> Settings
+        </a>
+
+    </nav>
+
+    <div class="p-3 border-t border-green-800">
+        <button onclick="logout()" class="w-full flex items-center gap-3 px-3 py-3 rounded-lg text-xs text-red-300 hover:bg-green-900">
+            <i class="fa-solid fa-right-from-bracket w-4"></i> Logout
+        </button>
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="ml-[176px] flex-1 min-w-0">
+
+    <!-- TOP NAVBAR -->
+    <header class="bg-white h-[66px] border-b border-gray-100 flex items-center justify-between px-8 sticky top-0 z-10">
+
+        <div>
+            <h1 class="font-semibold text-sm text-gray-800">Admin Settings</h1>
+            <p class="text-[10px] text-gray-400">Manage your administrator account</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-800">
+                <i class="fa-solid fa-user-shield text-xs"></i>
+            </div>
+            <div>
+                <p class="text-xs font-semibold">Administrator</p>
+                <p class="text-[10px] text-gray-400">Admin Account</p>
+            </div>
+        </div>
+
+    </header>
+
+    <section class="p-7">
+
+        <!-- PAGE HEADING -->
+        <div class="mb-6">
+            <h2 class="text-xl font-semibold text-gray-900">Settings</h2>
+            <p class="text-xs text-gray-500 mt-1">
+                Manage your profile, password and account security.
+            </p>
+        </div>
+
+        <!-- PROFILE SECTION -->
+        <div class="settings-card p-6 mb-6">
+
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-green-50 text-green-800 flex items-center justify-center">
+                    <i class="fa-solid fa-user text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-sm">Admin Profile</h3>
+                    <p class="text-[10px] text-gray-400">Your administrator account information</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5">
+                <div class="w-16 h-16 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-sm">Administrator</h4>
+                    <p class="text-xs text-gray-500 mt-1" id="adminEmail">Loading admin email...</p>
+                    <span class="inline-flex items-center gap-1 text-[10px] text-green-700 bg-green-50 px-2 py-1 rounded-full mt-2">
+                        <i class="fa-solid fa-circle-check"></i> Admin Account
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+
+                <div>
+                    <label class="text-xs font-medium text-gray-600 block mb-2">Account Role</label>
+                    <input type="text" value="Administrator" readonly class="form-input bg-gray-50 text-gray-500">
+                </div>
+
+                <div>
+                    <label class="text-xs font-medium text-gray-600 block mb-2">Account Status</label>
+                    <input type="text" value="Active" readonly class="form-input bg-gray-50 text-green-700">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CHANGE PASSWORD -->
+        <div class="settings-card p-6 mb-6">
+
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-lime-50 text-lime-700 flex items-center justify-center">
+                    <i class="fa-solid fa-lock text-lg"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-sm">Change Password</h3>
+                    <p class="text-[10px] text-gray-400">Update your administrator login password</p>
+                </div>
+            </div>
+
+            <form id="passwordForm" class="space-y-4">
+
+                <div>
+                    <label class="text-xs font-medium text-gray-600 block mb-2">Current Password</label>
+                    <div class="relative">
+                        <input type="password" id="currentPassword" required autocomplete="current-password"
+                               placeholder="Enter current password" class="form-input pr-11">
+                        <button type="button" onclick="togglePassword('currentPassword', this)"
+                                class="absolute right-3 top-3 text-gray-400 hover:text-green-700">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-medium text-gray-600 block mb-2">New Password</label>
+                    <div class="relative">
+                        <input type="password" id="newPassword" required minlength="8" autocomplete="new-password"
+                               placeholder="Enter new password (minimum 8 characters)" class="form-input pr-11">
+                        <button type="button" onclick="togglePassword('newPassword', this)"
+                                class="absolute right-3 top-3 text-gray-400 hover:text-green-700">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-medium text-gray-600 block mb-2">Confirm New Password</label>
+                    <div class="relative">
+                        <input type="password" id="confirmPassword" required minlength="8" autocomplete="new-password"
+                               placeholder="Confirm your new password" class="form-input pr-11">
+                        <button type="button" onclick="togglePassword('confirmPassword', this)"
+                                class="absolute right-3 top-3 text-gray-400 hover:text-green-700">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="passwordMessage" class="text-xs hidden"></p>
+
+                <div class="pt-2">
+                    <button id="passwordButton" type="submit"
+                            class="bg-green-800 hover:bg-green-900 text-white text-xs px-5 py-3 rounded-lg">
+                        <i class="fa-solid fa-key mr-2"></i>Update Password
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- SECURITY SECTION -->
+        <div class="settings-card p-6">
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-sm">Account Security</h3>
+                    <p class="text-[10px] text-gray-400">Keep your administrator account protected</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-3 bg-green-50 rounded-xl p-4">
+                <i class="fa-solid fa-circle-check text-green-700 mt-1"></i>
+                <div>
+                    <p class="text-xs font-semibold text-green-900">Protected Admin Access</p>
+                    <p class="text-[10px] text-green-800 mt-1 leading-5">
+                        This section is available only to authenticated administrators.
+                        Always keep your password private and use a strong password.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between flex-wrap gap-3 mt-5 pt-5 border-t border-gray-100">
+                <div>
+                    <p class="text-xs font-semibold">Admin Session</p>
+                    <p class="text-[10px] text-gray-400 mt-1">Sign out when you finish managing EcoMove.</p>
+                </div>
+
+                <button onclick="logout()"
+                        class="border border-red-200 text-red-600 hover:bg-red-50 text-xs px-4 py-2.5 rounded-lg">
+                    <i class="fa-solid fa-right-from-bracket mr-2"></i>Logout
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+<script>
+
+async function loadAdminSettings() {
+    try {
+        const response = await fetch("/api/admin/settings", {
+            credentials: "same-origin"
+        });
+
+        if (response.status === 401) {
+            window.location.href = "/admin/login";
+            return;
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+            document.getElementById("adminEmail").textContent = data.email;
+        }
+    } catch (error) {
+        document.getElementById("adminEmail").textContent =
+            "Unable to load admin email";
+    }
+}
+
+loadAdminSettings();
+
+
+
+function togglePassword(id, button) {
+    const input = document.getElementById(id);
+    const icon = button.querySelector("i");
+
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.replace("fa-eye-slash", "fa-eye");
+    }
+}
+
+function showPasswordMessage(message, success = false) {
+    const element = document.getElementById("passwordMessage");
+
+    element.textContent = message;
+    element.classList.remove("hidden", "text-green-700", "text-red-600");
+    element.classList.add(success ? "text-green-700" : "text-red-600");
+}
+
+document.getElementById("passwordForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const currentPassword = document.getElementById("currentPassword").value;
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const button = document.getElementById("passwordButton");
+
+    if (newPassword.length < 8) {
+        showPasswordMessage("New password must contain at least 8 characters.");
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        showPasswordMessage("New password and confirmation do not match.");
+        return;
+    }
+
+    if (currentPassword === newPassword) {
+        showPasswordMessage("Your new password must be different from your current password.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    try {
+        const response = await fetch("/api/admin/change-password", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                current_password: currentPassword,
+                new_password: newPassword,
+                confirm_password: confirmPassword
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401 || response.status === 403) {
+            window.location.href = "/admin/login";
+            return;
+        }
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to update password.");
+        }
+
+        showPasswordMessage(data.message || "Password updated successfully.", true);
+        document.getElementById("passwordForm").reset();
+
+    } catch (error) {
+        showPasswordMessage(error.message);
+    } finally {
+        button.disabled = false;
+        button.innerHTML = '<i class="fa-solid fa-key mr-2"></i>Update Password';
+    }
+});
+
+async function logout() {
+    try {
+        await fetch("/api/admin/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+    } finally {
+        window.location.href = "/admin/login";
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoMove | Login</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: #06452f;
+    overflow: hidden;
+}
+
+.page {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(240,250,239,.25) 0%,
+            rgba(240,250,239,.10) 50%,
+            rgba(240,250,239,.04) 100%
+        ),
+        url("images/eco.jpg.png") center / cover no-repeat;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    font-size: 42px;
+    color: #a5e900;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.12));
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: #06452f;
+}
+
+.brand-name span {
+    color: #83c91e;
+}
+
+.brand-tagline {
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    font-style: italic;
+    color: #123e2b;
+}
+
+.home-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    border-radius: 40px;
+    background: rgba(255,255,255,.94);
+    color: #06452f;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 5px 18px rgba(0,50,25,.12);
+    transition: .25s;
+}
+
+.home-btn:hover {
+    background: #075234;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* MAIN LAYOUT */
+
+.main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1600px;
+    height: calc(100dvh - 75px);
+    margin: auto;
+    padding: 0 8% 48px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+    align-items: center;
+    gap: 30px;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    width: 100%;
+    max-width: 700px;
+    padding: 0;
+    text-align: left;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 53px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    color: #06452f;
+    margin-bottom: 12px;
+}
+
+.green-line {
+    width: 160px;
+    height: 5px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #69b92c, #b1e85c);
+    margin-bottom: 14px;
+}
+
+.script {
+    font-family: 'Dancing Script', cursive;
+    font-size: 37px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #06452f;
+    margin-bottom: 10px;
+    white-space: nowrap;
+}
+
+.welcome-description {
+    max-width: 430px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #103e2c;
+    text-align: center;
+    margin: 0 auto 19px;
+}
+
+/* BENEFITS */
+
+.benefits {
+    width: 100%;
+    max-width: 610px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+}
+
+.benefit {
+    text-align: center;
+    padding: 0 12px;
+}
+
+.benefit:not(:last-child) {
+    border-right: 2px solid rgba(0,65,40,.55);
+}
+
+.benefit-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(240,255,224,.94);
+    border: 1px solid rgba(255,255,255,.95);
+    color: #075b37;
+    font-size: 26px;
+    box-shadow: 0 5px 18px rgba(0,65,35,.12);
+}
+
+.benefit p {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #06452f;
+}
+
+/* LOGIN CARD */
+
+.login-card {
+    width: 100%;
+    max-width: 490px;
+    margin: 0 auto;
+    padding: 43px 29px 22px;
+    position: relative;
+    border: 2px solid rgba(255,255,255,.85);
+    border-radius: 37px;
+    background: rgba(247,255,247,.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 18px 55px rgba(0,50,25,.19);
+}
+
+/* USER ICON */
+
+.user-icon {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 6px solid rgba(255,255,255,.85);
+    background: linear-gradient(145deg, #087b43, #00472e);
+    color: white;
+    font-size: 33px;
+    box-shadow: 0 8px 22px rgba(0,65,35,.2);
+}
+
+.user-decoration {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    display: flex;
+    justify-content: space-between;
+    color: #a5e900;
+    font-size: 27px;
+    z-index: -1;
+}
+
+.login-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    color: #06452f;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #173e2d;
+    margin-bottom: 17px;
+}
+
+/* INPUT FIELDS */
+
+.input-box {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 18px;
+    margin-bottom: 10px;
+    border: 1px solid #d7e9dc;
+    border-radius: 45px;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 5px 15px rgba(0,65,35,.08);
+    transition: .2s;
+}
+
+.input-box:focus-within {
+    border-color: #83ca45;
+    box-shadow: 0 0 0 4px rgba(139,213,45,.15);
+}
+
+.input-box > i {
+    width: 20px;
+    font-size: 18px;
+    color: #075638;
+}
+
+.input-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #244a36;
+}
+
+.input-box input::placeholder {
+    color: #858f89;
+}
+
+.password-toggle {
+    cursor: pointer;
+    color: #06452f !important;
+}
+
+/* FORM OPTIONS */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 3px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #244b35;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.remember input {
+    width: 16px;
+    height: 16px;
+    accent-color: #08733d;
+}
+
+.forgot-link {
+    color: #08733d;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+
+.login-button {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 45px;
+    background: linear-gradient(105deg, #00472e 0%, #078343 65%, #a5e900 130%);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(0,70,35,.2);
+    transition: .25s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(0,70,35,.25);
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 13px 0;
+    color: #06452f;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #71947d;
+}
+
+/* GOOGLE BUTTON */
+
+.google-button {
+    width: 100%;
+    height: 46px;
+    border: 1px solid #d6e5da;
+    border-radius: 45px;
+    background: rgba(255,255,255,.97);
+    color: #183d2b;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,65,35,.07);
+    transition: .2s;
+}
+
+.google-button:hover {
+    background: #f0f8ee;
+}
+
+.google-button i {
+    color: #4285f4;
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+/* REGISTER */
+
+.signup-text {
+    text-align: center;
+    margin-top: 14px;
+    color: #244b35;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.signup-link {
+    color: #08743d;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 7px;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+
+#loginMessage {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* BOTTOM WAVES */
+
+.waves {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 43px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.wave {
+    position: absolute;
+    width: 110%;
+    height: 75px;
+    left: -5%;
+    border-radius: 50% 50% 0 0;
+}
+
+.wave-light {
+    background: #a5e900;
+    bottom: -45px;
+    transform: rotate(-2deg);
+}
+
+.wave-green {
+    background: #16864a;
+    bottom: -60px;
+    transform: rotate(2deg);
+}
+
+.wave-dark {
+    background: #00502f;
+    bottom: -73px;
+    transform: rotate(-1deg);
+}
+
+/* TABLET */
+
+@media (min-width: 481px) and (max-width: 850px) {
+
+    .header {
+        height: 65px;
+        padding: 0 5%;
+    }
+
+    .brand-logo {
+        font-size: 35px;
+    }
+
+    .brand-name {
+        font-size: 25px;
+    }
+
+    .brand-tagline {
+        font-size: 9px;
+    }
+
+    .home-btn {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .main {
+        height: calc(100dvh - 65px);
+        padding: 8px 5% 40px;
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        gap: 18px;
+    }
+
+    .welcome {
+        text-align: center;
+    }
+
+    .welcome h1 {
+        font-size: clamp(30px, 4.5vw, 43px);
+        letter-spacing: -1px;
+        margin-bottom: 9px;
+    }
+
+    .green-line {
+        width: 110px;
+        height: 4px;
+        margin: 0 auto 10px;
+    }
+
+    .script {
+        font-size: clamp(23px, 3vw, 30px);
+        white-space: normal;
+        margin-bottom: 12px;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .benefit {
+        padding: 0 3px;
+    }
+
+    .benefit-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
+
+    .benefit p {
+        font-size: 10px;
+        line-height: 1.25;
+    }
+
+    .login-card {
+        max-width: 440px;
+        padding: 39px 20px 15px;
+        border-radius: 30px;
+    }
+
+    .user-icon {
+        width: 62px;
+        height: 62px;
+        top: -32px;
+        font-size: 26px;
+        border-width: 5px;
+    }
+
+    .user-decoration {
+        top: -24px;
+        width: 145px;
+        font-size: 21px;
+    }
+
+    .login-card h2 {
+        font-size: 29px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .input-box {
+        height: 39px;
+        margin-bottom: 8px;
+        padding: 0 13px;
+        gap: 9px;
+    }
+
+    .input-box > i {
+        font-size: 15px;
+    }
+
+    .input-box input {
+        font-size: 12px;
+    }
+
+    .form-options {
+        font-size: 10px;
+        margin: 8px 2px;
+    }
+
+    .remember input {
+        width: 13px;
+        height: 13px;
+    }
+
+    .login-button {
+        height: 41px;
+        font-size: 14px;
+    }
+
+    .divider {
+        margin: 8px 0;
+        font-size: 11px;
+    }
+
+    .google-button {
+        height: 38px;
+        font-size: 12px;
+    }
+
+    .google-button i {
+        font-size: 16px;
+    }
+
+    .signup-text {
+        font-size: 11px;
+        margin-top: 9px;
+    }
+
+    #loginMessage {
+        font-size: 10px;
+        margin-top: 4px;
+    }
+
+    .waves {
+        height: 35px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .header {
+        height: 58px;
+        padding: 0 13px;
+    }
+
+    .brand {
+        gap: 6px;
+    }
+
+    .brand-logo {
+        font-size: 29px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        margin-top: 3px;
+    }
+
+    .home-btn {
+        padding: 8px 10px;
+        gap: 6px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .main {
+        height: calc(100dvh - 58px);
+        padding: 5px 14px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .welcome {
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+        padding: 0;
+        flex: 0 0 auto;
+    }
+
+    .welcome h1 {
+        font-size: clamp(25px, 7vw, 34px);
+        letter-spacing: -1px;
+        line-height: 1.05;
+        margin-bottom: 5px;
+    }
+
+    .green-line {
+        width: 90px;
+        height: 4px;
+        margin: 0 auto 5px;
+    }
+
+    .script {
+        font-size: clamp(21px, 6vw, 27px);
+        line-height: 1.05;
+        white-space: normal;
+        margin-bottom: 8px;
+    }
+
+    .benefits {
+        width: 100%;
+        max-width: 360px;
+        margin: auto;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .benefit {
+        padding: 0 4px;
+    }
+
+    .benefit:not(:last-child) {
+        border-right-width: 1px;
+    }
+
+    .benefit-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
+
+    .benefit p {
+        font-size: 9px;
+        line-height: 1.2;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 390px;
+        padding: 34px 16px 10px;
+        border-radius: 25px;
+        margin: 0 auto;
+        flex: 0 0 auto;
+    }
+
+    .user-icon {
+        width: 57px;
+        height: 57px;
+        top: -29px;
+        font-size: 24px;
+        border-width: 4px;
+    }
+
+    .user-decoration {
+        top: -22px;
+        width: 135px;
+        font-size: 19px;
+    }
+
+    .login-card h2 {
+        font-size: 26px;
+        margin-bottom: 2px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        margin-bottom: 9px;
+    }
+
+    .input-box {
+        height: 37px;
+        padding: 0 12px;
+        gap: 9px;
+        margin-bottom: 7px;
+    }
+
+    .input-box input {
+        font-size: 12px;
+    }
+
+    .input-box > i {
+        width: 17px;
+        font-size: 15px;
+    }
+
+    .form-options {
+        font-size: 10px;
+        margin: 8px 1px;
+        gap: 5px;
+    }
+
+    .remember {
+        gap: 5px;
+    }
+
+    .remember input {
+        width: 13px;
+        height: 13px;
+    }
+
+    .login-button {
+        height: 39px;
+        font-size: 14px;
+    }
+
+    .divider {
+        gap: 10px;
+        margin: 8px 0;
+        font-size: 11px;
+    }
+
+    .google-button {
+        height: 37px;
+        font-size: 12px;
+    }
+
+    .google-button i {
+        font-size: 16px;
+        margin-right: 7px;
+    }
+
+    .signup-text {
+        font-size: 10px;
+        margin-top: 8px;
+    }
+
+    .signup-link {
+        margin-left: 4px;
+    }
+
+    #loginMessage {
+        font-size: 10px;
+        margin-top: 4px;
+    }
+
+    .waves {
+        height: 30px;
+    }
+
+    .wave {
+        height: 55px;
+    }
+
+    .wave-light {
+        bottom: -35px;
+    }
+
+    .wave-green {
+        bottom: -45px;
+    }
+
+    .wave-dark {
+        bottom: -55px;
+    }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .header {
+        padding: 0 9px;
+    }
+
+    .brand {
+        gap: 4px;
+    }
+
+    .brand-logo {
+        font-size: 25px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .brand-tagline {
+        font-size: 7px;
+    }
+
+    .home-btn {
+        padding: 7px 8px;
+        font-size: 9px;
+    }
+
+    .main {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .script {
+        font-size: 22px;
+    }
+
+    .benefit {
+        padding: 0 2px;
+    }
+
+    .benefit-icon {
+        width: 33px;
+        height: 33px;
+        font-size: 14px;
+    }
+
+    .benefit p {
+        font-size: 8px;
+    }
+
+    .login-card {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .form-options {
+        font-size: 9px;
+    }
+}
+
+/* SHORT SCREEN ADJUSTMENTS */
+
+@media (max-height: 650px) {
+
+    .header {
+        height: 55px;
+    }
+
+    .main {
+        height: calc(100dvh - 55px);
+    }
+
+    .welcome h1 {
+        font-size: 30px;
+        margin-bottom: 4px;
+    }
+
+    .green-line {
+        margin-bottom: 4px;
+    }
+
+    .script {
+        font-size: 23px;
+        margin-bottom: 5px;
+    }
+
+    .benefit-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        margin-bottom: 3px;
+    }
+
+    .benefit p {
+        font-size: 9px;
+    }
+
+    .login-card {
+        padding-top: 29px;
+        padding-bottom: 7px;
+    }
+
+    .user-icon {
+        width: 49px;
+        height: 49px;
+        top: -25px;
+        font-size: 21px;
+    }
+
+    .user-decoration {
+        top: -19px;
+        font-size: 17px;
+    }
+
+    .login-card h2 {
+        font-size: 23px;
+    }
+
+    .subtitle {
+        margin-bottom: 6px;
+        font-size: 10px;
+    }
+
+    .input-box {
+        height: 33px;
+        margin-bottom: 5px;
+    }
+
+    .form-options {
+        margin: 5px 1px;
+    }
+
+    .login-button {
+        height: 34px;
+    }
+
+    .divider {
+        margin: 5px 0;
+    }
+
+    .google-button {
+        height: 32px;
+    }
+
+    .signup-text {
+        margin-top: 5px;
+    }
+
+    #loginMessage {
+        margin-top: 2px;
+    }
+}
+
+/* DESKTOP SHORT HEIGHT */
+
+@media (min-width: 851px) and (max-height: 700px) {
+
+    .main {
+        padding-bottom: 35px;
+    }
+
+    .welcome h1 {
+        font-size: 45px;
+        margin-bottom: 8px;
+    }
+
+    .script {
+        font-size: 32px;
+        margin-bottom: 7px;
+    }
+
+    .green-line {
+        margin-bottom: 10px;
+    }
+
+    .benefit-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 23px;
+        margin-bottom: 5px;
+    }
+
+    .benefit p {
+        font-size: 11px;
+    }
+
+    .login-card {
+        padding-top: 37px;
+        padding-bottom: 15px;
+    }
+
+    .user-icon {
+        width: 68px;
+        height: 68px;
+        top: -35px;
+        font-size: 29px;
+    }
+
+    .login-card h2 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        margin-bottom: 12px;
+    }
+
+    .input-box {
+        height: 43px;
+        margin-bottom: 8px;
+    }
+
+    .form-options {
+        margin: 9px 3px;
+    }
+
+    .login-button {
+        height: 46px;
+    }
+
+    .divider {
+        margin: 9px 0;
+    }
+
+    .google-button {
+        height: 42px;
+    }
+
+    .signup-text {
+        margin-top: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="brand">
+
+            <i class="fa-solid fa-leaf brand-logo"></i>
+
+            <div>
+                <div class="brand-name">Eco<span>Move</span></div>
+                <div class="brand-tagline">Travel Smart. Travel Green.</div>
+            </div>
+
+        </a>
+
+        <a href="index.html" class="home-btn">
+            <i class="fa-solid fa-house"></i>
+            Back to Home
+        </a>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- LEFT WELCOME SECTION -->
+        <section class="welcome">
+
+           <h1>Welcome Back!</h1>
+
+            <div class="green-line"></div>
+
+            <div class="script">
+                
+            </div>
+
+            <div class="benefits">
+
+
+            </div>
+
+        </section>
+
+        <!-- LOGIN CARD -->
+        <section class="login-card">
+
+            <div class="user-decoration">
+                <i class="fa-solid fa-leaf"></i>
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div class="user-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h2>Login</h2>
+
+            <p class="subtitle">
+                Access your EcoMove account
+            </p>
+
+            <form id="loginForm">
+
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email Address"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <i
+                        class="fa-solid fa-eye-slash password-toggle"
+                        id="togglePassword"
+                        onclick="togglePasswordVisibility()"
+                    ></i>
+                </div>
+
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember Me</span>
+                    </label>
+
+                    <a href="#" class="forgot-link" id="forgotLink">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    &nbsp; Login
+                </button>
+
+            </form>
+
+            <div class="divider">OR</div>
+
+            <button type="button" class="google-button" onclick="googleNotConnected()">
+                <i class="fa-brands fa-google"></i>
+                Continue with Google
+            </button>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="registration.html" class="signup-link">Register</a>
+            </p>
+
+            <p id="loginMessage"></p>
+
+        </section>
+
+    </main>
+
+    <!-- BOTTOM WAVES -->
+    <div class="waves">
+        <div class="wave wave-light"></div>
+        <div class="wave wave-green"></div>
+        <div class="wave wave-dark"></div>
+    </div>
+
+</div>
+
+
+<script>
+
+// SHOW / HIDE PASSWORD
+function togglePasswordVisibility() {
+    const password = document.getElementById("password");
+    const icon = document.getElementById("togglePassword");
+
+    if (password.type === "password") {
+        password.type = "text";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    } else {
+        password.type = "password";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    }
+}
+
+// LOGIN FORM
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("loginMessage");
+
+    if (!email || !password) {
+        message.style.color = "red";
+        message.textContent = "Please enter your email and password.";
+        return;
+    }
+
+    message.style.color = "#08742d";
+    message.textContent = "Logging in...";
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            message.style.color = "#08742d";
+            message.textContent = result.message || "Login successful!";
+
+            const params = new URLSearchParams(window.location.search);
+            const nextPage = params.get("next");
+
+            if (
+                nextPage &&
+                nextPage.startsWith("/") &&
+                !nextPage.startsWith("//")
+            ) {
+                window.location.href = nextPage;
+            } else {
+                window.location.href = "/";
+            }
+
+        } else {
+            message.style.color = "red";
+            message.textContent = result.message || "Invalid login details.";
+        }
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Unable to connect. Please try again.";
+    }
+});
+
+// FORGOT PASSWORD
+document.getElementById("forgotLink").addEventListener("click", function(event) {
+    event.preventDefault();
+    alert("Forgot password functionality will be connected later.");
+});
+
+// GOOGLE BUTTON
+function googleNotConnected() {
+    alert("Google sign-in will be connected later.");
+}
+
+</script>
+
+
+</body>
+</html>

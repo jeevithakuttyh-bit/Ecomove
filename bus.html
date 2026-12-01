@@ -1,0 +1,839 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Travel | EcoMove</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      background: #f8fcf8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .script {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* HOMEPAGE NAVBAR STYLE */
+    .navbar {
+      position: relative;
+      z-index: 20;
+      background: #00472e;
+      border-radius: 0 0 8% 8% / 0 0 25% 25%;
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(3,43,29,.96) 0%, rgba(3,55,35,.82) 43%, rgba(3,55,35,.10) 100%),
+        url('/images/electricbus.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .place-card,
+    .bus-card {
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .place-card:hover,
+    .bus-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(20,70,45,.12);
+    }
+
+    .place-card img,
+    .bus-card img {
+      transition: transform .4s ease;
+    }
+
+    .place-card:hover img,
+    .bus-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* TABLET RESPONSIVENESS */
+    @media (max-width: 1023px) {
+      .navbar nav {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+
+    /* MOBILE RESPONSIVENESS */
+    @media (max-width: 767px) {
+
+      /* Navbar */
+      .navbar nav {
+        padding: 12px 18px;
+      }
+
+      .navbar nav > a i {
+        font-size: 30px;
+      }
+
+      .navbar nav > a h1 {
+        font-size: 21px;
+      }
+
+      #mobileMenu {
+        padding-left: 22px;
+        padding-right: 22px;
+        padding-bottom: 18px;
+      }
+
+      #mobileMenu a {
+        padding: 5px 0;
+      }
+
+      /* Hero background and height */
+      .hero {
+        background:
+          linear-gradient(
+            90deg,
+            rgba(3,43,29,.94) 0%,
+            rgba(3,55,35,.82) 65%,
+            rgba(3,55,35,.60) 100%
+          ),
+          url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85');
+
+        background-size: cover;
+        background-position: 65% center;
+      }
+
+      .hero > div:first-child {
+        min-height: 0;
+        padding: 38px 22px 42px;
+      }
+
+      .hero h1 {
+        font-size: clamp(30px, 8vw, 40px);
+        line-height: 1.15;
+      }
+
+      .hero p {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .hero > div:first-child > div:nth-of-type(2) {
+        gap: 12px;
+      }
+
+      .hero > div:first-child > div:nth-of-type(2) a {
+        text-align: center;
+      }
+
+      .hero > div:last-child {
+        right: 14px;
+        font-size: 44px;
+      }
+
+      /* Popular destinations */
+      #destinations {
+        padding-top: 38px;
+        padding-bottom: 38px;
+      }
+
+      #destinations > div {
+        gap: 22px;
+      }
+
+      .place-card img {
+        width: 100%;
+      }
+
+      /* Benefits */
+      section.bg-\[\#e6f6e9\] {
+        padding-top: 38px;
+        padding-bottom: 38px;
+      }
+
+      .bus-card img {
+        width: 100%;
+      }
+
+      /* Smart travel */
+      section.grid.max-w-7xl {
+        padding-top: 38px;
+        padding-bottom: 38px;
+        gap: 28px;
+      }
+
+      section.grid.max-w-7xl > div:first-child img {
+        height: 220px;
+      }
+
+      section.grid.max-w-7xl > div:first-child > div {
+        padding: 12px 16px;
+      }
+
+      /* CTA */
+      section.px-5.pb-10 > div {
+        padding: 25px 22px;
+        gap: 22px;
+      }
+
+      section.px-5.pb-10 .script {
+        font-size: 27px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 28px 20px 18px !important;
+      }
+
+      footer > div:first-child {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 20px;
+        row-gap: 22px;
+      }
+
+      footer > div:first-child > div:first-child {
+        grid-column: 1 / -1;
+      }
+
+      footer > div:first-child > div {
+        min-width: 0;
+      }
+
+      footer > div:last-child {
+        margin-top: 22px !important;
+        padding-top: 14px !important;
+        line-height: 1.7;
+      }
+    }
+
+    /* SMALL MOBILE SCREENS */
+    @media (max-width: 380px) {
+
+      .navbar nav {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .hero > div:first-child {
+        padding: 32px 17px 36px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .hero .mt-7 {
+        gap: 9px;
+      }
+
+      .hero .mt-7 a {
+        padding: 11px 13px;
+        font-size: 10px;
+      }
+
+      #destinations,
+      section.bg-\[\#e6f6e9\] {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .place-card .p-3,
+      .bus-card .p-3 {
+        padding: 9px;
+      }
+
+      section.grid.max-w-7xl {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      section.grid.max-w-7xl > div:last-child > div {
+        column-gap: 14px;
+        row-gap: 18px;
+      }
+
+      footer {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+      }
+
+      footer > div:first-child {
+        column-gap: 14px;
+        row-gap: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body class="text-[#183c2b]">
+
+<!-- NAVBAR -->
+<header class="navbar text-white">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+
+    <!-- EcoMove Logo -->
+    <a href="index.html" class="flex items-center gap-3">
+      <i class="fa-solid fa-leaf text-4xl text-lime-300"></i>
+
+      <div>
+        <h1 class="text-2xl font-extrabold leading-none">EcoMove</h1>
+        <p class="text-[9px] tracking-wide text-white/80">
+          Travel Smart. Travel Green.
+        </p>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden items-center gap-8 text-[12px] font-semibold lg:flex">
+      <a href="index.html" class="hover:text-lime-300">Home</a>
+      <a href="planner.html" class="hover:text-lime-300">Planner</a>
+      <a href="transport.html" class="border-b-2 border-lime-300 pb-2 text-lime-300">Travel</a>
+      <a href="calculator.html" class="hover:text-lime-300">Calculator</a>
+      <a href="about.html" class="hover:text-lime-300">About</a>
+      <a href="contact.html" class="hover:text-lime-300">Contact</a>
+    </div>
+
+    <!-- Login / Signup -->
+    <div class="hidden items-center gap-3 md:flex">
+      <i class="fa-solid fa-user text-sm"></i>
+
+      <a href="login.html"
+         class="rounded-full border border-white px-5 py-2 text-xs hover:bg-white hover:text-green-900">
+        Login
+      </a>
+
+      <a href="signup.html"
+         class="rounded-full bg-lime-300 px-5 py-2 text-xs font-bold text-green-950 hover:bg-white">
+        Sign Up
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="menuBtn" class="text-xl lg:hidden" aria-label="Open menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div id="mobileMenu" class="hidden space-y-3 px-6 pb-5 text-sm">
+    <a href="index.html" class="block">Home</a>
+    <a href="planner.html" class="block">Planner</a>
+    <a href="transport.html" class="block text-lime-300">Travel</a>
+    <a href="calculator.html" class="block">Calculator</a>
+    <a href="about.html" class="block">About</a>
+    <a href="contact.html" class="block">Contact</a>
+    <a href="login.html" class="block">Login</a>
+    <a href="signup.html" class="block">Sign Up</a>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<header class="hero relative overflow-hidden rounded-b-[42px] text-white md:rounded-b-[58px]">
+
+  <div class="mx-auto grid min-h-[420px] max-w-7xl items-center px-6 py-12 md:min-h-[445px] md:grid-cols-2 md:px-12">
+
+    <div class="relative z-10 max-w-xl">
+
+      <span class="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold backdrop-blur">
+        🚌 SMART BUS TRAVEL
+      </span>
+
+      <h1 class="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl">
+        Travel Together.<br>
+        <span class="text-[#b8ed75]">Go Further, Greener.</span>
+      </h1>
+
+      <p class="mt-4 max-w-md text-sm leading-6 text-green-50">
+        Discover a convenient and affordable way to travel by bus.
+        Explore city and long-distance journeys while choosing more sustainable transportation.
+      </p>
+
+      <div class="mt-5 flex flex-wrap gap-4 text-xs font-semibold text-green-50">
+        <span>🌱 Shared Mobility</span>
+        <span>💚 Eco-Friendly Travel</span>
+        <span>🚌 City Connections</span>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+
+        <a href="planner.html"
+           class="rounded-full bg-[#b8ed75] px-5 py-3 text-xs font-extrabold text-[#17482d] hover:bg-white">
+          🌿 Plan Your Journey →
+        </a>
+
+        <a href="#destinations"
+           class="rounded-full border border-white/60 px-5 py-3 text-xs font-bold hover:bg-white hover:text-green-900">
+          Explore Destinations
+        </a>
+
+      </div>
+    </div>
+
+    <div></div>
+
+  </div>
+
+  <div class="pointer-events-none absolute bottom-0 right-8 text-6xl text-green-200/70">
+    ❧
+  </div>
+
+</header>
+
+
+<!-- POPULAR DESTINATIONS -->
+<section id="destinations" class="mx-auto max-w-7xl px-5 py-12 md:px-12">
+
+  <div class="grid items-center gap-5 md:grid-cols-[220px_1fr]">
+
+    <div>
+      <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-green-700">
+        Explore urban India
+      </p>
+
+      <h2 class="mt-2 text-2xl font-extrabold leading-tight text-[#17462e]">
+        Popular Bus Cities
+      </h2>
+
+      <p class="mt-3 text-xs leading-5 text-slate-600">
+        Explore popular Indian cities with bus transportation connecting important destinations and neighbourhoods.
+      </p>
+
+      <a href="planner.html"
+         class="mt-4 inline-flex rounded-full bg-[#145c37] px-4 py-2.5 text-xs font-bold text-white hover:bg-green-800">
+        Plan a Journey →
+      </a>
+    </div>
+
+
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+
+      <!-- Bengaluru -->
+      <article class="place-card overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm">
+        <div class="h-28 overflow-hidden">
+          <img class="h-full w-full object-cover"
+               src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=500&q=80"
+               alt="Bengaluru city" loading="lazy">
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-xs font-extrabold">Bengaluru</h3>
+          <p class="mt-1 text-[10px] text-slate-500">BMTC Buses</p>
+          <a href="planner.html"
+             class="mt-3 block rounded-full bg-green-50 py-2 text-center text-[10px] font-bold text-green-800">
+            Plan Route ↗
+          </a>
+        </div>
+      </article>
+
+
+      <!-- Mumbai -->
+      <article class="place-card overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm">
+        <div class="h-28 overflow-hidden">
+          <img class="h-full w-full object-cover"
+               src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=500&q=80"
+               alt="Mumbai city" loading="lazy">
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-xs font-extrabold">Mumbai</h3>
+          <p class="mt-1 text-[10px] text-slate-500">BEST Buses</p>
+          <a href="planner.html"
+             class="mt-3 block rounded-full bg-green-50 py-2 text-center text-[10px] font-bold text-green-800">
+            Plan Route ↗
+          </a>
+        </div>
+      </article>
+
+
+      <!-- Delhi -->
+      <article class="place-card overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm">
+        <div class="h-28 overflow-hidden">
+          <img class="h-full w-full object-cover"
+               src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=500&q=80"
+               alt="Delhi city" loading="lazy">
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-xs font-extrabold">Delhi</h3>
+          <p class="mt-1 text-[10px] text-slate-500">DTC Buses</p>
+          <a href="planner.html"
+             class="mt-3 block rounded-full bg-green-50 py-2 text-center text-[10px] font-bold text-green-800">
+            Plan Route ↗
+          </a>
+        </div>
+      </article>
+
+
+      <!-- Hyderabad -->
+      <article class="place-card overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm">
+        <div class="h-28 overflow-hidden">
+          <img class="h-full w-full object-cover"
+               src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=80"
+               alt="Hyderabad city architecture" loading="lazy">
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-xs font-extrabold">Hyderabad</h3>
+          <p class="mt-1 text-[10px] text-slate-500">TSRTC Buses</p>
+          <a href="planner.html"
+             class="mt-3 block rounded-full bg-green-50 py-2 text-center text-[10px] font-bold text-green-800">
+            Plan Route ↗
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- BUS BENEFITS -->
+<section class="relative overflow-hidden bg-[#e6f6e9] px-5 py-12 md:rounded-t-[65px] md:px-12">
+
+  <div class="mx-auto max-w-7xl">
+
+    <div class="grid items-center gap-5 md:grid-cols-[220px_1fr]">
+
+      <div>
+        <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-green-700">
+          Choose smarter mobility
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold leading-tight text-[#17462e]">
+          Why Bus Travel?
+        </h2>
+
+        <p class="mt-3 text-xs leading-5 text-slate-600">
+          Bus travel is a practical transportation option for daily commuting and longer journeys, connecting people to different destinations.
+        </p>
+
+        <a href="planner.html"
+           class="mt-4 inline-flex rounded-full bg-[#145c37] px-4 py-2.5 text-xs font-bold text-white hover:bg-green-800">
+          Explore Your Route →
+        </a>
+      </div>
+
+
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+
+        <!-- Benefit 1 -->
+        <article class="bus-card overflow-hidden rounded-2xl bg-white shadow-sm">
+          <div class="h-28 overflow-hidden">
+            <img class="h-full w-full object-cover"
+                 src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=500&q=80"
+                 alt="Green environment" loading="lazy">
+          </div>
+
+          <div class="p-3">
+            <h3 class="text-xs font-extrabold">Shared Mobility</h3>
+            <p class="mt-1 text-[10px] leading-4 text-slate-600">
+              Travel together with other passengers.
+            </p>
+            <p class="mt-3 text-[10px] font-bold text-green-700">
+              🌱 Shared travel
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Benefit 2 -->
+        <article class="bus-card overflow-hidden rounded-2xl bg-white shadow-sm">
+          <div class="h-28 overflow-hidden">
+            <img class="h-full w-full object-cover"
+                 src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=500&q=80"
+                 alt="City at dusk" loading="lazy">
+          </div>
+
+          <div class="p-3">
+            <h3 class="text-xs font-extrabold">Affordable Travel</h3>
+            <p class="mt-1 text-[10px] leading-4 text-slate-600">
+              Choose a convenient option for everyday journeys.
+            </p>
+            <p class="mt-3 text-[10px] font-bold text-green-700">
+              💚 Budget friendly
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Benefit 3 -->
+        <article class="bus-card overflow-hidden rounded-2xl bg-white shadow-sm">
+          <div class="h-28 overflow-hidden">
+            <img class="h-full w-full object-cover"
+                 src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=500&q=80"
+                 alt="City skyline" loading="lazy">
+          </div>
+
+          <div class="p-3">
+            <h3 class="text-xs font-extrabold">City Connections</h3>
+            <p class="mt-1 text-[10px] leading-4 text-slate-600">
+              Connect with important places across the city.
+            </p>
+            <p class="mt-3 text-[10px] font-bold text-green-700">
+              🏙️ Urban travel
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Benefit 4 -->
+        <article class="bus-card overflow-hidden rounded-2xl bg-white shadow-sm">
+          <div class="h-28 overflow-hidden">
+            <img class="h-full w-full object-cover"
+                 src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500&q=80"
+                 alt="Nature and mountain landscape" loading="lazy">
+          </div>
+
+          <div class="p-3">
+            <h3 class="text-xs font-extrabold">Eco Choices</h3>
+            <p class="mt-1 text-[10px] leading-4 text-slate-600">
+              Compare alternatives and make thoughtful travel choices.
+            </p>
+            <p class="mt-3 text-[10px] font-bold text-green-700">
+              🍃 Travel thoughtfully
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SMART TRAVEL -->
+<section class="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 md:grid-cols-2 md:px-12">
+
+  <div class="relative">
+    <img class="h-64 w-full rounded-[30px] object-cover shadow-md"
+         src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85"
+         alt="City skyline" loading="lazy">
+
+    <div class="absolute bottom-4 left-4 rounded-2xl bg-[#104b31]/90 px-5 py-4 text-white backdrop-blur-sm">
+      <p class="script text-2xl">Better journeys,</p>
+      <p class="text-sm font-bold">brighter futures 🌿</p>
+    </div>
+  </div>
+
+
+  <div>
+    <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-green-700">
+      Why choose EcoMove?
+    </p>
+
+    <h2 class="mt-2 text-3xl font-extrabold leading-tight text-[#17462e]">
+      The Smart &amp; Sustainable Choice
+    </h2>
+
+    <p class="mt-3 text-sm leading-6 text-slate-600">
+      Make your travel simpler. Use EcoMove to plan your journey and compare available transportation options.
+    </p>
+
+
+    <div class="mt-6 grid grid-cols-2 gap-5">
+
+      <div>
+        <span class="text-2xl">🌱</span>
+        <h3 class="mt-2 text-sm font-extrabold">Lower Impact</h3>
+        <p class="mt-1 text-xs leading-5 text-slate-600">
+          Shared transport may lower emissions per passenger.
+        </p>
+      </div>
+
+      <div>
+        <span class="text-2xl">💰</span>
+        <h3 class="mt-2 text-sm font-extrabold">Affordable Travel</h3>
+        <p class="mt-1 text-xs leading-5 text-slate-600">
+          Buses offer an accessible option for many journeys.
+        </p>
+      </div>
+
+      <div>
+        <span class="text-2xl">🗺️</span>
+        <h3 class="mt-2 text-sm font-extrabold">Plan Your Route</h3>
+        <p class="mt-1 text-xs leading-5 text-slate-600">
+          Organise your trip before leaving home.
+        </p>
+      </div>
+
+      <div>
+        <span class="text-2xl">💚</span>
+        <h3 class="mt-2 text-sm font-extrabold">Smarter Choices</h3>
+        <p class="mt-1 text-xs leading-5 text-slate-600">
+          Choose transport according to your needs.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="px-5 pb-10 md:px-12">
+
+  <div class="relative mx-auto flex max-w-7xl flex-col justify-between gap-6 overflow-hidden rounded-[28px] bg-[#063e2a] px-7 py-8 text-white sm:flex-row sm:items-center md:px-12">
+
+    <div class="relative z-10">
+
+      <p class="text-xs font-bold text-lime-300">
+        🌿 READY TO MOVE?
+      </p>
+
+      <h2 class="mt-2 text-2xl font-extrabold sm:text-3xl">
+        Plan Your Bus Journey Today
+      </h2>
+
+      <p class="mt-2 max-w-lg text-xs leading-5 text-green-100">
+        Explore your route and make a thoughtful travel choice.
+      </p>
+
+      <a href="planner.html"
+         class="mt-5 inline-flex rounded-full bg-lime-300 px-5 py-3 text-xs font-extrabold text-[#123d2b] hover:bg-white">
+        Start Planning →
+      </a>
+
+    </div>
+
+    <div class="script relative z-10 text-3xl text-lime-200 sm:text-4xl">
+      Travel Together,<br>
+      Care for the Planet 🌱
+    </div>
+
+    <div class="pointer-events-none absolute -right-10 -top-16 text-[180px] text-white/5">
+      ❧
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="rounded-t-[35px] bg-[#062d20] px-6 pb-6 pt-10 text-white md:px-12">
+
+  <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+    <!-- Brand -->
+    <div>
+      <a href="index.html" class="flex items-center gap-3">
+
+        <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+
+        <div>
+          <h2 class="text-xl font-extrabold">
+            EcoMove
+          </h2>
+          <p class="text-[9px] tracking-wide text-white/70">
+            Travel Smart. Travel Green.
+          </p>
+        </div>
+
+      </a>
+
+      <p class="mt-3 max-w-xs text-xs leading-6 text-green-100">
+        AI Powered Smart Ecofriendly Transportation Planner. Move smarter and explore responsibly.
+      </p>
+    </div>
+
+
+    <!-- Explore -->
+    <div>
+      <h3 class="text-xs font-extrabold text-lime-300">
+        Explore
+      </h3>
+
+      <div class="mt-3 space-y-2 text-xs text-green-50">
+        <p><a href="index.html" class="hover:text-lime-300">Home</a></p>
+        <p><a href="transport.html" class="hover:text-lime-300">Travel Options</a></p>
+        <p><a href="planner.html" class="hover:text-lime-300">Journey Planner</a></p>
+      </div>
+    </div>
+
+
+    <!-- Services -->
+    <div>
+      <h3 class="text-xs font-extrabold text-lime-300">
+        Services
+      </h3>
+
+      <div class="mt-3 space-y-2 text-xs text-green-50">
+        <p><a href="bus.html" class="hover:text-lime-300">Bus</a></p>
+        <p><a href="train.html" class="hover:text-lime-300">Train</a></p>
+        <p><a href="ev-charging.html" class="hover:text-lime-300">EV Charging</a></p>
+      </div>
+    </div>
+
+
+    <!-- Discover -->
+    <div>
+      <h3 class="text-xs font-extrabold text-lime-300">
+        Discover
+      </h3>
+
+      <div class="mt-3 space-y-2 text-xs text-green-50">
+        <p><a href="about.html" class="hover:text-lime-300">About EcoMove</a></p>
+        <p><a href="calculator.html" class="hover:text-lime-300">Carbon Calculator</a></p>
+        <p><a href="contact.html" class="hover:text-lime-300">Contact</a></p>
+        <p><a href="login.html" class="hover:text-lime-300">Login</a></p>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="mx-auto mt-8 max-w-7xl border-t border-white/15 pt-5 text-center text-[10px] text-green-200">
+    © 2026 EcoMove. Travel thoughtfully. Keep the planet green.
+  </div>
+
+</footer>
+
+
+<!-- MOBILE MENU SCRIPT -->
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+
+    const icon = menuBtn.querySelector("i");
+
+    if (mobileMenu.classList.contains("hidden")) {
+      icon.classList.remove("fa-xmark");
+      icon.classList.add("fa-bars");
+    } else {
+      icon.classList.remove("fa-bars");
+      icon.classList.add("fa-xmark");
+    }
+  });
+</script>
+
+</body>
+</html>

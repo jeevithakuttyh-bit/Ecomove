@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMove | Admin Users</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f4f8f4;
+    }
+
+    .sidebar {
+      width: 176px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: #06432f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+    }
+
+    .main-content {
+      margin-left: 176px;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      margin: 4px 10px;
+      border-radius: 10px;
+      color: #d5e8dc;
+      font-size: 11px;
+      transition: .2s;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      background: #15583f;
+      color: white;
+    }
+
+    .nav-link.active {
+      background: #a8ed62;
+      color: #06432f;
+      font-weight: 700;
+    }
+
+    .table-row:hover {
+      background: #f4faf5;
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        width: 150px;
+      }
+
+      .main-content {
+        margin-left: 150px;
+        padding: 16px;
+      }
+
+      .sidebar .brand-text {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="px-4 pt-7 pb-8">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+        <span class="brand-text text-lg font-extrabold">
+          Eco<span class="text-lime-300">Move</span>
+        </span>
+      </div>
+
+      <p class="text-[9px] text-green-200 mt-2 tracking-wider">
+        ADMIN PANEL
+      </p>
+    </div>
+
+    <nav class="flex-1">
+
+      <a href="/admin" class="nav-link">
+        <i class="fa-solid fa-chart-pie w-4"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="/admin-users.html" class="nav-link active">
+        <i class="fa-solid fa-users w-4"></i>
+        <span>Users</span>
+      </a>
+
+      <a href="/admin-journeys.html" class="nav-link">
+        <i class="fa-solid fa-route w-4"></i>
+        <span>Journeys</span>
+      </a>
+
+      <a href="/admin-messages.html" class="nav-link">
+        <i class="fa-solid fa-envelope w-4"></i>
+        <span>Messages</span>
+      </a>
+
+      <a href="/admin-analytics.html" class="nav-link">
+        <i class="fa-solid fa-chart-line w-4"></i>
+        <span>Analytics</span>
+      </a>
+
+      <a href="/admin-settings.html" class="nav-link">
+        <i class="fa-solid fa-gear w-4"></i>
+        <span>Settings</span>
+      </a>
+
+    </nav>
+
+    <div class="px-4 pb-5">
+
+      <button onclick="logoutAdmin()"
+        class="nav-link w-full text-left">
+        <i class="fa-solid fa-right-from-bracket w-4"></i>
+        <span>Logout</span>
+      </button>
+
+      <div class="border-t border-green-700 mt-4 pt-4">
+        <p class="text-[9px] text-green-200 leading-5">
+          Greener Tomorrow<br>Together 🌱
+        </p>
+      </div>
+
+    </div>
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+
+      <div>
+        <p class="text-xs text-gray-500 mb-1">
+          Admin Panel / Users
+        </p>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-green-950">
+          Registered Users
+        </h1>
+
+        <p class="text-xs text-gray-500 mt-2">
+          Manage and view EcoMove registered users
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 bg-white px-4 py-3 rounded-xl shadow-sm">
+        <div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center">
+          <i class="fa-solid fa-user-shield text-green-800"></i>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold text-green-950">Administrator</p>
+          <p class="text-[10px] text-gray-500">EcoMove Admin</p>
+        </div>
+      </div>
+
+    </header>
+
+
+    <!-- SUMMARY CARD -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-7">
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-green-100">
+        <div class="flex items-center justify-between">
+
+          <div>
+            <p class="text-xs text-gray-500 font-medium">
+              Total Registered Users
+            </p>
+
+            <h2 id="totalUsers"
+                class="text-3xl font-bold text-green-950 mt-3">
+              --
+            </h2>
+
+            <p class="text-[10px] text-green-700 mt-2">
+              All users registered in EcoMove
+            </p>
+          </div>
+
+          <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center">
+            <i class="fa-solid fa-users text-2xl text-green-800"></i>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-green-100">
+        <div class="flex items-center justify-between">
+
+          <div>
+            <p class="text-xs text-gray-500 font-medium">
+              User Management
+            </p>
+
+            <h2 class="text-xl font-bold text-green-950 mt-3">
+              Active Database
+            </h2>
+
+            <p class="text-[10px] text-green-700 mt-2">
+              Connected to EcoMove MySQL database
+            </p>
+          </div>
+
+          <div class="w-14 h-14 rounded-2xl bg-lime-100 flex items-center justify-center">
+            <i class="fa-solid fa-database text-2xl text-green-800"></i>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- USERS TABLE -->
+    <section class="bg-white rounded-2xl shadow-sm border border-green-100 overflow-hidden">
+
+      <div class="p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">
+
+        <div>
+          <h2 class="text-lg font-bold text-green-950">
+            All Registered Users
+          </h2>
+
+          <p class="text-xs text-gray-500 mt-1">
+            User information retrieved directly from the database
+          </p>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <i class="fa-solid fa-search absolute left-3 top-3.5 text-gray-400 text-xs"></i>
+
+          <input
+            type="text"
+            id="userSearch"
+            placeholder="Search users..."
+            class="w-full border border-gray-200 rounded-xl pl-9 pr-4 py-3 text-xs outline-none focus:border-green-600"
+          >
+        </div>
+
+      </div>
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full text-left min-w-[700px]">
+
+          <thead class="bg-green-50 text-green-900">
+            <tr>
+              <th class="p-4 text-xs font-semibold">USER ID</th>
+              <th class="p-4 text-xs font-semibold">NAME</th>
+              <th class="p-4 text-xs font-semibold">EMAIL ADDRESS</th>
+              <th class="p-4 text-xs font-semibold">MOBILE</th>
+              <th class="p-4 text-xs font-semibold">REGISTERED DATE</th>
+              <th class="p-4 text-xs font-semibold">STATUS</th>
+            </tr>
+          </thead>
+
+          <tbody id="usersTableBody" class="text-xs text-gray-700">
+
+            <tr>
+              <td colspan="6" class="p-8 text-center text-gray-500">
+                Loading registered users...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="px-5 py-4 border-t border-gray-100 flex flex-wrap justify-between gap-2">
+        <p id="tableInfo" class="text-[11px] text-gray-500">
+          Loading users...
+        </p>
+
+        <button onclick="loadUsers()"
+          class="text-xs font-semibold text-green-800 hover:text-green-950">
+          <i class="fa-solid fa-rotate-right mr-1"></i>
+          Refresh Users
+        </button>
+      </div>
+
+    </section>
+
+    <p class="text-center text-[10px] text-gray-400 mt-8">
+      © 2026 EcoMove Admin Panel. Travel Smart. Travel Green.
+    </p>
+
+  </main>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    let allUsers = [];
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[character];
+      });
+    }
+
+
+    function formatDate(value) {
+      if (!value) return "—";
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return escapeHTML(value);
+      }
+
+      return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+
+    function displayUsers(users) {
+
+      const tableBody = document.getElementById("usersTableBody");
+      const tableInfo = document.getElementById("tableInfo");
+
+      if (users.length === 0) {
+
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-8 text-center text-gray-500">
+              No matching users found.
+            </td>
+          </tr>
+        `;
+
+        tableInfo.textContent = "Showing 0 users";
+        return;
+      }
+
+      tableBody.innerHTML = users.map(user => `
+        <tr class="table-row border-b border-gray-100">
+
+          <td class="p-4 font-semibold text-green-900">
+            #${escapeHTML(user.id)}
+          </td>
+
+          <td class="p-4">
+            <div class="flex items-center gap-3">
+
+              <div class="w-9 h-9 rounded-full bg-green-100 text-green-800 flex items-center justify-center font-bold">
+                ${escapeHTML(String(user.name || "U").charAt(0).toUpperCase())}
+              </div>
+
+              <span class="font-semibold text-gray-800">
+                ${escapeHTML(user.name)}
+              </span>
+
+            </div>
+          </td>
+
+          <td class="p-4">
+            ${escapeHTML(user.email)}
+          </td>
+
+          <td class="p-4">
+            ${escapeHTML(user.mobile || "—")}
+          </td>
+
+          <td class="p-4">
+            ${formatDate(user.created_at)}
+          </td>
+
+          <td class="p-4">
+            <span class="bg-green-100 text-green-800 rounded-full px-3 py-1 text-[10px] font-semibold">
+              Registered
+            </span>
+          </td>
+
+        </tr>
+      `).join("");
+
+      tableInfo.textContent = `Showing ${users.length} user(s)`;
+    }
+
+
+    async function loadUsers() {
+
+      const tableBody = document.getElementById("usersTableBody");
+
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="6" class="p-8 text-center text-gray-500">
+            Loading registered users...
+          </td>
+        </tr>
+      `;
+
+      try {
+
+        const response = await fetch("/api/admin/users");
+
+        if (response.status === 401) {
+          window.location.href = "/admin/login";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Unable to fetch users.");
+        }
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(result.message || "Unable to load users.");
+        }
+
+        allUsers = result.users || [];
+
+        document.getElementById("totalUsers").textContent =
+          result.total ?? allUsers.length;
+
+        displayUsers(allUsers);
+
+      } catch (error) {
+
+        console.error("Admin users error:", error);
+
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-8 text-center text-red-600">
+              Unable to load users. Please refresh the page.
+            </td>
+          </tr>
+        `;
+
+        document.getElementById("tableInfo").textContent =
+          "Unable to load user information.";
+      }
+    }
+
+
+    document.getElementById("userSearch").addEventListener("input", function() {
+
+      const searchValue = this.value.toLowerCase().trim();
+
+      const filteredUsers = allUsers.filter(user => {
+
+        return [
+          user.id,
+          user.name,
+          user.email,
+          user.mobile
+        ].some(value =>
+          String(value ?? "").toLowerCase().includes(searchValue)
+        );
+
+      });
+
+      displayUsers(filteredUsers);
+    });
+
+
+    async function logoutAdmin() {
+
+      try {
+
+        const response = await fetch("/api/admin/logout", {
+          method: "POST"
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          window.location.href = result.redirect || "/admin/login";
+        } else {
+          alert("Unable to logout. Please try again.");
+        }
+
+      } catch (error) {
+        alert("Logout failed. Please try again.");
+      }
+    }
+
+
+    loadUsers();
+
+  </script>
+
+</body>
+</html>

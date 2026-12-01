@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMove | Admin Analytics</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f4f8f4;
+    }
+
+    .sidebar {
+      width: 176px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: #06432f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+    }
+
+    .main-content {
+      margin-left: 176px;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      margin: 4px 10px;
+      border-radius: 10px;
+      color: #d5e8dc;
+      font-size: 11px;
+      transition: .2s;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      background: #15583f;
+      color: white;
+    }
+
+    .nav-link.active {
+      background: #a8ed62;
+      color: #06432f;
+      font-weight: 700;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e5eee6;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.025);
+    }
+
+    .chart-container {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    @media (max-width: 700px) {
+      .sidebar { width: 150px; }
+      .main-content {
+        margin-left: 150px;
+        padding: 16px;
+      }
+      .sidebar .brand-text { font-size: 15px; }
+      .chart-container { height: 240px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="px-4 pt-7 pb-8">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+        <span class="brand-text text-lg font-extrabold">
+          Eco<span class="text-lime-300">Move</span>
+        </span>
+      </div>
+      <p class="text-[9px] text-green-200 mt-2 tracking-wider">
+        ADMIN PANEL
+      </p>
+    </div>
+
+    <nav class="flex-1">
+      <a href="/admin" class="nav-link">
+        <i class="fa-solid fa-chart-pie w-4"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="/admin-users.html" class="nav-link">
+        <i class="fa-solid fa-users w-4"></i>
+        <span>Users</span>
+      </a>
+
+      <a href="/admin-journeys.html" class="nav-link">
+        <i class="fa-solid fa-route w-4"></i>
+        <span>Journeys</span>
+      </a>
+
+      <a href="/admin-messages.html" class="nav-link">
+        <i class="fa-solid fa-envelope w-4"></i>
+        <span>Messages</span>
+      </a>
+
+      <a href="/admin-analytics.html" class="nav-link active">
+        <i class="fa-solid fa-chart-line w-4"></i>
+        <span>Analytics</span>
+      </a>
+
+      <a href="/admin-settings.html" class="nav-link">
+        <i class="fa-solid fa-gear w-4"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="px-4 pb-5">
+      <button onclick="logoutAdmin()"
+        class="nav-link w-full text-left">
+        <i class="fa-solid fa-right-from-bracket w-4"></i>
+        <span>Logout</span>
+      </button>
+
+      <div class="border-t border-green-700 mt-4 pt-4">
+        <p class="text-[9px] text-green-200 leading-5">
+          Greener Tomorrow<br>Together 🌱
+        </p>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs text-gray-500 mb-1">
+          Admin Panel / Analytics
+        </p>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-green-950">
+          Analytics Overview
+        </h1>
+
+        <p class="text-xs text-gray-500 mt-2">
+          Monitor EcoMove usage, journeys and environmental impact
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 bg-white px-4 py-3 rounded-xl shadow-sm">
+        <div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center">
+          <i class="fa-solid fa-user-shield text-green-800"></i>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-green-950">Administrator</p>
+          <p class="text-[10px] text-gray-500">EcoMove Admin</p>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- STATUS -->
+    <div id="analyticsStatus"
+      class="hidden mb-5 rounded-xl px-4 py-3 text-xs">
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-7">
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-green-100">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-xs text-gray-500">Total Users</p>
+            <h2 id="totalUsers" class="text-2xl font-bold text-green-950 mt-3">--</h2>
+            <p class="text-[10px] text-green-700 mt-2">Registered accounts</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+            <i class="fa-solid fa-users text-xl text-green-800"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-green-100">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-xs text-gray-500">Total Journeys</p>
+            <h2 id="totalJourneys" class="text-2xl font-bold text-green-950 mt-3">--</h2>
+            <p class="text-[10px] text-green-700 mt-2">Saved travel records</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-lime-100 flex items-center justify-center">
+            <i class="fa-solid fa-route text-xl text-green-800"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-green-100">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-xs text-gray-500">Total Distance</p>
+            <h2 id="totalDistance" class="text-2xl font-bold text-green-950 mt-3">--</h2>
+            <p class="text-[10px] text-green-700 mt-2">Kilometres travelled</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center">
+            <i class="fa-solid fa-road text-xl text-blue-700"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-green-100">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-xs text-gray-500">CO₂ Saved</p>
+            <h2 id="totalCo2Saved" class="text-2xl font-bold text-green-950 mt-3">--</h2>
+            <p class="text-[10px] text-green-700 mt-2">Environmental impact</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center">
+            <i class="fa-solid fa-leaf text-xl text-green-700"></i>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- CHARTS -->
+    <section class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-7">
+
+      <div class="panel">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-base font-bold text-green-950">
+              Journey Activity
+            </h2>
+            <p class="text-[10px] text-gray-500 mt-1">
+              Saved journeys grouped by month
+            </p>
+          </div>
+          <span class="text-[10px] bg-green-50 text-green-800 px-3 py-2 rounded-full">
+            <i class="fa-solid fa-chart-line mr-1"></i> Monthly
+          </span>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="journeyChart"></canvas>
+        </div>
+      </div>
+
+
+      <div class="panel">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-base font-bold text-green-950">
+              Transport Mode Usage
+            </h2>
+            <p class="text-[10px] text-gray-500 mt-1">
+              Distribution of saved transport choices
+            </p>
+          </div>
+          <span class="text-[10px] bg-green-50 text-green-800 px-3 py-2 rounded-full">
+            <i class="fa-solid fa-chart-pie mr-1"></i> By mode
+          </span>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="transportChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- IMPACT CHART -->
+    <section class="panel mb-7">
+      <div class="mb-5">
+        <h2 class="text-base font-bold text-green-950">
+          Environmental Impact
+        </h2>
+        <p class="text-[10px] text-gray-500 mt-1">
+          CO₂ savings recorded from saved journeys
+        </p>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="impactChart"></canvas>
+      </div>
+    </section>
+
+
+    <!-- JOURNEY RECORDS -->
+    <section class="panel overflow-hidden">
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-base font-bold text-green-950">
+            Recent Journey Records
+          </h2>
+          <p class="text-[10px] text-gray-500 mt-1">
+            Latest journey data from the EcoMove database
+          </p>
+        </div>
+
+        <button onclick="loadAnalytics()"
+          class="text-xs font-semibold text-green-800 hover:text-green-950">
+          <i class="fa-solid fa-rotate-right mr-1"></i>
+          Refresh Analytics
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[650px] text-left">
+          <thead class="bg-green-50 text-green-900">
+            <tr>
+              <th class="p-4 text-[10px] font-semibold">USER</th>
+              <th class="p-4 text-[10px] font-semibold">ROUTE</th>
+              <th class="p-4 text-[10px] font-semibold">MODE</th>
+              <th class="p-4 text-[10px] font-semibold">DISTANCE</th>
+              <th class="p-4 text-[10px] font-semibold">CO₂ SAVED</th>
+              <th class="p-4 text-[10px] font-semibold">DATE</th>
+            </tr>
+          </thead>
+
+          <tbody id="recentJourneysBody" class="text-xs text-gray-700">
+            <tr>
+              <td colspan="6" class="p-8 text-center text-gray-500">
+                Loading analytics...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p id="journeyTableInfo" class="text-[10px] text-gray-500 mt-4">
+        Loading journey records...
+      </p>
+
+    </section>
+
+
+    <p class="text-center text-[10px] text-gray-400 mt-8">
+      © 2026 EcoMove Admin Panel. Travel Smart. Travel Green.
+    </p>
+
+  </main>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    let journeyChartInstance = null;
+    let transportChartInstance = null;
+    let impactChartInstance = null;
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[character];
+      });
+    }
+
+    function formatNumber(value, digits = 1) {
+      return Number(value || 0).toLocaleString("en-IN", {
+        maximumFractionDigits: digits
+      });
+    }
+
+    function formatDate(value) {
+      if (!value) return "—";
+
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "—";
+
+      return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function showStatus(message, type = "error") {
+      const box = document.getElementById("analyticsStatus");
+
+      box.className = "mb-5 rounded-xl px-4 py-3 text-xs";
+
+      if (type === "success") {
+        box.classList.add("bg-green-100", "text-green-800");
+      } else {
+        box.classList.add("bg-red-100", "text-red-700");
+      }
+
+      box.textContent = message;
+      box.classList.remove("hidden");
+    }
+
+    function getLastSixMonths() {
+      const months = [];
+      const now = new Date();
+
+      for (let i = 5; i >= 0; i--) {
+        const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+
+        months.push({
+          key: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`,
+          label: date.toLocaleDateString("en-IN", { month: "short" })
+        });
+      }
+
+      return months;
+    }
+
+    function getJourneyMonth(value) {
+      if (!value) return null;
+
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return null;
+
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function renderJourneyChart(journeys) {
+      const months = getLastSixMonths();
+
+      const counts = months.map(month =>
+        journeys.filter(journey =>
+          getJourneyMonth(journey.travel_date) === month.key
+        ).length
+      );
+
+      const context = document.getElementById("journeyChart");
+
+      if (journeyChartInstance) journeyChartInstance.destroy();
+
+      journeyChartInstance = new Chart(context, {
+        type: "line",
+        data: {
+          labels: months.map(month => month.label),
+          datasets: [{
+            label: "Saved Journeys",
+            data: counts,
+            borderColor: "#16834d",
+            backgroundColor: "rgba(168, 237, 98, 0.20)",
+            fill: true,
+            tension: 0.4,
+            borderWidth: 3,
+            pointRadius: 4,
+            pointBackgroundColor: "#06432f"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { precision: 0 }
+            }
+          }
+        }
+      });
+    }
+
+    function renderTransportChart(journeys) {
+      const modes = {};
+
+      journeys.forEach(journey => {
+        const mode = String(journey.transport_mode || "Other").trim() || "Other";
+        modes[mode] = (modes[mode] || 0) + 1;
+      });
+
+      const labels = Object.keys(modes);
+      const values = Object.values(modes);
+
+      const context = document.getElementById("transportChart");
+
+      if (transportChartInstance) transportChartInstance.destroy();
+
+      transportChartInstance = new Chart(context, {
+        type: "doughnut",
+        data: {
+          labels: labels.length ? labels : ["No journey data"],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: [
+              "#06432f",
+              "#16834d",
+              "#a8ed62",
+              "#70b7a0",
+              "#9ca3af",
+              "#d4e9d8",
+              "#b6c7be"
+            ],
+            borderWidth: 2,
+            borderColor: "#ffffff"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "65%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                usePointStyle: true,
+                padding: 16,
+                font: { size: 10 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderImpactChart(journeys) {
+      const months = getLastSixMonths();
+
+      const totals = months.map(month => {
+        return journeys.reduce((sum, journey) => {
+          if (getJourneyMonth(journey.travel_date) === month.key) {
+            return sum + Number(journey.co2_saved || 0);
+          }
+          return sum;
+        }, 0);
+      });
+
+      const context = document.getElementById("impactChart");
+
+      if (impactChartInstance) impactChartInstance.destroy();
+
+      impactChartInstance = new Chart(context, {
+        type: "bar",
+        data: {
+          labels: months.map(month => month.label),
+          datasets: [{
+            label: "CO₂ Saved (kg)",
+            data: totals,
+            backgroundColor: "#a8ed62",
+            borderColor: "#16834d",
+            borderWidth: 1,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    function renderRecentJourneys(journeys) {
+      const body = document.getElementById("recentJourneysBody");
+
+      if (!journeys.length) {
+        body.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-8 text-center text-gray-500">
+              No saved journeys available yet.
+            </td>
+          </tr>
+        `;
+
+        document.getElementById("journeyTableInfo").textContent =
+          "Showing 0 journey records";
+        return;
+      }
+
+      const recent = [...journeys]
+        .sort((a, b) => new Date(b.travel_date || 0) - new Date(a.travel_date || 0))
+        .slice(0, 10);
+
+      body.innerHTML = recent.map(journey => `
+        <tr class="border-b border-gray-100 hover:bg-green-50">
+
+          <td class="p-4">
+            ${escapeHTML(journey.user_email || "—")}
+          </td>
+
+          <td class="p-4">
+            <span class="font-medium">
+              ${escapeHTML(journey.start_location || "—")}
+            </span>
+            <i class="fa-solid fa-arrow-right text-green-600 mx-1"></i>
+            <span class="font-medium">
+              ${escapeHTML(journey.destination || "—")}
+            </span>
+          </td>
+
+          <td class="p-4">
+            ${escapeHTML(journey.transport_mode || "—")}
+          </td>
+
+          <td class="p-4">
+            ${formatNumber(journey.distance_km)} km
+          </td>
+
+          <td class="p-4 text-green-700 font-semibold">
+            ${formatNumber(journey.co2_saved)} kg
+          </td>
+
+          <td class="p-4">
+            ${formatDate(journey.travel_date)}
+          </td>
+
+        </tr>
+      `).join("");
+
+      document.getElementById("journeyTableInfo").textContent =
+        `Showing ${recent.length} of ${journeys.length} saved journey(s)`;
+    }
+
+    async function loadAnalytics() {
+      const body = document.getElementById("recentJourneysBody");
+
+      body.innerHTML = `
+        <tr>
+          <td colspan="6" class="p-8 text-center text-gray-500">
+            Loading analytics...
+          </td>
+        </tr>
+      `;
+
+      try {
+        const [dashboardResponse, journeysResponse] = await Promise.all([
+          fetch("/api/admin/dashboard-data"),
+          fetch("/api/admin/journeys")
+        ]);
+
+        if (dashboardResponse.status === 401 || journeysResponse.status === 401) {
+          window.location.href = "/admin/login";
+          return;
+        }
+
+        if (!dashboardResponse.ok || !journeysResponse.ok) {
+          throw new Error("Unable to retrieve analytics data.");
+        }
+
+        const dashboard = await dashboardResponse.json();
+        const journeyResult = await journeysResponse.json();
+
+        if (!dashboard.success || !journeyResult.success) {
+          throw new Error(
+            dashboard.message || journeyResult.message || "Analytics data could not be loaded."
+          );
+        }
+
+        const stats = dashboard.stats || {};
+        const journeys = journeyResult.journeys || [];
+
+        document.getElementById("totalUsers").textContent =
+          formatNumber(stats.total_users, 0);
+
+        document.getElementById("totalJourneys").textContent =
+          formatNumber(stats.total_journeys, 0);
+
+        document.getElementById("totalDistance").textContent =
+          `${formatNumber(stats.total_distance)} km`;
+
+        document.getElementById("totalCo2Saved").textContent =
+          `${formatNumber(stats.total_co2_saved)} kg`;
+
+        renderJourneyChart(journeys);
+        renderTransportChart(journeys);
+        renderImpactChart(journeys);
+        renderRecentJourneys(journeys);
+
+        document.getElementById("analyticsStatus").classList.add("hidden");
+
+      } catch (error) {
+        console.error("Analytics error:", error);
+
+        body.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-8 text-center text-red-600">
+              Unable to load analytics. Please refresh the page.
+            </td>
+          </tr>
+        `;
+
+        document.getElementById("journeyTableInfo").textContent =
+          "Analytics data could not be loaded.";
+
+        showStatus(error.message || "Unable to load analytics.");
+      }
+    }
+
+    async function logoutAdmin() {
+      try {
+        const response = await fetch("/api/admin/logout", {
+          method: "POST"
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          window.location.href = result.redirect || "/admin/login";
+        } else {
+          alert("Unable to logout. Please try again.");
+        }
+      } catch (error) {
+        alert("Logout failed. Please try again.");
+      }
+    }
+
+    loadAnalytics();
+  </script>
+
+</body>
+</html>

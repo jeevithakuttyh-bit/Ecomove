@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMove | Travel Smart. Travel Green.</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f5fbea;
+      color: #123d2b;
+    }
+
+    .navbar {
+      position: relative;
+      z-index: 20;
+      background: #00472e;
+      border-radius: 0 0 8% 8% / 0 0 25% 25%;
+    }
+
+    .hero {
+      position: relative;
+      height: 570px;
+      overflow: hidden;
+      margin-top: -20px;
+      border-radius: 0 0 10% 10% / 0 0 13% 13%;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,45,27,.88), rgba(0,55,35,.15));
+      z-index: 1;
+    }
+
+    .journey-box {
+      border-radius: 45px;
+      box-shadow: 0 10px 35px rgba(0,60,35,.18);
+    }
+
+    .curve-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+    }
+
+    .curve-divider svg {
+      display: block;
+      width: 100%;
+      height: 95px;
+    }
+
+    .benefits {
+      position: relative;
+      background: #00472e;
+      padding: 30px 0 65px;
+      color: white;
+    }
+
+    .section {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 0;
+    }
+
+    .impact {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      color: white;
+    }
+
+    .impact-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .impact-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,65,42,.82);
+    }
+
+    .transport-card {
+      background: white;
+      border: 1px solid #dcebd7;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 16px rgba(22,90,45,.08);
+      transition: .3s ease;
+    }
+
+    .transport-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .transport-card img {
+      width: 100%;
+      height: 105px;
+      object-fit: cover;
+    }
+
+    .step-line {
+      border-right: 1px solid #d5e8d2;
+    }
+
+    .round-icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #e2f6d9;
+      color: #08703b;
+      font-size: 22px;
+      margin: auto;
+    }
+
+    .green-button {
+      background: #087c3c;
+      color: white;
+      transition: .3s;
+    }
+
+    .green-button:hover {
+      background: #005c2d;
+      transform: translateY(-2px);
+    }
+
+    /* MOBILE RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+
+      /* HERO SECTION */
+      .hero {
+        height: auto;
+        min-height: 0;
+        padding-bottom: 85px;
+        border-radius: 0 0 45px 45px;
+      }
+
+      .hero video {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-overlay {
+        background: rgba(0,50,30,.6);
+      }
+
+      /* HERO HEADING AND DESCRIPTION */
+      .hero > .absolute.top-24 {
+        position: relative;
+        top: auto;
+        left: auto;
+        padding: 70px 24px 25px;
+      }
+
+      .hero > .absolute.top-24 h2 {
+        font-size: clamp(2.2rem, 8vw, 3rem);
+        line-height: 1.18;
+      }
+
+      .hero > .absolute.top-24 > p:first-child {
+        font-size: 11px;
+        line-height: 1.8;
+        letter-spacing: 2px;
+      }
+
+      /* JOURNEY FORM */
+      #journey {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        width: 92%;
+        max-width: none;
+        margin: 0 auto;
+        padding: 16px;
+      }
+
+      .journey-box {
+        border-radius: 25px;
+      }
+
+      /* CURVE */
+      .curve-divider svg {
+        height: 65px;
+      }
+
+      /* HOW ECOMOVE WORKS */
+      .step-line {
+        border-right: none;
+        border-bottom: 1px solid #d5e8d2;
+        padding-bottom: 25px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar text-white">
+    <nav class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-3">
+        <i class="fa-solid fa-leaf text-4xl text-lime-300"></i>
+        <div>
+          <h1 class="text-2xl font-extrabold leading-none">EcoMove</h1>
+          <p class="text-[9px] tracking-wide text-white/80">
+            Travel Smart. Travel Green.
+          </p>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8 text-[12px] font-semibold">
+        <a href="index.html" class="text-lime-300 border-b-2 border-lime-300 pb-2">Home</a>
+        <a href="transport.html" class="hover:text-lime-300">Travel</a>
+        <a href="planner.html" class="hover:text-lime-300">Planner</a>
+        <a href="calculator.html" class="hover:text-lime-300">Calculator</a>
+        <a href="about.html" class="hover:text-lime-300">About</a>
+        <a href="contact.html" class="hover:text-lime-300">Contact</a>
+        <a href="dashboard.html" class="hover:text-lime-300">Dashboard</a>
+      </div>
+
+      <div id="authNavLinks" class="hidden md:flex items-center gap-3">
+  <i class="fa-solid fa-magnifying-glass mr-3"></i>
+  <a href="login.html" class="border border-white rounded-full px-5 py-2 text-xs">Login</a>
+  <a href="registration.html" class="bg-lime-300 text-green-950 rounded-full px-5 py-2 text-xs font-bold">Register</a>
+</div>
+
+      <button id="menuBtn" class="lg:hidden text-xl">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden px-6 pb-5 space-y-3 text-sm">
+      <a href="index.html" class="block">Home</a>
+      <a href="transport.html" class="block">Travel</a>
+      <a href="planner.html" class="block">Planner</a>
+      <a href="calculator.html" class="block">Calculator</a>
+      <a href="about.html" class="block">About</a>
+      <a href="contact.html" class="block">Contact</a>
+      <a href="dashboard.html" class="block">Dashboard</a>
+    </div>
+
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- KEEP YOUR VIDEO FILE AS video.mp4 -->
+    <video autoplay muted loop playsinline>
+      <source src="/images/video2.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="absolute top-24 left-10 md:left-20 z-20 text-white">
+
+      <p class="text-lime-200 text-[11px] font-medium tracking-[4px] mb-4">
+        SMART • GREEN • SIMPLE
+      </p>
+
+      <h2 class="text-5xl md:text-6xl font-medium leading-tight text-white">
+        Smarter Routes.<br>
+        <span class="text-lime-300">Every Journey <br>matters.</span>
+      </h2>
+<br>
+      <p class="mt-5 text-sm md:text-base font-normal leading-7 text-white/90">
+        Experience intelligent travel planning designed for a sustainable future.<br> make every trip meaningful with eco-friendly travel options.
+      </p>
+
+    </div>
+
+    <!-- JOURNEY FORM -->
+    <div id="journey"
+      class="absolute z-10 bottom-7 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl bg-white p-4 md:p-5 journey-box">
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+
+        <div class="flex items-center gap-3 border rounded-xl px-4 py-3">
+          <i class="fa-solid fa-location-dot text-green-700 text-xl"></i>
+          <div class="w-full">
+            <label class="text-[10px] font-bold text-green-800">From</label>
+            <input class="w-full text-xs outline-none" placeholder="Enter start location">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 border rounded-xl px-4 py-3">
+          <i class="fa-solid fa-location-dot text-rose-500 text-xl"></i>
+          <div class="w-full">
+            <label class="text-[10px] font-bold text-green-800">To</label>
+            <input class="w-full text-xs outline-none" placeholder="Enter destination">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 border rounded-xl px-4 py-3">
+          <i class="fa-solid fa-bus text-green-800 text-xl"></i>
+          <div class="w-full">
+            <label class="text-[10px] font-bold text-green-800">Transport Type</label>
+            <select class="w-full text-xs outline-none bg-white">
+              <option>Any</option>
+              <option>Electric Bus</option>
+              <option>Metro</option>
+              <option>Electric Cab</option>
+              <option>Bicycle</option>
+              <option>Walking</option>
+            </select>
+          </div>
+        </div>
+
+        <a href="planner.html" class="green-button rounded-full font-semibold text-sm flex items-center justify-center">
+          <i class="fa-solid fa-magnifying-glass mr-2"></i>
+          Plan My Journey
+          <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="curve-divider">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,55 C170,115 310,0 510,42 C730,90 850,5 1050,45 C1240,85 1350,55 1440,10 L1440,100 L0,100 Z" fill="#00472e"/>
+      </svg>
+    </div>
+
+  </section>
+
+
+  <!-- BENEFITS -->
+  <section class="benefits">
+
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-7">
+
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-green-900 border border-green-500 flex items-center justify-center text-lime-300 text-2xl">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+        <p class="text-xs font-semibold">Reduce<br>Carbon Footprint</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-green-900 border border-green-500 flex items-center justify-center text-lime-300 text-2xl">
+          <i class="fa-solid fa-route"></i>
+        </div>
+        <p class="text-xs font-semibold">Smart Route<br>Planning</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-green-900 border border-green-500 flex items-center justify-center text-lime-300 text-2xl">
+          <i class="fa-solid fa-piggy-bank"></i>
+        </div>
+        <p class="text-xs font-semibold">Save Money<br>& Time</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-green-900 border border-green-500 flex items-center justify-center text-lime-300 text-2xl">
+          <i class="fa-solid fa-seedling"></i>
+        </div>
+        <p class="text-xs font-semibold">Sustainable<br>Future</p>
+      </div>
+
+    </div>
+
+    <div class="curve-divider">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,40 C190,0 330,95 550,45 C760,0 900,80 1110,35 C1270,5 1360,30 1440,0 L1440,100 L0,100 Z" fill="#f5fbea"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- HOW ECOMOVE WORKS -->
+  <section id="works" class="section bg-[#f5fbea]">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="mb-10">
+        <span class="bg-green-100 text-green-700 text-[10px] font-bold tracking-widest px-4 py-2 rounded-full">
+          EASY STEPS
+        </span>
+
+        <h2 class="text-3xl md:text-4xl font-extrabold text-green-800 mt-5">
+          How EcoMove Works
+        </h2>
+
+        <p class="text-sm text-green-700 mt-2">
+          Just a few clicks to a greener tomorrow.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-8 items-center">
+
+        <div class="lg:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-5">
+
+          <div class="step-line text-center px-2">
+            <div class="round-icon">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="flex justify-center mt-4">
+              <span class="bg-green-700 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">1</span>
+            </div>
+            <h3 class="text-xs font-bold mt-3">Plan Your Route</h3>
+            <p class="text-[10px] text-gray-600 mt-3 leading-5">
+              Enter your start & destination locations
+            </p>
+          </div>
+
+          <div class="step-line text-center px-2">
+            <div class="round-icon">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <div class="flex justify-center mt-4">
+              <span class="bg-green-700 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">2</span>
+            </div>
+            <h3 class="text-xs font-bold mt-3">Get AI Recommendations</h3>
+            <p class="text-[10px] text-gray-600 mt-3 leading-5">
+              See the best eco-friendly options with real-time data
+            </p>
+          </div>
+
+          <div class="step-line text-center px-2">
+            <div class="round-icon">
+              <i class="fa-solid fa-bus"></i>
+            </div>
+            <div class="flex justify-center mt-4">
+              <span class="bg-green-700 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">3</span>
+            </div>
+            <h3 class="text-xs font-bold mt-3">Choose & Travel</h3>
+            <p class="text-[10px] text-gray-600 mt-3 leading-5">
+              Pick your preferred mode and start your journey
+            </p>
+          </div>
+
+          <div class="text-center px-2">
+            <div class="round-icon">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div class="flex justify-center mt-4">
+              <span class="bg-green-700 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">4</span>
+            </div>
+            <h3 class="text-xs font-bold mt-3">Track Your Impact</h3>
+            <p class="text-[10px] text-gray-600 mt-3 leading-5">
+              View your carbon savings and eco score
+            </p>
+          </div>
+
+        </div>
+
+        <div class="lg:col-span-2">
+          <img src="/images/heero1.jpg"
+            alt="Eco-friendly bus journey"
+            class="w-full h-64 object-cover rounded-[35px] rotate-2 shadow-xl"
+            onerror="this.style.background='#d8ebd0'">
+        </div>
+
+      </div>
+    </div>
+
+    <div class="curve-divider">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,50 C200,100 360,10 570,48 C780,85 950,5 1140,45 C1290,75 1370,40 1440,20 L1440,100 L0,100 Z" fill="#00472e"/>
+      </svg>
+    </div>
+
+  </section>
+
+
+  <!-- IMPACT WITH ANIMATED STATS -->
+  <section id="impact" class="impact">
+
+    <img src="/images/hero1.jpg"
+      alt="Forest and lake"
+      class="impact-bg"
+      onerror="this.style.background='#164f37'">
+
+    <div class="impact-overlay"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-16">
+
+      <span class="bg-green-700/80 px-4 py-2 rounded-full text-[10px] tracking-widest font-bold">
+        OUR IMPACT
+      </span>
+
+      <h2 class="text-3xl font-extrabold mt-5">
+        Together for a Greener Tomorrow
+      </h2>
+
+      <p class="text-sm mt-2 text-white/90">
+        Every journey counts. Be a part of the change.
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12 text-center">
+
+        <div>
+          <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+          <h3 class="counter text-3xl font-extrabold mt-2"
+              data-target="50" data-suffix="K+">0</h3>
+          <p class="text-xs">Green Journeys</p>
+        </div>
+
+        <div>
+          <i class="fa-solid fa-cloud text-3xl text-lime-300"></i>
+          <h3 class="counter text-3xl font-extrabold mt-2"
+              data-target="320" data-suffix="T">0</h3>
+          <p class="text-xs">CO₂ Saved (tons)</p>
+        </div>
+
+        <div>
+          <i class="fa-solid fa-users text-3xl text-lime-300"></i>
+          <h3 class="counter text-3xl font-extrabold mt-2"
+              data-target="120" data-suffix="+">0</h3>
+          <p class="text-xs">Active Users</p>
+        </div>
+
+        <div>
+          <i class="fa-solid fa-seedling text-3xl text-lime-300"></i>
+          <h3 class="counter text-3xl font-extrabold mt-2"
+              data-target="95" data-suffix="%">0</h3>
+          <p class="text-xs">Eco Friendly Trips</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="curve-divider">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,25 C180,90 320,20 540,55 C760,95 920,20 1130,50 C1300,75 1380,30 1440,5 L1440,100 L0,100 Z" fill="#f5fbea"/>
+      </svg>
+    </div>
+
+  </section>
+
+
+  <!-- TRANSPORT OPTIONS -->
+  <section class="section bg-[#f5fbea]">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="flex justify-between items-end mb-10">
+        <div>
+          <span class="bg-green-100 text-green-700 text-[10px] font-bold tracking-widest px-4 py-2 rounded-full">
+            POPULAR OPTIONS
+          </span>
+
+          <h2 class="text-2xl md:text-3xl font-extrabold text-green-800 mt-5">
+            Explore Eco-Friendly Transport Options
+          </h2>
+
+          <p class="text-xs text-green-700 mt-2">
+            Choose from a variety of clean and green transport options for a better tomorrow.
+          </p>
+        </div>
+
+        <a href="transport.html" class="hidden md:block text-xs font-bold text-green-700">
+          View All Options <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+
+        <!-- ONLY LINK CHANGED -->
+        <a href="transport.html" class="block">
+        <div class="transport-card">
+          <img src="images/electricbus.jpg" alt="Electric Bus">
+          <div class="p-3">
+            <h3 class="text-[11px] font-bold">Electric Bus</h3>
+            <p class="text-[9px] text-gray-500 mt-2">Clean · Affordable · Reliable</p>
+          </div>
+        </div>
+        </a>
+
+        <!-- ONLY LINK CHANGED -->
+        <a href="transport.html" class="block">
+        <div class="transport-card">
+          <img src="images/metro.jpg" alt="Metro">
+          <div class="p-3">
+            <h3 class="text-[11px] font-bold">Metro</h3>
+            <p class="text-[9px] text-gray-500 mt-2">Fast · Efficient · Eco-Friendly</p>
+          </div>
+        </div>
+        </a>
+
+        <!-- ONLY LINK CHANGED -->
+        <a href="transport.html" class="block">
+        <div class="transport-card">
+          <img src="images/electriccab.jpg" alt="Electric Cab">
+          <div class="p-3">
+            <h3 class="text-[11px] font-bold">Electric Cab</h3>
+            <p class="text-[9px] text-gray-500 mt-2">Comfortable · Zero Emission</p>
+          </div>
+        </div>
+        </a>
+
+        <!-- ONLY LINK CHANGED -->
+        <a href="transport.html" class="block">
+        <div class="transport-card">
+          <img src="images/carpool.jpg" alt="Carpool">
+          <div class="p-3">
+            <h3 class="text-[11px] font-bold">Carpool</h3>
+            <p class="text-[9px] text-gray-500 mt-2">Share · Save · Reduce</p>
+          </div>
+        </div>
+        </a>
+
+        <!-- ONLY LINK CHANGED -->
+        <a href="transport.html" class="block">
+        <div class="transport-card">
+          <img src="images/bicycle.jpg" alt="Bicycle">
+          <div class="p-3">
+            <h3 class="text-[11px] font-bold">Bicycle</h3>
+            <p class="text-[9px] text-gray-500 mt-2">Healthy · Green · Free</p>
+          </div>
+        </div>
+        </a>
+
+        <!-- ONLY LINK CHANGED -->
+        <a href="transport.html" class="block">
+        <div class="transport-card">
+          <img src="images/walking.jpg" alt="Walking">
+          <div class="p-3">
+            <h3 class="text-[11px] font-bold">Walking</h3>
+            <p class="text-[9px] text-gray-500 mt-2">Simple · Healthy · Green</p>
+          </div>
+        </div>
+        </a>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- SMART PLANNING -->
+  <section class="section bg-white">
+
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+
+      <div>
+        <img src="/images/routemap.jpg"
+          alt="Smart route map"
+          class="w-full h-72 object-cover rounded-[35px]"
+          onerror="this.style.background='#dcefd2'">
+      </div>
+
+      <div>
+        <span class="bg-green-100 text-green-700 text-[10px] font-bold tracking-widest px-4 py-2 rounded-full">
+          PLAN BETTER
+        </span>
+
+        <h2 class="text-3xl md:text-4xl font-extrabold text-green-800 mt-5">
+          Move Smarter
+        </h2>
+
+        <p class="text-sm text-gray-600 mt-3 leading-6">
+          Get real-time weather, AI recommendations and the best routes
+          across India.
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 mt-8">
+
+          <div class="text-center">
+            <i class="fa-solid fa-cloud-sun text-2xl text-green-700"></i>
+            <p class="text-[10px] font-semibold mt-2">Real-time Weather</p>
+          </div>
+
+          <div class="text-center">
+            <i class="fa-solid fa-brain text-2xl text-green-700"></i>
+            <p class="text-[10px] font-semibold mt-2">AI Recommendations</p>
+          </div>
+
+          <div class="text-center">
+            <i class="fa-solid fa-map text-2xl text-green-700"></i>
+            <p class="text-[10px] font-semibold mt-2">Live Maps & Routes</p>
+          </div>
+
+        </div>
+
+        <a href="planner.html"
+          class="inline-block green-button rounded-full px-8 py-3 text-xs font-bold mt-8">
+          Start Planning
+          <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-[#00472e] text-white pt-10 pb-5">
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-7">
+
+      <!-- BRAND -->
+      <div class="col-span-2 lg:col-span-2">
+
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-leaf text-2xl text-lime-300"></i>
+
+          <div>
+            <h2 class="text-xl font-extrabold">EcoMove</h2>
+            <p class="text-[9px]">Travel Smart. Travel Green.</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-white/70 mt-3 max-w-xs leading-5">
+          AI-powered transportation planner for a cleaner, greener
+          and healthier planet.
+        </p>
+
+        <div class="flex gap-2 mt-4">
+
+          <a href="#" class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center text-[10px] hover:bg-white/20">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+
+          <a href="#" class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center text-[10px] hover:bg-white/20">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          <a href="#" class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center text-[10px] hover:bg-white/20">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+
+          <a href="#" class="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center text-[10px] hover:bg-white/20">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- QUICK LINKS -->
+      <div>
+
+        <h3 class="font-bold text-xs mb-3 text-lime-300">
+          Quick Links
+        </h3>
+
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-2 text-[11px] text-white/70">
+
+          <a href="index.html" class="hover:text-lime-300">Home</a>
+          <a href="transport.html" class="hover:text-lime-300">Travel</a>
+          <a href="planner.html" class="hover:text-lime-300">Planner</a>
+          <a href="calculator.html" class="hover:text-lime-300">Calculator</a>
+          <a href="about.html" class="hover:text-lime-300">About</a>
+          <a href="contact.html" class="hover:text-lime-300">Contact</a>
+
+        </div>
+
+      </div>
+
+
+      <!-- TRANSPORT -->
+      <div>
+
+        <h3 class="font-bold text-xs mb-3 text-lime-300">
+          Transport
+        </h3>
+
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-x-2 gap-y-2 text-[11px] text-white/70">
+
+          <p>Electric Bus</p>
+          <p>Metro</p>
+          <p>Electric Cab</p>
+          <p>Carpool</p>
+          <p>Bicycle</p>
+          <p>Walking</p>
+
+        </div>
+
+      </div>
+
+
+      <!-- SUPPORT -->
+      <div class="col-span-2 lg:col-span-1">
+
+        <h3 class="font-bold text-xs mb-3 text-lime-300">
+          Support
+        </h3>
+
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-2 text-[11px] text-white/70">
+
+          <p>Help Center</p>
+          <p>FAQs</p>
+          <p>Privacy Policy</p>
+          <p>Terms & Conditions</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+    <div class="max-w-7xl mx-auto px-5 md:px-8 mt-8 pt-4 border-t border-white/20 flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left text-[10px] text-white/60">
+
+      <p>© 2026 EcoMove. All rights reserved.</p>
+
+      <p>A cleaner planet is a happier tomorrow 🌿</p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+
+    // Animated impact statistics
+    const counters = document.querySelectorAll(".counter");
+    const impactSection = document.querySelector("#impact");
+
+    let hasAnimated = false;
+
+    function animateCounters() {
+      if (hasAnimated) return;
+
+      hasAnimated = true;
+
+      counters.forEach(counter => {
+        const target = Number(counter.dataset.target);
+        const suffix = counter.dataset.suffix;
+
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+          const progress = Math.min(
+            (currentTime - startTime) / duration,
+            1
+          );
+
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          const currentValue = Math.floor(easeOut * target);
+
+          counter.textContent = currentValue + suffix;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target + suffix;
+          }
+        }
+
+        requestAnimationFrame(updateCounter);
+      });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          observer.disconnect();
+        }
+      });
+    }, {
+      threshold: 0.3
+    });
+
+    if (impactSection) {
+      observer.observe(impactSection);
+    }
+
+
+    async function updateEcoMoveNavbar() {
+    try {
+        const response = await fetch("/api/current-user", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (!data.logged_in || !data.user?.name) return;
+
+        const authLinks = document.getElementById("authNavLinks");
+
+        if (!authLinks) return;
+
+        authLinks.innerHTML = "";
+
+        const profileLink = document.createElement("a");
+        profileLink.href = "dashboard.html";
+        profileLink.className =
+            "flex items-center gap-2 bg-lime-300 text-green-950 rounded-full px-5 py-2 text-xs font-bold";
+
+        profileLink.innerHTML =
+            '<i class="fa-solid fa-user"></i>';
+
+        const name = document.createElement("span");
+        name.textContent = data.user.name;
+
+        profileLink.appendChild(name);
+        authLinks.appendChild(profileLink);
+
+    } catch (error) {
+        console.error("Navbar user loading error:", error);
+    }
+}
+
+updateEcoMoveNavbar();
+</script>
+
+</body>
+</html>

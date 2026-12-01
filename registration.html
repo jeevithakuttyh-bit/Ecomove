@@ -1,0 +1,1171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoMove | Registration</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body {
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body {
+    font-family:'DM Sans',sans-serif;
+    color:#06452f;
+    overflow:hidden;
+}
+
+.page {
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(90deg,rgba(240,250,239,.22) 0%,rgba(240,250,239,.10) 52%,rgba(240,250,239,.04) 100%),
+        url('images/hero1.png') center center / cover no-repeat;
+}
+
+/* HEADER */
+.header {
+    width:100%;
+    height:75px;
+    padding:0 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+    z-index:5;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+}
+
+.brand-logo {
+    font-size:42px;
+    color:#a5e900;
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.12));
+}
+
+.brand-name {
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:-1px;
+    line-height:1;
+    color:#06452f;
+}
+
+.brand-name span {
+    color:#83c91e;
+}
+
+.brand-tagline {
+    margin-top:5px;
+    font-size:11px;
+    font-weight:600;
+    font-style:italic;
+    color:#123e2b;
+}
+
+.home-btn {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 20px;
+    border-radius:40px;
+    background:rgba(255,255,255,.94);
+    color:#06452f;
+    font-size:13px;
+    font-weight:600;
+    text-decoration:none;
+    box-shadow:0 5px 18px rgba(0,50,25,.12);
+    transition:.25s;
+    white-space:nowrap;
+}
+
+.home-btn:hover {
+    background:#075234;
+    color:white;
+    transform:translateY(-2px);
+}
+
+/* MAIN LAYOUT */
+.main {
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:1600px;
+    height:calc(100vh - 75px);
+    height:calc(100dvh - 75px);
+    margin:auto;
+    padding:0 8% 48px;
+
+    display:grid;
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto;
+    align-content:center;
+    justify-items:center;
+    gap:15px;
+}
+
+/* WELCOME SECTION */
+.welcome {
+    width:100%;
+    max-width:850px;
+    padding:0;
+    margin:0 auto;
+    text-align:center;
+}
+
+.welcome h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(40px,4.5vw,58px);
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-2px;
+    color:#06452f;
+    margin-bottom:9px;
+}
+
+.welcome h1 span {
+    color:#70b92d;
+}
+
+.green-line {
+    width:145px;
+    height:5px;
+    border-radius:20px;
+    background:linear-gradient(90deg,#69b92c,#b1e85c);
+    margin:0 auto 10px;
+}
+
+.script {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(29px,3vw,39px);
+    font-weight:600;
+    line-height:1.2;
+    color:#06452f;
+    margin-bottom:10px;
+    white-space:normal;
+    text-align:center;
+}
+
+.benefits {
+    width:100%;
+    max-width:610px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    align-items:center;
+}
+
+.benefit {
+    text-align:center;
+    padding:0 12px;
+}
+
+.benefit:not(:last-child) {
+    border-right:2px solid rgba(0,65,40,.45);
+}
+
+.benefit-icon {
+    width:58px;
+    height:58px;
+    margin:0 auto 5px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:rgba(240,255,224,.94);
+    border:1px solid rgba(255,255,255,.95);
+    color:#075b37;
+    font-size:23px;
+    box-shadow:0 5px 18px rgba(0,65,35,.12);
+}
+
+.benefit p {
+    font-size:12px;
+    font-weight:700;
+    line-height:1.4;
+    color:#06452f;
+}
+
+/* REGISTRATION CARD */
+.signup-card {
+    width:100%;
+    max-width:490px;
+    margin:0 auto;
+    padding:26px 29px 21px;
+    position:relative;
+    border:2px solid rgba(255,255,255,.88);
+    border-radius:37px;
+    background:rgba(247,255,247,.90);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 18px 55px rgba(0,50,25,.19);
+}
+
+.card-icon {
+    width:68px;
+    height:68px;
+    margin:-59px auto 8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    border:6px solid rgba(255,255,255,.9);
+    background:linear-gradient(145deg,#087b43,#00472e);
+    color:white;
+    font-size:28px;
+    box-shadow:0 8px 22px rgba(0,65,35,.2);
+}
+
+.signup-card h2 {
+    font-family:'Playfair Display',serif;
+    font-size:34px;
+    font-weight:700;
+    text-align:center;
+    color:#06452f;
+    margin-bottom:3px;
+}
+
+.subtitle {
+    width:100%;
+    text-align:center;
+    font-size:13px;
+    font-weight:600;
+    color:#315744;
+    margin-bottom:14px;
+}
+
+/* FORM INPUTS */
+.form-input {
+    width:100%;
+    height:43px;
+    border:1px solid #d7e9dc;
+    border-radius:45px;
+    padding:0 17px 0 48px;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;
+    outline:none;
+    color:#244a36;
+    background:rgba(255,255,255,.98);
+    box-shadow:0 4px 13px rgba(0,65,35,.06);
+    transition:.2s;
+}
+
+.form-input:focus {
+    border-color:#83ca45;
+    box-shadow:0 0 0 4px rgba(139,213,45,.13);
+}
+
+.form-input::placeholder {
+    color:#858f89;
+}
+
+.input-wrap {
+    position:relative;
+    margin-bottom:9px;
+}
+
+.input-icon {
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#075638;
+    font-size:16px;
+    z-index:1;
+}
+
+.signup-button {
+    width:100%;
+    height:47px;
+    border:0;
+    border-radius:45px;
+    margin-top:3px;
+    background:linear-gradient(105deg,#00472e 0%,#078343 65%,#70b92d 130%);
+    color:white;
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 7px 18px rgba(0,70,35,.17);
+    transition:.25s;
+}
+
+.signup-button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 10px 23px rgba(0,70,35,.23);
+}
+
+.signup-button:disabled {
+    opacity:.7;
+    cursor:wait;
+    transform:none;
+}
+
+#formMessage {
+    min-height:16px;
+    text-align:center;
+    font-size:11px;
+    margin-top:7px;
+}
+
+.login-text {
+    text-align:center;
+    margin-top:10px;
+    color:#315744;
+    font-size:12px;
+    font-weight:600;
+}
+
+.login-link {
+    color:#08743d;
+    font-weight:700;
+    text-decoration:none;
+    margin-left:5px;
+}
+
+.login-link:hover {
+    text-decoration:underline;
+}
+
+/* BOTTOM WAVES */
+.waves {
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:43px;
+    z-index:3;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.wave {
+    position:absolute;
+    width:110%;
+    height:75px;
+    left:-5%;
+    border-radius:50% 50% 0 0;
+}
+
+.wave-light {
+    background:#a5e900;
+    bottom:-45px;
+    transform:rotate(-2deg);
+}
+
+.wave-green {
+    background:#16864a;
+    bottom:-60px;
+    transform:rotate(2deg);
+}
+
+.wave-dark {
+    background:#00502f;
+    bottom:-73px;
+    transform:rotate(-1deg);
+}
+
+/* DESKTOP: MOVE ONLY REGISTRATION CARD TO RIGHT */
+@media (min-width:851px) {
+    .signup-card {
+        margin-left:auto;
+        margin-right:0;
+    }
+}
+
+/* SHORT DESKTOP HEIGHTS */
+@media (min-width:851px) and (max-height:760px) {
+    .header {
+        height:62px;
+    }
+
+    .main {
+        height:calc(100dvh - 62px);
+        padding:0 7% 28px;
+        gap:9px;
+    }
+
+    .welcome h1 {
+        font-size:38px;
+        margin-bottom:5px;
+    }
+
+    .green-line {
+        width:125px;
+        height:4px;
+        margin-bottom:6px;
+    }
+
+    .script {
+        font-size:29px;
+        margin-bottom:6px;
+    }
+
+    .benefit-icon {
+        width:43px;
+        height:43px;
+        font-size:19px;
+        margin-bottom:3px;
+    }
+
+    .benefit p {
+        font-size:10px;
+    }
+
+    .signup-card {
+        padding:17px 25px 12px;
+    }
+
+    .card-icon {
+        width:48px;
+        height:48px;
+        margin-top:-41px;
+        font-size:20px;
+    }
+
+    .signup-card h2 {
+        font-size:27px;
+    }
+
+    .subtitle {
+        margin-bottom:7px;
+        font-size:11px;
+    }
+
+    .form-input {
+        height:34px;
+    }
+
+    .input-wrap {
+        margin-bottom:5px;
+    }
+
+    .signup-button {
+        height:36px;
+        font-size:14px;
+    }
+
+    #formMessage {
+        margin-top:3px;
+        min-height:12px;
+    }
+
+    .login-text {
+        margin-top:5px;
+    }
+}
+
+/* TABLET */
+@media (max-width:850px) {
+    .header {
+        height:55px;
+        padding:0 5%;
+    }
+
+    .brand {
+        gap:8px;
+    }
+
+    .brand-logo {
+        font-size:30px;
+    }
+
+    .brand-name {
+        font-size:23px;
+    }
+
+    .brand-tagline {
+        font-size:9px;
+        margin-top:3px;
+    }
+
+    .home-btn {
+        padding:8px 13px;
+        font-size:11px;
+        gap:7px;
+    }
+
+    .main {
+        height:calc(100dvh - 55px);
+        min-height:0;
+        grid-template-columns:1fr;
+        grid-template-rows:auto auto;
+        align-content:center;
+        justify-items:center;
+        gap:clamp(10px,2.5vh,22px);
+        padding:5px 18px 35px;
+    }
+
+    .welcome {
+        max-width:540px;
+        margin:0 auto;
+        text-align:center;
+    }
+
+    .welcome h1 {
+        font-size:clamp(27px,5vw,39px);
+        margin-bottom:4px;
+        letter-spacing:-1px;
+    }
+
+    .green-line {
+        width:105px;
+        height:4px;
+        margin:0 auto 5px;
+    }
+
+    .script {
+        font-size:clamp(22px,3.5vw,30px);
+        line-height:1.05;
+        margin-bottom:7px;
+        white-space:normal;
+    }
+
+    .benefits {
+        max-width:440px;
+        margin:auto;
+    }
+
+    .benefit {
+        padding:0 7px;
+    }
+
+    .benefit-icon {
+        width:43px;
+        height:43px;
+        font-size:18px;
+        margin-bottom:4px;
+    }
+
+    .benefit p {
+        font-size:10px;
+        line-height:1.2;
+    }
+
+    .signup-card {
+        width:100%;
+        max-width:440px;
+        padding:17px 24px 12px;
+        border-radius:29px;
+        margin:0 auto;
+    }
+
+    .card-icon {
+        width:48px;
+        height:48px;
+        margin:-40px auto 4px;
+        border-width:4px;
+        font-size:19px;
+    }
+
+    .signup-card h2 {
+        font-size:25px;
+        margin-bottom:1px;
+    }
+
+    .subtitle {
+        font-size:11px;
+        margin-bottom:8px;
+    }
+
+    .form-input {
+        height:35px;
+        font-size:12px;
+        padding-left:42px;
+    }
+
+    .input-icon {
+        left:16px;
+        font-size:14px;
+    }
+
+    .input-wrap {
+        margin-bottom:5px;
+    }
+
+    #formMessage {
+        min-height:13px;
+        font-size:10px;
+        margin-top:3px;
+    }
+
+    .signup-button {
+        height:37px;
+        font-size:14px;
+        margin-top:2px;
+    }
+
+    .login-text {
+        margin-top:6px;
+        font-size:11px;
+    }
+
+    .waves {
+        height:25px;
+    }
+}
+
+/* MOBILE */
+@media (max-width:480px) {
+    .header {
+        height:51px;
+        padding:0 13px;
+    }
+
+    .brand {
+        gap:6px;
+    }
+
+    .brand-logo {
+        font-size:26px;
+    }
+
+    .brand-name {
+        font-size:20px;
+    }
+
+    .brand-tagline {
+        font-size:8px;
+        margin-top:2px;
+    }
+
+    .home-btn {
+        padding:7px 10px;
+        gap:5px;
+        font-size:10px;
+    }
+
+    .main {
+        height:calc(100dvh - 51px);
+        padding:4px 13px 28px;
+        gap:clamp(7px,1.5vh,13px);
+    }
+
+    .welcome h1 {
+        font-size:clamp(25px,7vw,34px);
+        margin-bottom:3px;
+    }
+
+    .green-line {
+        width:85px;
+        height:3px;
+        margin-bottom:4px;
+    }
+
+    .script {
+        font-size:clamp(21px,6vw,27px);
+        line-height:1;
+        margin-bottom:6px;
+    }
+
+    .benefits {
+        max-width:350px;
+    }
+
+    .benefit {
+        padding:0 4px;
+    }
+
+    .benefit-icon {
+        width:38px;
+        height:38px;
+        font-size:16px;
+        margin-bottom:3px;
+    }
+
+    .benefit p {
+        font-size:9px;
+        line-height:1.15;
+    }
+
+    .signup-card {
+        max-width:390px;
+        padding:15px 17px 10px;
+        border-radius:25px;
+    }
+
+    .card-icon {
+        width:43px;
+        height:43px;
+        margin-top:-36px;
+        margin-bottom:3px;
+        font-size:17px;
+    }
+
+    .signup-card h2 {
+        font-size:24px;
+    }
+
+    .subtitle {
+        font-size:10px;
+        margin-bottom:7px;
+    }
+
+    .form-input {
+        height:34px;
+        font-size:12px;
+        padding-left:40px;
+    }
+
+    .input-icon {
+        left:15px;
+        font-size:13px;
+    }
+
+    .input-wrap {
+        margin-bottom:5px;
+    }
+
+    #formMessage {
+        min-height:12px;
+        font-size:9px;
+        margin-top:3px;
+    }
+
+    .signup-button {
+        height:36px;
+        font-size:13px;
+    }
+
+    .login-text {
+        font-size:10px;
+        margin-top:5px;
+    }
+
+    .waves {
+        height:20px;
+    }
+}
+
+/* VERY SMALL MOBILE SCREENS */
+@media (max-width:360px) {
+    .header {
+        height:45px;
+        padding:0 10px;
+    }
+
+    .brand-logo {
+        font-size:23px;
+    }
+
+    .brand-name {
+        font-size:18px;
+    }
+
+    .brand-tagline {
+        font-size:7px;
+    }
+
+    .home-btn {
+        padding:6px 8px;
+        font-size:9px;
+    }
+
+    .main {
+        height:calc(100dvh - 45px);
+        padding:3px 10px 23px;
+        gap:6px;
+    }
+
+    .welcome h1 {
+        font-size:27px;
+    }
+
+    .script {
+        font-size:22px;
+    }
+
+    .benefit-icon {
+        width:34px;
+        height:34px;
+        font-size:14px;
+    }
+
+    .benefit p {
+        font-size:8px;
+    }
+
+    .signup-card {
+        padding:12px 13px 8px;
+        border-radius:22px;
+    }
+
+    .card-icon {
+        width:39px;
+        height:39px;
+        margin-top:-32px;
+        font-size:15px;
+    }
+
+    .signup-card h2 {
+        font-size:21px;
+    }
+
+    .subtitle {
+        font-size:9px;
+        margin-bottom:5px;
+    }
+
+    .form-input {
+        height:31px;
+        font-size:11px;
+    }
+
+    .input-wrap {
+        margin-bottom:4px;
+    }
+
+    .signup-button {
+        height:33px;
+        font-size:12px;
+    }
+
+    .login-text {
+        font-size:9px;
+        margin-top:4px;
+    }
+}
+
+/* SHORT SCREEN HEIGHTS */
+@media (max-height:650px) {
+    .header {
+        height:43px;
+    }
+
+    .main {
+        height:calc(100dvh - 43px);
+        padding-top:2px;
+        padding-bottom:21px;
+        gap:5px;
+    }
+
+    .welcome h1 {
+        font-size:clamp(23px,4vw,31px);
+        margin-bottom:2px;
+    }
+
+    .green-line {
+        height:3px;
+        margin-bottom:3px;
+    }
+
+    .script {
+        font-size:clamp(19px,3vw,25px);
+        margin-bottom:4px;
+    }
+
+    .benefit-icon {
+        width:32px;
+        height:32px;
+        font-size:14px;
+        margin-bottom:2px;
+    }
+
+    .benefit p {
+        font-size:8px;
+        line-height:1.1;
+    }
+
+    .signup-card {
+        padding-top:11px;
+        padding-bottom:7px;
+    }
+
+    .card-icon {
+        width:36px;
+        height:36px;
+        margin-top:-29px;
+        margin-bottom:2px;
+        font-size:14px;
+    }
+
+    .signup-card h2 {
+        font-size:21px;
+    }
+
+    .subtitle {
+        font-size:9px;
+        margin-bottom:4px;
+    }
+
+    .form-input {
+        height:29px;
+        font-size:11px;
+    }
+
+    .input-wrap {
+        margin-bottom:3px;
+    }
+
+    #formMessage {
+        min-height:10px;
+        margin-top:2px;
+        font-size:9px;
+    }
+
+    .signup-button {
+        height:31px;
+        font-size:12px;
+    }
+
+    .login-text {
+        margin-top:3px;
+        font-size:9px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="brand">
+            <i class="fa-solid fa-leaf brand-logo"></i>
+            <div>
+                <div class="brand-name">Eco<span>Move</span></div>
+                <div class="brand-tagline">Travel Smart. Travel Green.</div>
+            </div>
+        </a>
+
+        <a href="login.html" class="home-btn" id="headerLoginLink">
+            <i class="fa-solid fa-user"></i>
+            Login
+        </a>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+            <h1>Welcome to <span>EcoMove</span></h1>
+            <div class="green-line"></div>
+            <p class="script">Your journey towards a sustainable future starts here.</p>
+
+            <div class="benefits">
+                <div class="benefit">
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <p>Eco-Friendly Travel</p>
+                </div>
+
+                <div class="benefit">
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <p>Smart Route Planning</p>
+                </div>
+
+                <div class="benefit">
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p>Community Engagement</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRATION CARD -->
+        <section class="signup-card">
+            <div class="card-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <h2>Registration</h2>
+            <p class="subtitle">Join EcoMove for a greener tomorrow</p>
+
+            <form id="signupForm">
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="name" name="name" class="form-input"
+                           placeholder="Full Name" autocomplete="name" required maxlength="100">
+                </div>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email" class="form-input"
+                           placeholder="Email Address" autocomplete="email" required>
+                </div>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-phone input-icon"></i>
+                    <input type="tel" id="mobile" name="mobile" class="form-input"
+                           placeholder="Mobile Number" autocomplete="tel"
+                           pattern="[0-9]{10}" maxlength="10" minlength="10"
+                           title="Please enter a valid 10-digit mobile number" required>
+                </div>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" class="form-input"
+                           placeholder="Password" autocomplete="new-password" minlength="8" required>
+                </div>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input"
+                           placeholder="Confirm Password" autocomplete="new-password" minlength="8" required>
+                </div>
+
+                <p id="formMessage" aria-live="polite"></p>
+
+                <button type="submit" class="signup-button">
+                    <i class="fa-solid fa-user-plus"></i>
+                    &nbsp; Register
+                </button>
+
+            </form>
+
+            <p class="login-text">
+                Already registered?
+                <a href="login.html" class="login-link" id="loginHereLink">Login here</a>
+            </p>
+        </section>
+
+    </main>
+
+    <!-- BOTTOM WAVES -->
+    <div class="waves">
+        <div class="wave wave-light"></div>
+        <div class="wave wave-green"></div>
+        <div class="wave wave-dark"></div>
+    </div>
+
+</div>
+
+<script>
+// PRESERVE THE ORIGINAL PAGE WHEN MOVING BETWEEN REGISTER AND LOGIN
+document.addEventListener("DOMContentLoaded", function () {
+
+    const registrationParams = new URLSearchParams(window.location.search);
+    const nextPage = registrationParams.get("next");
+
+    const validNextPage =
+        nextPage &&
+        nextPage.startsWith("/") &&
+        !nextPage.startsWith("//");
+
+    if (validNextPage) {
+        const loginUrl = "/login.html?next=" + encodeURIComponent(nextPage);
+
+        document.getElementById("headerLoginLink").href = loginUrl;
+        document.getElementById("loginHereLink").href = loginUrl;
+    }
+
+    // REGISTRATION FORM
+    const form = document.getElementById("signupForm");
+    const message = document.getElementById("formMessage");
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const mobile = document.getElementById("mobile").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        message.textContent = "";
+        message.style.color = "";
+
+        if (!name || !email || !mobile || !password || !confirmPassword) {
+            message.textContent = "Please fill in all fields.";
+            message.style.color = "red";
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            message.textContent = "Passwords do not match!";
+            message.style.color = "red";
+            return;
+        }
+
+        if (password.length < 8) {
+            message.textContent = "Password must contain at least 8 characters.";
+            message.style.color = "red";
+            return;
+        }
+
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.innerHTML = "Creating Account...";
+
+        try {
+            const response = await fetch("/api/signup", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    mobile: mobile,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+
+                message.style.color = "green";
+                message.textContent = "Registration successful! Redirecting...";
+
+                const destination =
+                    validNextPage ? nextPage : "/dashboard";
+
+                window.location.href = destination;
+
+                return;
+
+            } else {
+                message.style.color = "red";
+                message.textContent =
+                    result.message || "Registration failed. Please try again.";
+            }
+
+        } catch (error) {
+            message.textContent =
+                "Unable to connect to Flask. Please check your server.";
+            message.style.color = "red";
+
+        } finally {
+            button.disabled = false;
+            button.innerHTML =
+                '<i class="fa-solid fa-user-plus"></i> &nbsp; Register';
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

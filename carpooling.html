@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carpooling | EcoMove</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4fbf6;color:#06452f;font-family:'DM Sans',sans-serif}
+.hand{font-family:'Caveat',cursive}
+.green{background:#003d2b}
+.lime{background:#b9f477}
+
+/* HOMEPAGE NAVBAR */
+.navbar{
+ position:relative;
+ z-index:20;
+ background:#00472e;
+ border-radius:0 0 8% 8% / 0 0 25% 25%;
+}
+
+.hero{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ border-radius:0 0 34px 34px;
+ min-height:360px;
+}
+
+.hero-image{
+ position:absolute;
+ inset:0 0 0 34%;
+ z-index:-2;
+ background:url('/images/carpooling.jpg') center/cover;
+}
+
+.hero-overlay{
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background:linear-gradient(to right,#003d2b 0%,#003d2b 45%,rgba(0,61,43,.96) 50%,rgba(0,61,43,.65) 57%,transparent 68%);
+}
+
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #003d2b18}
+.card img{transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+.routes-bg{background:#def4e5;border-radius:50% 50% 0 0/4% 4% 0 0}
+
+/* TABLET RESPONSIVENESS */
+@media(min-width:768px) and (max-width:1023px){
+ .hero{min-height:390px}
+ .hero-image{inset:0 0 0 30%}
+ .hero-overlay{
+  background:linear-gradient(to right,#003d2b 0%,#003d2b 40%,rgba(0,61,43,.9) 53%,rgba(0,61,43,.45) 75%,transparent 100%);
+ }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media(max-width:767px){
+
+ .navbar{
+  border-radius:0 0 25px 25px;
+ }
+
+ .hero{
+  min-height:480px;
+ }
+
+ .hero-image{
+  inset:53% 0 0;
+  background-position:center;
+ }
+
+ .hero-overlay{
+  background:linear-gradient(
+   to bottom,
+   #003d2b 0%,
+   #003d2b 46%,
+   rgba(0,61,43,.85) 55%,
+   rgba(0,61,43,.15) 78%,
+   transparent 100%
+  );
+ }
+
+ .hero > .mx-auto{
+  min-height:0 !important;
+  padding-top:25px !important;
+  padding-bottom:20px !important;
+ }
+
+ .hero > .mx-auto > div{
+  max-width:100%;
+ }
+
+ .hero h1{
+  font-size:36px;
+ }
+
+ .hero > span{
+  font-size:48px;
+ }
+
+ .routes-bg{
+  border-radius:28px 28px 0 0;
+ }
+
+ /* Footer mobile layout */
+ footer > div:first-child{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:
+   "brand brand"
+   "explore quick"
+   "follow follow";
+ }
+
+ footer > div:first-child > div:nth-child(1){grid-area:brand}
+ footer > div:first-child > div:nth-child(2){grid-area:explore}
+ footer > div:first-child > div:nth-child(3){grid-area:quick}
+ footer > div:first-child > div:nth-child(4){grid-area:follow}
+}
+
+/* SMALL MOBILE SCREENS */
+@media(max-width:420px){
+
+ .hero{
+  min-height:470px;
+ }
+
+ .hero h1{
+  font-size:32px;
+ }
+
+ .hero > .mx-auto{
+  padding-left:20px !important;
+  padding-right:20px !important;
+ }
+
+ .hero-image{
+  inset:55% 0 0;
+ }
+
+ .hero-overlay{
+  background:linear-gradient(
+   to bottom,
+   #003d2b 0%,
+   #003d2b 48%,
+   rgba(0,61,43,.8) 61%,
+   rgba(0,61,43,.12) 85%,
+   transparent 100%
+  );
+ }
+
+ section{
+  scroll-margin-top:15px;
+ }
+
+}
+
+/* EXTRA SMALL MOBILE */
+@media(max-width:359px){
+
+ .hero h1{
+  font-size:29px;
+ }
+
+ .hero > .mx-auto > div > div:last-child{
+  gap:8px;
+ }
+
+ footer > div:first-child{
+  grid-template-columns:1fr;
+  grid-template-areas:
+   "brand"
+   "explore"
+   "quick"
+   "follow";
+ }
+
+ .hero > span{
+  font-size:40px;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar text-white">
+ <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+
+  <!-- EcoMove Logo -->
+  <a href="index.html" class="flex items-center gap-3">
+   <i class="fa-solid fa-leaf text-4xl text-lime-300"></i>
+   <div>
+    <h1 class="text-2xl font-extrabold leading-none">EcoMove</h1>
+    <p class="text-[9px] tracking-wide text-white/80">
+     Travel Smart. Travel Green.
+    </p>
+   </div>
+  </a>
+
+  <!-- Desktop Navigation -->
+  <div class="hidden items-center gap-8 text-[12px] font-semibold lg:flex">
+   <a href="index.html" class="hover:text-lime-300">Home</a>
+   <a href="planner.html" class="hover:text-lime-300">Planner</a>
+   <a href="transport.html" class="border-b-2 border-lime-300 pb-2 text-lime-300">Travel</a>
+   <a href="calculator.html" class="hover:text-lime-300">Calculator</a>
+   <a href="about.html" class="hover:text-lime-300">About</a>
+   <a href="contact.html" class="hover:text-lime-300">Contact</a>
+  </div>
+
+  <!-- Login / Signup -->
+  <div class="hidden items-center gap-3 md:flex">
+   <i class="fa-solid fa-user text-sm"></i>
+
+   <a href="login.html"
+      class="rounded-full border border-white px-5 py-2 text-xs hover:bg-white hover:text-green-900">
+    Login
+   </a>
+
+   <a href="signup.html"
+      class="rounded-full bg-lime-300 px-5 py-2 text-xs font-bold text-green-950 hover:bg-white">
+    Sign Up
+   </a>
+  </div>
+
+  <!-- Mobile Menu Button -->
+  <button id="menuBtn" class="text-xl lg:hidden" aria-label="Open menu">
+   <i class="fa-solid fa-bars"></i>
+  </button>
+
+ </nav>
+
+ <!-- Mobile Navigation -->
+ <div id="mobileMenu" class="hidden space-y-3 px-6 pb-5 text-sm">
+  <a href="index.html" class="block">Home</a>
+  <a href="planner.html" class="block">Planner</a>
+  <a href="transport.html" class="block text-lime-300">Travel</a>
+  <a href="calculator.html" class="block">Calculator</a>
+  <a href="about.html" class="block">About</a>
+  <a href="contact.html" class="block">Contact</a>
+  <a href="login.html" class="block">Login</a>
+  <a href="signup.html" class="block">Sign Up</a>
+ </div>
+</header>
+
+
+<!-- HERO -->
+<header class="hero">
+ <div class="hero-image"></div>
+ <div class="hero-overlay"></div>
+
+ <div class="mx-auto flex min-h-[360px] max-w-6xl items-center px-6 py-8 md:px-10">
+  <div class="max-w-[390px] text-white">
+
+   <span class="inline-block rounded-full bg-green-800 px-3 py-1.5 text-[9px] font-extrabold uppercase">
+    🚗 Shared Rides
+   </span>
+
+   <h1 class="mt-3 text-4xl font-extrabold leading-[1.04] tracking-tight md:text-[43px]">
+    Share the Ride.<br>
+    <span class="text-[#b9f477]">Share the Change.</span><br>
+    Go Green.
+   </h1>
+
+   <p class="mt-3 max-w-[315px] text-[11px] leading-[1.6] text-green-50">
+    Travel together, share journey costs and help reduce the number of cars on the road with smarter shared journeys.
+   </p>
+
+   <div class="mt-4 flex flex-wrap gap-5 text-[9px] font-bold">
+    <div class="flex items-center gap-2">
+     <span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">🌿</span>
+     <span>Lower<br>Impact</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+     <span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">👥</span>
+     <span>Shared<br>Journeys</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+     <span class="lime flex h-8 w-8 items-center justify-center rounded-full text-base text-green-950">💚</span>
+     <span>Share<br>Costs</span>
+    </div>
+   </div>
+
+   <div class="mt-5 flex flex-wrap gap-3">
+    <a href="planner.html" class="lime rounded-full px-5 py-3 text-[10px] font-extrabold text-green-950">
+     Plan Your Journey →
+    </a>
+
+    <a href="#ride-options" class="rounded-full border border-white/70 px-5 py-3 text-[10px] font-bold text-white">
+     Explore Rides
+    </a>
+   </div>
+  </div>
+ </div>
+
+ <span class="absolute bottom-0 right-4 text-6xl text-lime-300"></span>
+</header>
+
+
+<!-- POPULAR DESTINATIONS -->
+<section id="destinations" class="px-5 py-8 md:px-10">
+ <div class="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[235px_1fr]">
+
+  <div>
+   <p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Popular Destinations</p>
+   <h2 class="mt-1.5 text-2xl font-extrabold leading-tight">Explore Places Together</h2>
+   <p class="hand text-3xl leading-8 text-green-700">one shared journey</p>
+
+   <p class="mt-2 max-w-[220px] text-[10px] leading-5 text-slate-600">
+    Discover popular destinations and plan a journey with friends, classmates or fellow commuters.
+   </p>
+
+   <a href="planner.html" class="green mt-3 inline-block rounded-full px-4 py-2.5 text-[9px] font-bold text-white">
+    Explore Destinations →
+   </a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+   <article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+    <img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=500&q=85" alt="Bengaluru city" loading="lazy">
+    <div class="p-2.5">
+     <h3 class="text-[10px] font-extrabold">Bengaluru</h3>
+     <p class="mt-1 text-[9px] text-slate-500">Garden City</p>
+     <p class="mt-1 text-[8px]">📍 Karnataka</p>
+     <a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Plan Trip →</a>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+    <img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=500&q=85" alt="Delhi city" loading="lazy">
+    <div class="p-2.5">
+     <h3 class="text-[10px] font-extrabold">New Delhi</h3>
+     <p class="mt-1 text-[9px] text-slate-500">Capital City</p>
+     <p class="mt-1 text-[8px]">📍 Delhi</p>
+     <a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Plan Trip →</a>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+    <img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=500&q=85" alt="Mumbai city" loading="lazy">
+    <div class="p-2.5">
+     <h3 class="text-[10px] font-extrabold">Mumbai</h3>
+     <p class="mt-1 text-[9px] text-slate-500">City of Dreams</p>
+     <p class="mt-1 text-[8px]">📍 Maharashtra</p>
+     <a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Plan Trip →</a>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white shadow-sm">
+    <img class="h-[92px] w-full object-cover" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=85" alt="Hyderabad city" loading="lazy">
+    <div class="p-2.5">
+     <h3 class="text-[10px] font-extrabold">Hyderabad</h3>
+     <p class="mt-1 text-[9px] text-slate-500">City of Pearls</p>
+     <p class="mt-1 text-[8px]">📍 Telangana</p>
+     <a href="planner.html" class="mt-2 block text-[9px] font-bold text-green-700">Plan Trip →</a>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+
+<!-- CARPOOLING OPTIONS -->
+<section id="ride-options" class="routes-bg px-5 py-10 md:px-10">
+ <div class="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[235px_1fr]">
+
+  <div>
+   <p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Choose Your Ride</p>
+   <h2 class="mt-1.5 text-2xl font-extrabold leading-tight">Shared Ride Options</h2>
+
+   <p class="mt-2 max-w-[220px] text-[10px] leading-5 text-slate-600">
+    Explore different ways to share a journey and make everyday travel more efficient.
+   </p>
+
+   <a href="planner.html" class="green mt-3 inline-block rounded-full px-4 py-2.5 text-[9px] font-bold text-white">
+    Plan a Journey →
+   </a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+   <article class="card overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+    <img class="h-[95px] w-full rounded-lg object-cover" src="/images/carpooling.jpg" alt="Car for shared city travel" loading="lazy">
+    <div class="px-1 pb-1 pt-2">
+     <h3 class="text-[10px] font-extrabold">Daily Commute</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-500">Share regular trips to work or college.</p>
+     <p class="mt-2 text-[8px] font-bold text-green-700">👥 Shared ride</p>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+    <img class="h-[95px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=85" alt="Car for an intercity journey" loading="lazy">
+    <div class="px-1 pb-1 pt-2">
+     <h3 class="text-[10px] font-extrabold">Intercity Ride</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-500">Travel to another city together.</p>
+     <p class="mt-2 text-[8px] font-bold text-green-700">🛣️ Shared trip</p>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+    <img class="h-[95px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=500&q=85" alt="People travelling by car" loading="lazy">
+    <div class="px-1 pb-1 pt-2">
+     <h3 class="text-[10px] font-extrabold">Friends &amp; Groups</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-500">Travel together for events and outings.</p>
+     <p class="mt-2 text-[8px] font-bold text-green-700">💚 Travel together</p>
+    </div>
+   </article>
+
+   <article class="card overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+    <img class="h-[95px] w-full rounded-lg object-cover" src="/images/carpooling1.jpg" alt="Car on the road" loading="lazy">
+    <div class="px-1 pb-1 pt-2">
+     <h3 class="text-[10px] font-extrabold">Weekend Trips</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-500">Share the journey to nearby places.</p>
+     <p class="mt-2 text-[8px] font-bold text-green-700"> Smarter travel</p>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+
+<!-- SUSTAINABILITY -->
+<section class="px-5 py-9 md:px-10">
+ <div class="mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-[.85fr_1.15fr]">
+
+  <div class="relative">
+   <img class="h-[205px] w-full rounded-[24px] object-cover" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=85" alt="Shared car journey" loading="lazy">
+
+   <div class="absolute inset-x-0 bottom-0 rounded-b-[24px] bg-gradient-to-t from-green-950 to-transparent p-4 pt-12 text-white">
+    <p class="hand text-3xl leading-7">One Ride Together</p>
+    <p class="hand text-3xl leading-7">A Greener Tomorrow 🌿</p>
+   </div>
+  </div>
+
+  <div>
+   <p class="text-[8px] font-extrabold uppercase tracking-[.2em]">Why Choose Carpooling?</p>
+   <h2 class="mt-1.5 text-xl font-extrabold sm:text-2xl">Better Journeys, Shared Benefits</h2>
+
+   <p class="mt-2 text-[10px] leading-5 text-slate-600">
+    Sharing a car can reduce the number of vehicles making the same journey, helping save costs and potentially lowering emissions per passenger.
+   </p>
+
+   <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+
+    <div>
+     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">🌿</span>
+     <h3 class="mt-2 text-[9px] font-extrabold">Lower Impact</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-600">Fewer cars when trips are shared.</p>
+    </div>
+
+    <div>
+     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">💰</span>
+     <h3 class="mt-2 text-[9px] font-extrabold">Share Costs</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-600">Split eligible journey expenses.</p>
+    </div>
+
+    <div>
+     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">🚗</span>
+     <h3 class="mt-2 text-[9px] font-extrabold">Fewer Cars</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-600">Help reduce traffic on shared routes.</p>
+    </div>
+
+    <div>
+     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-lg">👥</span>
+     <h3 class="mt-2 text-[9px] font-extrabold">Travel Together</h3>
+     <p class="mt-1 text-[8px] leading-4 text-slate-600">Coordinate journeys with others.</p>
+    </div>
+
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<!-- CTA BANNER -->
+<section class="px-5 pb-8 md:px-10">
+ <div class="relative mx-auto max-w-6xl overflow-hidden rounded-[22px] bg-green-950 px-6 py-6 text-white">
+
+  <img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy">
+
+  <div class="absolute inset-0 bg-gradient-to-r from-green-950 via-green-950/90 to-transparent"></div>
+
+  <div class="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
+   <div class="flex items-start gap-3">
+    <span class="lime flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl text-green-950">🌿</span>
+
+    <div>
+     <p class="text-[8px] font-extrabold uppercase tracking-[.17em] text-lime-300">Ready to Go Green?</p>
+     <h2 class="mt-1 text-lg font-extrabold">Plan Your Shared Journey</h2>
+     <p class="mt-1 text-[9px] text-green-100">Share the ride. Save resources. Travel smarter.</p>
+
+     <a href="planner.html" class="lime mt-3 inline-block rounded-full px-4 py-2 text-[9px] font-extrabold text-green-950">
+      Start Planning →
+     </a>
+    </div>
+   </div>
+
+   <p class="hand text-3xl leading-8 text-lime-200 sm:mr-5 sm:text-right">
+    Share the Road,<br>Care for the Earth 🌿
+   </p>
+
+  </div>
+ </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="green px-6 pb-4 pt-7 text-white md:px-10">
+
+ <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 sm:grid-cols-4">
+
+  <!-- Brand -->
+  <div>
+   <a href="index.html" class="flex items-center gap-3">
+    <i class="fa-solid fa-leaf text-3xl text-lime-300"></i>
+    <div>
+     <h2 class="text-xl font-extrabold">EcoMove</h2>
+     <p class="text-[9px] tracking-wide text-white/70">Travel Smart. Travel Green.</p>
+    </div>
+   </a>
+
+   <p class="mt-2 text-[9px] text-green-100">
+    Smarter Travel. Greener Tomorrow.
+   </p>
+
+   <p class="mt-2 max-w-[190px] text-[9px] leading-4 text-green-100/70">
+    Discover more sustainable ways to travel.
+   </p>
+  </div>
+
+
+  <!-- Explore -->
+  <div>
+   <h3 class="text-[10px] font-extrabold text-lime-300">Explore</h3>
+
+   <div class="mt-3 space-y-2 text-[9px] text-green-50">
+    <p><a href="index.html" class="hover:text-lime-300">Home</a></p>
+    <p><a href="bus.html" class="hover:text-lime-300">Bus</a></p>
+    <p><a href="metro.html" class="hover:text-lime-300">Metro</a></p>
+    <p><a href="train.html" class="hover:text-lime-300">Train</a></p>
+    <p><a href="electric-cab.html" class="hover:text-lime-300">Electric Cab</a></p>
+    <p><a href="carpooling.html" class="hover:text-lime-300">Carpooling</a></p>
+   </div>
+  </div>
+
+
+  <!-- Quick Links -->
+  <div>
+   <h3 class="text-[10px] font-extrabold text-lime-300">Quick Links</h3>
+
+   <div class="mt-3 space-y-2 text-[9px] text-green-50">
+    <p><a href="planner.html" class="hover:text-lime-300">Planner</a></p>
+    <p><a href="about.html" class="hover:text-lime-300">About</a></p>
+    <p><a href="calculator.html" class="hover:text-lime-300">Calculator</a></p>
+    <p><a href="ev-charging.html" class="hover:text-lime-300">EV Charging</a></p>
+    <p><a href="contact.html" class="hover:text-lime-300">Contact</a></p>
+    <p><a href="login.html" class="hover:text-lime-300">Login</a></p>
+   </div>
+  </div>
+
+
+  <!-- Follow Us -->
+  <div>
+   <h3 class="text-[10px] font-extrabold text-lime-300">Follow Us</h3>
+
+   <div class="mt-3 flex gap-2">
+    <a href="#" aria-label="Facebook" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">f</a>
+    <a href="#" aria-label="Instagram" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">◎</a>
+    <a href="#" aria-label="X" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">𝕏</a>
+    <a href="#" aria-label="LinkedIn" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[9px]">in</a>
+    <a href="#" aria-label="YouTube" class="flex h-7 w-7 items-center justify-center rounded-full bg-green-800 text-[10px]">▶</a>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="mx-auto mt-6 max-w-6xl border-t border-white/15 pt-3 text-center text-[8px] text-green-200">
+  © 2026 EcoMove. All rights reserved.
+ </div>
+
+</footer>
+
+
+<!-- MOBILE MENU SCRIPT -->
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.addEventListener("click", () => {
+ mobileMenu.classList.toggle("hidden");
+
+ const icon = menuBtn.querySelector("i");
+
+ if (mobileMenu.classList.contains("hidden")) {
+  icon.classList.remove("fa-xmark");
+  icon.classList.add("fa-bars");
+ } else {
+  icon.classList.remove("fa-bars");
+  icon.classList.add("fa-xmark");
+ }
+});
+</script>
+
+</body>
+</html>

@@ -1139,10 +1139,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 message.style.color = "green";
                 message.textContent = "Registration successful! Redirecting...";
 
-                const destination =
-                    validNextPage ? nextPage : "/dashboard";
+                message.style.color = "green";
+message.textContent =
+    "Registration successful! Redirecting to login...";
 
-                window.location.href = destination;
+const loginDestination = validNextPage
+    ? "/login.html?next=" + encodeURIComponent(nextPage)
+    : "/login.html";
+
+setTimeout(function () {
+    window.location.href = loginDestination;
+}, 1200);
+
+return;
 
                 return;
 

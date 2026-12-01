@@ -579,6 +579,18 @@ def admin_change_password():
 
 
 
+@app.route("/dashboard")
+def user_dashboard_page():
+
+    if not session.get("user_email"):
+        return redirect("/login.html")
+
+    return send_from_directory(
+        BASE_DIR,
+        "dashboard.html"
+    )
+
+
 
 # =========================================================
 # SERVE ALL FRONTEND FILES

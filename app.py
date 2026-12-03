@@ -612,174 +612,108 @@ def serve_frontend_files(filename):
 # =========================================================
 
 def geocode(place):
+    """Resolve a city, locality, state, or country worldwide.
 
-    if not place:
-        raise ValueError(
-            "Location cannot be empty."
-        )
+    The full user-entered place is searched first. We do not force India
+    or restrict Nominatim with an India-only country code.
+    """
+    if not place or not str(place).strip():
+        raise ValueError("Location cannot be empty.")
 
+    place = str(place).strip()
     headers = {
-        "User-Agent":
-            "EcoMove Smart Transportation Planner/1.0"
+        "User-Agent": "EcoMove Smart Transportation Planner/1.0"
     }
 
-    params = {
-        "q": f"{place}, India",
-        "format": "jsonv2",
-        "limit": 10,
-        "countrycodes": "in",
-        "addressdetails": 1,
-        "accept-language": "en"
-    }
+    # Search the complete location first. If Nominatim cannot find it,
+    # try useful shorter combinations while retaining geographic context.
+    parts = [part.strip() for part in place.split(",") if part.strip()]
+    queries = [place]
+    if len(parts) >= 3:
+        queries.append(", ".join(parts[:2]))
+    if len(parts) >= 2:
+        queries.append(", ".join(parts[-2:]))
+    queries = list(dict.fromkeys(queries))
 
-    response = requests.get(
-        "https://nominatim.openstreetmap.org/search",
-        params=params,
-        headers=headers,
-        timeout=20
-    )
+    results = []
+    last_error = None
+    for query in queries:
+        params = {
+            "q": query,
+            "format": "jsonv2",
+            "limit": 20,
+            "addressdetails": 1,
+            "accept-language": "en"
+        }
+        try:
+            response = requests.get(
+                "https://nominatim.openstreetmap.org/search",
+                params=params,
+                headers=headers,
+                timeout=20
+            )
+            response.raise_for_status()
+            results = response.json()
+        except requests.exceptions.RequestException as error:
+            last_error = error
+            continue
 
-    response.raise_for_status()
-
-    results = response.json()
+        if results:
+            break
 
     if not results:
+        if last_error:
+            raise ValueError(f"Location search failed: {last_error}")
         raise ValueError(
-            f"Could not find '{place}'. "
-            "Please enter a valid location in India."
+            f"Could not find '{place}'. Try adding its city, state/province, "
+            "and country (for example: locality, city, state, country)."
         )
 
-    search_text = place.strip().lower()
+    # Rank candidates by how many of the user's location words appear in
+    # the returned place/address. This helps distinguish same-named places.
+    import re
+    search_tokens = [
+        token for token in re.findall(r"[a-z0-9]+", place.casefold())
+        if len(token) > 1
+    ]
+    preferred_types = {
+        "city", "town", "municipality", "village", "suburb",
+        "neighbourhood", "quarter", "administrative", "locality"
+    }
 
     scored_results = []
-
     for result in results:
+        address = result.get("address") or {}
+        display_name = result.get("display_name", "")
+        searchable = " ".join([
+            display_name,
+            *[str(value) for value in address.values()]
+        ]).casefold()
+        matched_tokens = sum(1 for token in search_tokens if token in searchable)
+        score = matched_tokens * 20
 
-        address = result.get(
-            "address",
-            {}
-        )
-
-        display_name = result.get(
-            "display_name",
-            ""
-        )
-
-        result_type = result.get(
-            "type",
-            ""
-        ).lower()
-
-        score = 0
-
-        # -------------------------------------------------
-        # Extract the most likely place name
-        # -------------------------------------------------
-
-        place_name = (
-            address.get("city")
-            or address.get("town")
-            or address.get("municipality")
-            or address.get("village")
-            or address.get("county")
-            or address.get("suburb")
-            or ""
-        )
-
-        place_name_lower = (
-            place_name.lower()
-        )
-
-        display_lower = (
-            display_name.lower()
-        )
-
-        # -------------------------------------------------
-        # Exact city/town match
-        # -------------------------------------------------
-
-        if place_name_lower == search_text:
-            score += 200
-
-        elif search_text in place_name_lower:
+        # Reward exact full-query matches and populated-place results.
+        if place.casefold() in display_name.casefold():
             score += 100
+        if str(result.get("type", "")).casefold() in preferred_types:
+            score += 15
+        if address.get("city") or address.get("town") or address.get("municipality"):
+            score += 10
 
-        # -------------------------------------------------
-        # Display name contains search
-        # -------------------------------------------------
-
-        if search_text in display_lower:
+        # When a user explicitly types a country/state/city, prefer a result
+        # whose address contains those words rather than a distant namesake.
+        if len(search_tokens) and matched_tokens == len(search_tokens):
             score += 50
 
-        # -------------------------------------------------
-        # Prefer actual populated places
-        # -------------------------------------------------
+        scored_results.append((score, result))
 
-        preferred_types = [
-            "city",
-            "town",
-            "municipality",
-            "village",
-            "administrative",
-            "suburb",
-            "locality"
-        ]
-
-        if result_type in preferred_types:
-            score += 30
-
-        # -------------------------------------------------
-        # Prefer India
-        # -------------------------------------------------
-
-        if address.get(
-            "country",
-            ""
-        ).lower() == "india":
-            score += 30
-
-        # -------------------------------------------------
-        # Prefer results having city/town information
-        # -------------------------------------------------
-
-        if (
-            address.get("city")
-            or address.get("town")
-            or address.get("municipality")
-        ):
-            score += 20
-
-        scored_results.append(
-            (
-                score,
-                result
-            )
-        )
-
-    # Highest score first
-
-    scored_results.sort(
-        key=lambda item: item[0],
-        reverse=True
-    )
-
+    scored_results.sort(key=lambda item: item[0], reverse=True)
     selected = scored_results[0][1]
 
-    latitude = float(
-        selected["lat"]
-    )
-
-    longitude = float(
-        selected["lon"]
-    )
-
     return {
-        "name": selected.get(
-            "display_name",
-            place
-        ),
-        "lat": latitude,
-        "lon": longitude
+        "name": selected.get("display_name") or place,
+        "lat": float(selected["lat"]),
+        "lon": float(selected["lon"])
     }
 
 
@@ -1034,113 +968,185 @@ def get_route(start, destination):
 # schedules. We do NOT pretend these are live schedules.
 # =========================================================
 
-def get_transport_options(
-    distance_km
-):
+def get_distance_suitable_modes(distance_km):
+    """
+    Return distance-appropriate candidate modes.
 
-    # Approximate emission factors used only
-    # for comparing environmental impact.
+    These are planning guidelines only. This app does not currently
+    verify live metro/train/bus service or station availability.
+    """
+    distance_km = float(distance_km or 0)
 
+    if distance_km <= 2:
+        return ["Walking", "Bicycle", "Electric Cab"]
+
+    if distance_km <= 5:
+        return ["Bicycle", "Walking", "Electric Bus", "Electric Cab"]
+
+    if distance_km <= 15:
+        return ["Metro", "Electric Bus", "Electric Cab", "Bicycle"]
+
+    if distance_km <= 40:
+        return ["Metro", "Electric Bus", "Electric Cab"]
+
+    return ["Train", "Electric Bus", "Electric Cab", "Metro"]
+
+
+def get_transport_options(distance_km):
+    # Approximate emission factors used only for comparison.
+    # They are estimates, not live measurements or operator-specific data.
     options = [
-
-        {
-            "mode": "Bus",
-            "description":
-                "Shared public transport",
-            "eco_level":
-                "Very Eco Friendly",
-            "estimated_emission":
-                round(
-                    distance_km * 0.027,
-                    2
-                ),
-            "status":
-                "Low-emission shared travel",
-            "icon":
-                "🚌"
-        },
-
-        {
-            "mode": "Train",
-            "description":
-                "Rail / public transport",
-            "eco_level":
-                "Excellent",
-            "estimated_emission":
-                round(
-                    distance_km * 0.014,
-                    2
-                ),
-            "status":
-                "Highly efficient shared travel",
-            "icon":
-                "🚆"
-        },
-
-        {
-            "mode": "Electric Vehicle",
-            "description":
-                "Battery electric vehicle",
-            "eco_level":
-                "Eco Friendly",
-            "estimated_emission":
-                round(
-                    distance_km * 0.06,
-                    2
-                ),
-            "status":
-                "Lower-emission private travel",
-            "icon":
-                "🔋"
-        },
-
-        {
-            "mode": "Car",
-            "description":
-                "Private petrol/diesel car",
-            "eco_level":
-                "Higher Emissions",
-            "estimated_emission":
-                round(
-                    distance_km * 0.17,
-                    2
-                ),
-            "status":
-                "Higher carbon impact",
-            "icon":
-                "🚗"
-        },
-
-        {
-            "mode": "Bicycle",
-            "description":
-                "Human-powered transport",
-            "eco_level":
-                "Zero Emissions",
-            "estimated_emission":
-                0,
-            "status":
-                "Zero direct vehicle emissions",
-            "icon":
-                "🚲"
-        },
-
         {
             "mode": "Walking",
-            "description":
-                "Walking",
-            "eco_level":
-                "Zero Emissions",
-            "estimated_emission":
-                0,
-            "status":
-                "Zero direct vehicle emissions",
-            "icon":
-                "🚶"
+            "description": "Walking",
+            "eco_level": "Zero Emissions",
+            "estimated_emission": 0,
+            "status": "Zero direct vehicle emissions",
+            "icon": "🚶"
+        },
+        {
+            "mode": "Bicycle",
+            "description": "Human-powered transport",
+            "eco_level": "Zero Emissions",
+            "estimated_emission": 0,
+            "status": "Zero direct vehicle emissions",
+            "icon": "🚲"
+        },
+        {
+            "mode": "Metro",
+            "description": "Urban rapid transit, where a suitable metro route is available",
+            "eco_level": "Excellent",
+            "estimated_emission": round(distance_km * 0.018, 2),
+            "status": "Efficient shared urban transport; service availability is not verified",
+            "icon": "🚇"
+        },
+        {
+            "mode": "Electric Bus",
+            "description": "Shared battery-electric bus, where service is available",
+            "eco_level": "Very Eco Friendly",
+            "estimated_emission": round(distance_km * 0.020, 2),
+            "status": "Lower-emission shared travel; service availability is not verified",
+            "icon": "🚌"
+        },
+        {
+            "mode": "Train",
+            "description": "Rail / public transport, where a suitable service is available",
+            "eco_level": "Excellent",
+            "estimated_emission": round(distance_km * 0.014, 2),
+            "status": "Highly efficient shared travel; service availability is not verified",
+            "icon": "🚆"
+        },
+        {
+            "mode": "Electric Cab",
+            "description": "Battery-electric private cab",
+            "eco_level": "Eco Friendly",
+            "estimated_emission": round(distance_km * 0.06, 2),
+            "status": "Lower-emission private travel",
+            "icon": "🚕"
+        },
+        {
+            "mode": "Electric Vehicle",
+            "description": "Battery electric vehicle",
+            "eco_level": "Eco Friendly",
+            "estimated_emission": round(distance_km * 0.06, 2),
+            "status": "Lower-emission private travel",
+            "icon": "🔋"
+        },
+        {
+            "mode": "Car",
+            "description": "Private petrol/diesel car",
+            "eco_level": "Higher Emissions",
+            "estimated_emission": round(distance_km * 0.17, 2),
+            "status": "Higher carbon impact",
+            "icon": "🚗"
         }
     ]
 
     return options
+
+
+def apply_recommendation_guardrails(ai_data, distance_km, transport_options):
+    """
+    Validate the provider's suggested mode against distance guidelines.
+    This prevents a short/medium journey from receiving a train-only
+    recommendation. Transit availability is not live-verified.
+    """
+    if not isinstance(ai_data, dict):
+        ai_data = {}
+
+    suitable_modes = get_distance_suitable_modes(distance_km)
+    available_modes = {item["mode"] for item in transport_options}
+
+    mode = str(ai_data.get("recommended_mode", "")).strip()
+    aliases = {
+        "electric bus": "Electric Bus",
+        "e-bus": "Electric Bus",
+        "metro train": "Metro",
+        "subway": "Metro",
+        "electric taxi": "Electric Cab",
+        "ev cab": "Electric Cab",
+        "cab": "Electric Cab",
+        "taxi": "Electric Cab",
+        "ev": "Electric Vehicle"
+    }
+    canonical_modes = {
+        item["mode"].casefold(): item["mode"]
+        for item in transport_options
+    }
+    normalized_mode = aliases.get(
+        mode.casefold(),
+        canonical_modes.get(mode.casefold(), mode)
+    )
+
+    if normalized_mode not in suitable_modes or normalized_mode not in available_modes:
+        if distance_km <= 2:
+            normalized_mode = "Walking"
+        elif distance_km <= 5:
+            normalized_mode = "Bicycle"
+        elif distance_km <= 40:
+            normalized_mode = "Electric Bus"
+        else:
+            normalized_mode = "Train"
+
+        ai_data["recommendation"] = (
+            f"For this {distance_km:.1f} km journey, {normalized_mode} "
+            "is selected as a distance-appropriate option. Check the local "
+            "service or route availability before travelling."
+        )
+        ai_data["why"] = (
+            f"The recommendation was adjusted using EcoMove's distance "
+            f"guidelines. Train is not selected as the default for journeys "
+            f"of 40 km or less. Actual public-transport availability is not "
+            f"verified by the current route service."
+        )
+
+    elif normalized_mode in ("Metro", "Train", "Electric Bus"):
+        # Avoid presenting public-transport coverage as confirmed.
+        ai_data["recommendation"] = str(
+            ai_data.get("recommendation", "")
+        ).strip() or (
+            f"{normalized_mode} may be a suitable option if a service "
+            "connects the start and destination areas."
+        )
+        availability_note = (
+            " EcoMove has not verified live service or station availability, "
+            "so check the operator's route before travelling."
+        )
+        if availability_note.strip() not in ai_data["recommendation"]:
+            ai_data["recommendation"] += availability_note
+
+    ai_data["recommended_mode"] = normalized_mode
+    ai_data["recommendation"] = str(
+        ai_data.get("recommendation") or "Choose a practical low-emission option."
+    )
+    ai_data["why"] = str(
+        ai_data.get("why") or "The suggestion considers journey distance and estimated emissions."
+    )
+    ai_data["eco_tip"] = str(
+        ai_data.get("eco_tip") or "Prefer shared or zero-emission transport when practical."
+    )
+
+    return ai_data
 
 
 # =========================================================
@@ -1300,11 +1306,14 @@ def get_gemini_recommendation(
         ]
     )
 
+    suitable_modes = get_distance_suitable_modes(route["distance_km"])
+    suitable_modes_text = ", ".join(suitable_modes)
+
     prompt = f"""
 You are EcoMove's real AI transportation
 recommendation assistant.
 
-The user is planning a journey in India.
+The user may be planning a journey in any country. Use only the supplied locations and route data.
 
 START:
 {start_name}
@@ -1334,6 +1343,15 @@ Wind:
 TRANSPORT OPTIONS:
 {transport_text}
 
+DISTANCE-APPROPRIATE CANDIDATE MODES:
+{suitable_modes_text}
+
+Choose recommended_mode ONLY from the candidate modes above.
+Do not recommend Train for journeys of 40 km or less.
+Metro, Train and Electric Bus availability is NOT verified by this app.
+If suggesting one of these, clearly say that the user must check local service availability.
+Never claim a station, line, route, timetable or service is confirmed.
+
 Give a practical eco-friendly transportation recommendation.
 
 Consider:
@@ -1358,7 +1376,7 @@ value is a live measurement.
 Return ONLY valid JSON:
 
 {{
-    "recommended_mode": "Train",
+    "recommended_mode": "Electric Bus",
     "recommendation": "A short practical recommendation.",
     "why": "A short explanation based on the supplied journey data.",
     "eco_tip": "One useful eco-friendly travel tip."
@@ -1667,10 +1685,13 @@ def get_groq_recommendation(
         ]
     )
 
+    suitable_modes = get_distance_suitable_modes(route["distance_km"])
+    suitable_modes_text = ", ".join(suitable_modes)
+
     prompt = f"""
 You are EcoMove's real AI transportation recommendation assistant.
 
-The user is planning a journey in India.
+The user may be planning a journey in any country. Use only the supplied locations and route data.
 
 START:
 {start_name}
@@ -1693,6 +1714,15 @@ Wind: {weather['wind_speed']} km/h
 TRANSPORT OPTIONS:
 {transport_text}
 
+DISTANCE-APPROPRIATE CANDIDATE MODES:
+{suitable_modes_text}
+
+Choose recommended_mode ONLY from the candidate modes above.
+Do not recommend Train for journeys of 40 km or less.
+Metro, Train and Electric Bus availability is NOT verified by this app.
+If suggesting one of these, clearly say that the user must check local service availability.
+Never claim a station, line, route, timetable or service is confirmed.
+
 Give a practical eco-friendly transportation recommendation.
 Consider real journey distance, road duration, current weather, environmental impact,
 public/shared transportation, EV suitability, and convenience.
@@ -1701,7 +1731,7 @@ Do not invent route or weather information. Do not claim estimated emissions are
 
 Return ONLY valid JSON with exactly these keys:
 {{
-    "recommended_mode": "Train",
+    "recommended_mode": "Electric Bus",
     "recommendation": "A short practical recommendation.",
     "why": "A short explanation based on the supplied journey data.",
     "eco_tip": "One useful eco-friendly travel tip."
@@ -2053,6 +2083,14 @@ def plan():
                 weather=weather,
                 transport_options=transport_options
             )
+
+        # Validate the AI's chosen mode against journey-distance guidelines.
+        # This applies to both Groq and Gemini responses.
+        ai_data = apply_recommendation_guardrails(
+            ai_data,
+            route["distance_km"],
+            transport_options
+        )
 
         ai_html = build_ai_html(
             ai_data
